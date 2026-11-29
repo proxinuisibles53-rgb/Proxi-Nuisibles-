@@ -381,13 +381,44 @@ add("/zones-intervention/", h1="Zones d'intervention en Mayenne et Ille-et-Vilai
 # Références professionnelles. Trois agences ont donné leur accord écrit en
 # novembre 2026 pour être citées ; n'ajouter un nom qu'après accord explicite.
 # Pas de logos : ce sont des marques déposées, et aucune ne nous en a fourni.
+# Pastille d'initiales en attendant un vrai logo : le jour où une agence
+# fournit son fichier, remplacer le <span> par <img src=... alt="Logo X">.
+_REFS = [
+    ("C", "Citya",
+     "Réseau national de syndics et d'administration de biens.", "Agence de Laval"),
+    ("BJ", "Breton &amp; Jeanneau",
+     "Agence immobilière implantée en Mayenne depuis des décennies.",
+     "Laval, Saint-Berthevin, Bonchamp-lès-Laval"),
+    ("D", "Diard Immobilier",
+     "Groupe immobilier fondé en 1919, cinq agences en Ille-et-Vilaine.",
+     "Vitré, Argentré-du-Plessis, Châteaubourg, Fougères"),
+]
+_REF_CARTE = ("<li class='refc'><span class='refl' aria-hidden='true'>%s</span>"
+              "<div><h3>%s</h3><p>%s</p><span class='refv'>%s</span></div></li>")
+_REF_LISTE = "".join(_REF_CARTE % r for r in _REFS)
+
 CONFIANCE = (
+    "<style>"
+    ".refs{overflow:hidden;margin-top:1.4rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);"
+    "mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}"
+    ".refs ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;width:max-content;animation:refdef 36s linear infinite}"
+    ".refs:hover ul,.refs:focus-within ul{animation-play-state:paused}"
+    "@keyframes refdef{from{transform:translateX(0)}to{transform:translateX(-50%)}}"
+    ".refc{display:flex;gap:.8rem;align-items:flex-start;width:19rem;flex:0 0 auto;"
+    "background:#fff;border:1px solid rgba(36,38,26,.12);border-radius:12px;padding:1rem}"
+    ".refl{flex:0 0 auto;width:2.9rem;height:2.9rem;border-radius:9px;display:grid;place-items:center;"
+    "background:var(--orange);color:#fff;font-weight:700;letter-spacing:.02em}"
+    ".refc h3{margin:0 0 .25rem;font-size:1rem}"
+    ".refc p{margin:0 0 .4rem;font-size:.88rem;line-height:1.35}"
+    ".refv{font-size:.8rem;color:var(--olive)}"
+    "@media (prefers-reduced-motion:reduce){.refs ul{animation:none;flex-wrap:wrap;width:auto}}"
+    "</style>"
     "<section class='sec alt'><div class='wrap'><span class='label'>Ils me font confiance</span>"
     "<h2>Des agences et des syndics me confient leurs immeubles</h2>"
     "<p>En Mayenne comme en Ille-et-Vilaine, des professionnels de l'immobilier font appel à moi "
     "pour leurs parties communes, leurs logements entre deux locataires et leurs biens à remettre "
-    "en état : <strong>Citya</strong>, <strong>Breton &amp; Jeanneau</strong> et "
-    "<strong>Diard Immobilier</strong>.</p>"
+    "en état.</p>"
+    "<div class='refs'><ul>" + _REF_LISTE + _REF_LISTE + "</ul></div>"
     "</div></section>")
 
 # Carte de la zone d'intervention (Leaflet + OpenStreetMap, fichiers servis par le site)
