@@ -378,6 +378,18 @@ add("/zones-intervention/", h1="Zones d'intervention en Mayenne et Ille-et-Vilai
           ("Votre commune n'est pas dans la liste ?", "Appelez-moi : je me déplace aussi dans les communes voisines selon mes disponibilités.")],
     links=[("Les communes", [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES])],
     faq=[], kind="info")
+# Références professionnelles. Trois agences ont donné leur accord écrit en
+# novembre 2026 pour être citées ; n'ajouter un nom qu'après accord explicite.
+# Pas de logos : ce sont des marques déposées, et aucune ne nous en a fourni.
+CONFIANCE = (
+    "<section class='sec alt'><div class='wrap'><span class='label'>Ils me font confiance</span>"
+    "<h2>Des agences et des syndics me confient leurs immeubles</h2>"
+    "<p>En Mayenne comme en Ille-et-Vilaine, des professionnels de l'immobilier font appel à moi "
+    "pour leurs parties communes, leurs logements entre deux locataires et leurs biens à remettre "
+    "en état : <strong>Citya</strong>, <strong>Breton &amp; Jeanneau</strong> et "
+    "<strong>Diard Immobilier</strong>.</p>"
+    "</div></section>")
+
 # Carte de la zone d'intervention (Leaflet + OpenStreetMap, fichiers servis par le site)
 P["/zones-intervention/"]["pre"] = ("<section class='sec carte-sec'><div class='wrap'><span class='label'>Ma zone d'intervention</span>"
     "<h2>J'interviens dans toute la zone colorée</h2>"
@@ -739,6 +751,10 @@ def _pre_profil(slug):
 
 for _s in _PP:
     P["/%s/" % _s]["pre"] = _pre_profil(_s)
+
+# Le bandeau de références vient après cette boucle, qui réécrit "pre" en entier.
+for _s in ("agences-syndics", "professionnels"):
+    P["/%s/" % _s]["pre"] = P["/%s/" % _s].get("pre", "") + CONFIANCE
 
 def home_page(path, d, title, meta, scripts):
     cards = "".join("<a class='scard' href='/%s/'>%s<span class='num'>%02d / %s</span><h3>%s</h3><p>%s</p><span class='more'>Découvrir \u2197</span></a>" %
