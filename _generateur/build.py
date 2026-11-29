@@ -13,7 +13,7 @@ OUT = "/home/claude/site"
 PLACE_ID = "ChIJNz0w97RLa6UR206AJMBfdTY"
 SAME_AS = [
     "https://www.google.com/maps/place/?q=place_id:" + PLACE_ID,
-    "https://www.facebook.com/share/1EBWyXPqMn/",
+    "https://www.facebook.com/profile.php?id=61557433013899",
     "https://www.instagram.com/proxinuisibles",
 ]
 GEO = {"@type": "GeoCoordinates", "latitude": 48.1157303, "longitude": -0.9694453}
