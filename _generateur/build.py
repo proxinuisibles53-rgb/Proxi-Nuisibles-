@@ -380,20 +380,22 @@ add("/zones-intervention/", h1="Zones d'intervention en Mayenne et Ille-et-Vilai
     faq=[], kind="info")
 # Références professionnelles. Trois agences ont donné leur accord écrit en
 # novembre 2026 pour être citées ; n'ajouter un nom qu'après accord explicite.
-# Pas de logos : ce sont des marques déposées, et aucune ne nous en a fourni.
-# Pastille d'initiales en attendant un vrai logo : le jour où une agence
-# fournit son fichier, remplacer le <span> par <img src=... alt="Logo X">.
+# Les logos sont affichés tels quels, sans recadrage ni changement de couleur :
+# ce sont des marques, on ne les retouche pas. Retirer immédiatement celui d'une
+# agence qui le demanderait.
 _REFS = [
-    ("C", "Citya",
-     "Réseau national de syndics et d'administration de biens.", "Agence de Laval"),
-    ("BJ", "Breton &amp; Jeanneau",
+    ("citya", "Citya Les Remparts",
+     "Réseau national de syndics et d'administration de biens.",
+     "Laval, rue Souchu Servinière"),
+    ("breton-jeanneau", "Breton &amp; Jeanneau",
      "Agence immobilière implantée en Mayenne depuis des décennies.",
      "Laval, Saint-Berthevin, Bonchamp-lès-Laval"),
-    ("D", "Diard Immobilier",
+    ("diard", "Diard Immobilier",
      "Groupe immobilier fondé en 1919, cinq agences en Ille-et-Vilaine.",
      "Vitré, Argentré-du-Plessis, Châteaubourg, Fougères"),
 ]
-_REF_CARTE = ("<li class='refc'><span class='refl' aria-hidden='true'>%s</span>"
+_REF_CARTE = ("<li class='refc'><span class='refl'>"
+              "<img src='/media/ref-%s.webp' alt='' width='88' height='48' loading='lazy' decoding='async'></span>"
               "<div><h3>%s</h3><p>%s</p><span class='refv'>%s</span></div></li>")
 _REF_LISTE = "".join(_REF_CARTE % r for r in _REFS)
 
@@ -404,10 +406,11 @@ CONFIANCE = (
     ".refs ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;width:max-content;animation:refdef 36s linear infinite}"
     ".refs:hover ul,.refs:focus-within ul{animation-play-state:paused}"
     "@keyframes refdef{from{transform:translateX(0)}to{transform:translateX(-50%)}}"
-    ".refc{display:flex;gap:.8rem;align-items:flex-start;width:19rem;flex:0 0 auto;"
+    ".refc{display:flex;gap:.9rem;align-items:flex-start;width:21rem;flex:0 0 auto;"
     "background:#fff;border:1px solid rgba(36,38,26,.12);border-radius:12px;padding:1rem}"
-    ".refl{flex:0 0 auto;width:2.9rem;height:2.9rem;border-radius:9px;display:grid;place-items:center;"
-    "background:var(--orange);color:#fff;font-weight:700;letter-spacing:.02em}"
+    ".refl{flex:0 0 auto;width:5.2rem;height:3.1rem;border-radius:9px;display:grid;place-items:center;"
+    "background:#fff;border:1px solid rgba(36,38,26,.10);padding:.3rem;box-sizing:border-box}"
+    ".refl img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}"
     ".refc h3{margin:0 0 .25rem;font-size:1rem}"
     ".refc p{margin:0 0 .4rem;font-size:.88rem;line-height:1.35}"
     ".refv{font-size:.8rem;color:var(--olive)}"
