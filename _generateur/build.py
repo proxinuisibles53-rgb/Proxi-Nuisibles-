@@ -862,7 +862,6 @@ def home_page(path, d, title, meta, scripts):
              "<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
              "<p class='facts'>%s</p></div></div></section>" %
              (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, PREUVE))
-    h.append(AVIS_MINI)
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
     _faits = ("<li><strong>Depuis 2016</strong><span>dans la lutte contre les nuisibles</span></li>"
@@ -912,6 +911,7 @@ def home_page(path, d, title, meta, scripts):
     h.append("<section class='sec'><div class='wrap'><span class='label'>Autour de Port-Brillet</span><h2>Communes où j\u2019interviens à moins de 20 km</h2><p>Une page dédiée par commune, avec les nuisibles du secteur, les conseils utiles et mes coordonnées.</p><ul class='chips'>%s</ul><p><a class='btn btn-ghost' href='/zones-intervention/'>Voir toutes les zones d\u2019intervention \u2197</a></p></div></section>" %
              "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (f[0], f[1]) for f in sorted(FICHES, key=lambda x: x[3]) if "/deratisation-%s/" % f[0] in P))
     h.append(faq_html(d))
+    h.append(AVIS_MINI)
     h.append(CTA)
     h.append(FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
     return "".join(h)
