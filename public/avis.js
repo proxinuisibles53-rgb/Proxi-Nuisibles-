@@ -120,7 +120,7 @@ var AVIS_MAX = 6;
     if (flot && total) {
       var fn = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
       flot.querySelector(".nt").textContent = fn + "/5";
-      flot.querySelector(".nb").textContent = total + " avis Google";
+      flot.querySelector(".nb").textContent = total + " avis";
     }
     var hero = document.getElementById("avis-hero");
     if (hero && total) {

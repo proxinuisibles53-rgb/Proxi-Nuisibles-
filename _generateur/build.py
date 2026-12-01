@@ -598,8 +598,12 @@ PREUVE = ("<span id='avis-hero'>%s/5 sur Google, %d avis</span>"
 # toutes les pages, sans occuper de hauteur. Le coin droit est deja pris
 # par l'assistant et le bouton de remontee. avis.js la met a jour en direct.
 AVIS_FLOT = ("<a class='avis-flot' id='avis-flot' href='/avis/'>"
+             # Logo officiel Google Maps, non modifie, a sa taille native de
+             # 98 x 18 px, zone de degagement assuree en CSS : exige par les
+             # regles d'attribution, comme en bas de la page des avis.
+             "<img class='g' src='/google-maps.svg' alt='Google Maps' width='98' height='18' loading='lazy'>"
              "<span class='et' aria-hidden='true'>\u2605\u2605\u2605\u2605\u2605</span>"
-             "<span class='nt'>%s/5</span><span class='nb'>%d avis Google</span></a>") % (AVIS_NOTE, AVIS_NB)
+             "<span class='nt'>%s/5</span><span class='nb'>%d avis</span></a>") % (AVIS_NOTE, AVIS_NB)
 
 AVIS_MINI = ("<section class='sec alt' id='avis-mini' hidden><div class='wrap'><span class='label'>La parole à mes clients</span>"
              "<h2>Ce que disent mes clients sur Google</h2><div id='avis-widget-mini'></div>"
@@ -1223,10 +1227,11 @@ details p{margin:10px 0 0}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 /* Pastille flottante des avis. Le coin droit est pris par l'assistant et
    le bouton de remontee : elle se pose a gauche. */
-.avis-flot{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:10px;padding:14px 22px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;font-size:1.18rem;font-weight:700;line-height:1}
+.avis-flot{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:12px;padding:15px 24px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;font-size:1.25rem;font-weight:700;line-height:1}
+.avis-flot .g{display:block;width:98px;height:18px;padding-right:12px;border-right:1px solid rgba(29,32,22,.22)}
 .avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
-.avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.3rem}
-.avis-flot .nb{font-weight:500;font-size:1rem;opacity:.75}
+.avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.35rem}
+.avis-flot .nb{font-weight:500;font-size:1.05rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -1251,9 +1256,10 @@ details p{margin:10px 0 0}
 .fgrid{gap:18px;grid-template-columns:1fr}
 .fgrid ul{columns:2;column-gap:16px}
 .fgrid li{break-inside:avoid}
-.avis-flot{left:8px;bottom:10px;padding:7px 11px;border-width:2px;font-size:.86rem;gap:7px}
-.avis-flot .et{font-size:.9rem}
-.avis-flot .nb{font-size:.78rem}
+.avis-flot{left:8px;bottom:10px;padding:9px 13px;border-width:2px;font-size:1rem;gap:8px}
+.avis-flot .g{padding-right:8px}
+.avis-flot .et{font-size:1rem}
+.avis-flot .nb{font-size:.86rem}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
 .hero{padding:30px 0 34px}
@@ -1424,7 +1430,7 @@ var AVIS_MAX = 6;
     if (flot && total) {
       var fn = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
       flot.querySelector(".nt").textContent = fn + "/5";
-      flot.querySelector(".nb").textContent = total + " avis Google";
+      flot.querySelector(".nb").textContent = total + " avis";
     }
     var hero = document.getElementById("avis-hero");
     if (hero && total) {
