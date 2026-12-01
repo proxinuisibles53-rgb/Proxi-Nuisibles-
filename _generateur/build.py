@@ -208,6 +208,57 @@ add("/particuliers/", h1="Anti-nuisibles pour particuliers en Mayenne et Ille-et
     secs=[("Les problèmes que je règle", "- Rats et souris dans la maison, le garage ou le jardin\n- Nids de frelons et de guêpes\n- Punaises de lit, puces, cafards, fourmis\n- Chenilles processionnaires et taupes"),
           ("Comment ça se passe", "Vous m'appelez ou m'envoyez une photo, je vous donne un devis gratuit, puis nous fixons un créneau. Je vous explique chaque étape et les précautions à prendre.")],
     faq=[("Le devis est-il gratuit ?", "Oui, le diagnostic et le devis sont gratuits.")], kind="cible")
+add("/collectivites/", h1="Nuisibles : communes, mairies et collectivités",
+    title="Nuisibles pour les communes et collectivités (53 et 35)",
+    meta="Dératisation des réseaux d'assainissement et des bâtiments communaux, nids de guêpes et de frelons sur le domaine public. Mayenne et Ille-et-Vilaine.",
+    lead="Une commune tient plusieurs fronts à la fois : son réseau d'assainissement, ses écoles, ses terrains de sport, ses bâtiments et tout ce qui pousse ou niche sur le domaine public. Je traite l'ensemble avec un seul interlocuteur, un tarif fixé à l'avance et un compte rendu écrit à chaque passage, utilisable en conseil municipal comme devant un administré.",
+    secs=[("Les réseaux d'assainissement",
+           "Le réseau est le réservoir principal du surmulot en milieu urbain : il y trouve le gîte, la nourriture et la chaleur, puis il remonte dans les caves et les cours. Traiter les habitations sans traiter le réseau revient à vider la baignoire sans fermer le robinet.\n"
+           "J'interviens depuis la surface, par les regards de visite, sans entrer dans le réseau. Les appâts sont des blocs fixés sur tige ou sur fil, placés au-dessus du fil d'eau : ils restent en place et ne partent pas à la première pluie.\n"
+           "- Maillage de regards défini avec vous, numéroté et reporté sur le plan du réseau\n"
+           "- Deux campagnes par an en général, au printemps et à l'automne\n"
+           "- Relevé de consommation à chaque passage, qui mesure la pression réelle et ajuste le maillage\n"
+           "- Produits homologués dont l'autorisation couvre cet usage"),
+          ("Les stations d'épuration",
+           "Dégrilleur, local de déshydratation, stockage des boues, locaux techniques et abords : ce sont des points d'alimentation permanents. Le traitement se double d'un travail d'obturation des passages, portes et gaines, sans lequel la population se reconstitue en quelques mois."),
+          ("La mairie et les bâtiments communaux",
+           "- Mairie, salle des fêtes, bibliothèque, locaux associatifs\n"
+           "- Écoles, cantines et restaurants scolaires, avec la traçabilité attendue en contrôle sanitaire\n"
+           "- Ateliers techniques, hangars de stockage, logements communaux\n"
+           "- Cimetière et abords"),
+          ("Nids de guêpes et de frelons sur le domaine public",
+           "C'est la demande la plus fréquente d'une commune, et la plus urgente : un nid sur un lieu public engage votre responsabilité dès qu'il devient accessible au public.\n"
+           "- Dans les arbres et les haies des parcs, des places et des abords de voirie\n"
+           "- Sous les toitures, dans les coffres de volets et les combles des bâtiments communaux\n"
+           "- Dans le sol, ce qui est le cas le plus dangereux sur les terrains tondus\n"
+           "J'interviens en hauteur à la perche et je retire le nid quand c'est possible, plutôt que de le laisser en place. Je suis joignable de 8 h à 21 h en semaine et le week-end : un nid découvert un samedi matin sur un terrain de football ne peut pas attendre le lundi.\n"
+           "Une précision que peu de monde fait : le frelon européen n'est pas classé nuisible et rend des services. Je ne détruis son nid que s'il présente un danger réel pour les personnes, et je vous le dis quand ce n'est pas le cas. Le frelon asiatique, lui, se traite."),
+          ("Les écoles et les terrains de sport",
+           "Une cour de récréation et un terrain de football posent le même problème : des enfants ou des joueurs qui courent, et un nid au sol ou dans une haie qu'on ne voit qu'au moment où quelqu'un marche dessus.\n"
+           "Je passe en repérage avant la rentrée ou avant la saison sportive : haies, talus, bancs, abris de touche, préaux et cabanons. C'est la seule façon de traiter le problème sans fermer la cour en pleine semaine."),
+          ("Les mouches dans les bâtiments",
+           "Ateliers techniques, salles des fêtes, hangars et locaux de stockage se remplissent de mouches dès les beaux jours, surtout en bourg rural à proximité des exploitations. J'applique un badigeon en intérieur, actif de mai à décembre, qui évite d'avoir à repasser toutes les trois semaines.\n"
+           "Utilisez les biocides avec précaution. Avant toute utilisation, lisez l'étiquette et les informations concernant le produit."),
+          ("Taupes et autres nuisibles du domaine public",
+           "Les taupinières sur un terrain de football posent un problème de sécurité autant que d'entretien. Je piège les taupes, sans produit, sur les terrains de sport, les cimetières et les espaces verts. J'interviens également en tant que piégeur agréé sur les ragondins le long des cours d'eau communaux, et sur les pigeons des bâtiments publics."),
+          ("Ce que vous recevez",
+           "- Le plan des points traités, avec leur numéro\n"
+           "- Une fiche par passage : date, produit employé, numéro d'homologation, observations\n"
+           "- Mon Certibiocide et mon attestation d'assurance responsabilité civile professionnelle\n"
+           "C'est ce dossier qui vous permet de répondre à un administré, à un conseil municipal ou à un contrôle.")],
+    faq=[("Qui décide : la commune ou la communauté de communes ?",
+          "Ça dépend de chez vous. La loi du 11 avril 2025 a rendu facultatif le transfert de la compétence assainissement aux communautés de communes, sans revenir sur les transferts déjà faits. Certaines communes l'ont gardée, d'autres l'ont confiée à leur intercommunalité ou à un syndicat. C'est la première chose à vérifier, et je m'adresse à l'un ou à l'autre."),
+         ("Descendez-vous dans les réseaux ?",
+          "Non. J'interviens depuis la surface, par les regards. La descente en réseau est un travail en espace confiné qui relève d'entreprises équipées pour cela. Pour une campagne de dératisation, l'appâtage par les regards est la pratique courante et il suffit."),
+         ("Prenez-vous en charge les nids chez les particuliers de la commune ?",
+          "Oui, si vous le souhaitez. Beaucoup de communes financent tout ou partie de la destruction des nids chez leurs habitants, chacune à sa façon, faute de financement national. Ça se met en place sur bon de commande ou par convention annuelle, avec un tarif fixé à l'avance."),
+         ("Intervenez-vous pendant les heures de classe ?",
+          "J'évite. Pour une école, je préfère passer en dehors des heures de présence des enfants, le soir, le mercredi ou pendant les vacances. En cas d'urgence avérée, j'interviens quand même et c'est à vous de décider de la mise en sécurité du secteur."),
+         ("Combien de passages faut-il par an ?",
+          "Deux campagnes annuelles couvrent la plupart des réseaux. Sur un secteur sous forte pression, un bord de rivière ou un quartier de marché, on peut en ajouter une. Le relevé de consommation tranche mieux qu'une estimation de départ."),
+         ("Faut-il passer par un marché public ?",
+          "Pour des montants modestes, une commune peut contracter directement sans procédure formalisée, ce qui est le cas de la plupart des contrats de dératisation. Au-delà, je réponds aux consultations.")],
+    kind="cible")
 add("/agriculteurs/", h1="Dératisation et nuisibles pour agriculteurs et éleveurs",
     title="Dératisation Agriculteurs et Éleveurs | Proxinuisibles",
     meta="Dératisation de bâtiments d'élevage, hangars et exploitations en Mayenne et Ille-et-Vilaine. Taupes, rats, souris. Devis gratuit.",
@@ -215,7 +266,7 @@ add("/agriculteurs/", h1="Dératisation et nuisibles pour agriculteurs et éleve
     secs=[("Bâtiments concernés", "- Bâtiments d'élevage et étables\n- Hangars et silos\n- Locaux de stockage de céréales et d'aliments"),
           ("Rats, souris et taupes", "Je traite les rongeurs dans les bâtiments et je piège les taupes dans les prairies et les parcelles. Je vous conseille sur les points d'entrée à fermer et la gestion des déchets et des stocks. Pour les ragondins, les fouines ou les corvidés, j'interviens aussi en tant que piégeur agréé.")],
     faq=[("Intervenez-vous en pleine campagne ?", "Oui, je me déplace sur tout le secteur Mayenne et Ille-et-Vilaine.")], kind="cible")
-add("/professionnels/", h1="Anti-nuisibles pour professionnels et collectivités : restaurants, commerces, mairies",
+add("/professionnels/", h1="Anti-nuisibles pour les professionnels : restaurants, commerces, entreprises",
     title="Anti-Nuisibles Professionnels Laval | Proxinuisibles",
     meta="Dératisation et désinsectisation pour restaurants, boulangeries, traiteurs, entreprises, communes et collectivités. Contrat annuel et suivi.",
     lead="Pour un professionnel, un nuisible est un risque sanitaire, un risque de contrôle et un risque d'image. Je propose des interventions ponctuelles et des contrats de suivi.",
@@ -338,7 +389,7 @@ add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitr�
     pre=home_pre,
     secs=[("Particuliers, agriculteurs et professionnels", "Une infestation ne prévient pas. Je propose des interventions ponctuelles et des contrats de suivi annuels pour les restaurants, boulangeries, traiteurs, cuisines collectives, agences immobilières et syndics."),
           ],
-    links=[("Pour qui", [("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Professionnels", "/professionnels/"), ("Agences et syndics", "/agences-syndics/"), ("Contrat annuel", "/contrat-annuel-deratisation/")])],
+    links=[("Pour qui", [("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Professionnels", "/professionnels/"), ("Agences et syndics", "/agences-syndics/"), ("Collectivités et mairies", "/collectivites/"), ("Contrat annuel", "/contrat-annuel-deratisation/")])],
     faq=[("Combien coûte la destruction d'un nid de frelons ?", "Le prix dépend de la hauteur et de l'accessibilité du nid. Appelez ou envoyez une photo, je vous donne un devis gratuit."),
          ("Quelles communes couvrez-vous ?", "Toute la Mayenne et l'Ille-et-Vilaine, de Laval à Rennes. Si votre commune n'est pas listée, appelez-moi."),
          ("Intervenez-vous en urgence ?", "Appelez-moi et nous convenons d'un créneau le plus tôt possible selon la situation.")], kind="home")
@@ -515,7 +566,7 @@ FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
         foot_col("Zones", [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
         foot_col("Professionnels", [("Restaurant", "/deratisation-restaurant-laval/"), ("Boulangerie", "/deratisation-boulangerie-laval/"), ("Boucherie", "/deratisation-boucherie-laval/"), ("Traiteur", "/deratisation-traiteur-laval/"), ("Cuisine collective", "/deratisation-cuisine-collective-laval/"), ("Contrat annuel", "/contrat-annuel-deratisation/"), ("Contrats métiers de bouche", "/contrats-metiers-de-bouche/"), ("Agences et syndics", "/agences-syndics/")]) +
-        foot_col("Proxinuisibles", [("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
+        foot_col("Proxinuisibles", [("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
 
 ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expanded='false' aria-label='Poser une question ou me contacter'>"
@@ -526,7 +577,7 @@ ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expa
              "<form class='asst-form'><input class='asst-q' type='text' maxlength='120' placeholder='Ex. : nid de guêpes, rats à Laval...' aria-label='Votre demande'><button class='btn' type='submit'>Trouver</button></form>"
              "<div class='asst-out' aria-live='polite'></div>"
              "<p class='asst-sub'>Je suis :</p><ul class='asst-quick'><li><a href='/particuliers/'>Particulier</a></li><li><a href='/agriculteurs/'>Agriculteur ou éleveur</a></li>"
-             "<li><a href='/contrats-metiers-de-bouche/'>Commerce de bouche</a></li><li><a href='/professionnels/'>Syndic, professionnel ou collectivité</a></li></ul>"
+             "<li><a href='/contrats-metiers-de-bouche/'>Commerce de bouche</a></li><li><a href='/professionnels/'>Professionnel ou syndic</a></li><li><a href='/collectivites/'>Mairie ou collectivité</a></li></ul>"
              "<div class='asst-act'><a class='btn' href='tel:%s'>\u260e Appeler</a><a class='btn btn-ghost' href='/contact/'>Devis et contact</a></div></div></div>" % TEL)
 TOP_HTML = ("<button type='button' class='toplink' id='toplink' aria-label='Revenir en haut de la page' title='Revenir en haut' hidden>"
             "<svg class='tl-ring' viewBox='0 0 44 44' aria-hidden='true'>"
@@ -970,6 +1021,7 @@ _CRUMB_NOM = {
  "/mentions-legales/": "Mentions légales", "/debarras/": "Débarras",
  "/particuliers/": "Particuliers", "/professionnels/": "Professionnels",
  "/agriculteurs/": "Agriculteurs et éleveurs", "/agences-syndics/": "Agences et syndics",
+ "/collectivites/": "Collectivités et mairies",
  "/metiers-de-bouche/": "Métiers de bouche", "/contrats-metiers-de-bouche/": "Contrats métiers de bouche",
  "/contrat-annuel-deratisation/": "Contrat annuel", "/piegeur-agree/": "Piégeur agréé",
 }
