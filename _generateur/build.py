@@ -594,10 +594,12 @@ PREUVE = ("<span id='avis-hero'>%s/5 sur Google, %d avis</span>"
           " \u00b7 Certibiocide n\u00b0 " + CERT_NUM +
           " \u00b7 Devis gratuit, d\u00e9placement compris") % (AVIS_NOTE, AVIS_NB)
 
+FICHE_URL = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7"  # fiche Google de Gwendal
+
 # Pastille flottante en bas a gauche : la note Google reste visible sur
 # toutes les pages, sans occuper de hauteur. Le coin droit est deja pris
 # par l'assistant et le bouton de remontee. avis.js la met a jour en direct.
-AVIS_FLOT = ("<a class='avis-flot' id='avis-flot' href='/avis/'>"
+AVIS_FLOT = ("<a class='avis-flot' id='avis-flot' href='" + FICHE_URL + "' target='_blank' rel='noopener'>"
              # Logo officiel Google Maps, non modifie, a sa taille native de
              # 98 x 18 px, zone de degagement assuree en CSS : exige par les
              # regles d'attribution, comme en bas de la page des avis.
@@ -1543,6 +1545,10 @@ CSS += """
 """
 
 open(OUT + "/style.css", "w", encoding="utf-8").write(CSS)
+# Le script et la pastille doivent pointer vers la meme fiche : on
+# recopie FICHE_URL dans le script plutot que de tenir deux adresses.
+AVIS_JS = AVIS_JS.replace('var AVIS_LIEN_FICHE = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7";',
+                          'var AVIS_LIEN_FICHE = "%s";' % FICHE_URL)
 open(OUT + "/avis.js", "w", encoding="utf-8").write("var AVIS_DATA = " + open("/home/claude/assets/avis.json", encoding="utf-8").read() + ";\n" + AVIS_JS)
 for _f in ("avis.json", "avis.exemple.json"):
     shutil.copy("/home/claude/assets/" + _f, OUT + "/" + _f)
