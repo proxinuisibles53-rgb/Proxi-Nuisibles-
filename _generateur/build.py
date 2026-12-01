@@ -594,6 +594,13 @@ PREUVE = ("<span id='avis-hero'>%s/5 sur Google, %d avis</span>"
           " \u00b7 Certibiocide n\u00b0 " + CERT_NUM +
           " \u00b7 Devis gratuit, d\u00e9placement compris") % (AVIS_NOTE, AVIS_NB)
 
+# Pastille flottante en bas a gauche : la note Google reste visible sur
+# toutes les pages, sans occuper de hauteur. Le coin droit est deja pris
+# par l'assistant et le bouton de remontee. avis.js la met a jour en direct.
+AVIS_FLOT = ("<a class='avis-flot' id='avis-flot' href='/avis/'>"
+             "<span class='et' aria-hidden='true'>\u2605\u2605\u2605\u2605\u2605</span>"
+             "<span class='nt'>%s/5</span><span class='nb'>%d avis Google</span></a>") % (AVIS_NOTE, AVIS_NB)
+
 AVIS_MINI = ("<section class='sec alt' id='avis-mini' hidden><div class='wrap'><span class='label'>La parole à mes clients</span>"
              "<h2>Ce que disent mes clients sur Google</h2><div id='avis-widget-mini'></div>"
              "<p><a class='btn' href='/avis/'>Lire les avis de mes clients \u2197</a></p></div></section>")
@@ -913,7 +920,7 @@ def home_page(path, d, title, meta, scripts):
     h.append(faq_html(d))
     h.append(AVIS_MINI)
     h.append(CTA)
-    h.append(FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
+    h.append((AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
     return "".join(h)
 
 MEDIA = {
@@ -1157,7 +1164,7 @@ def render(path, d):
         h.append(AVIS)
     if d["kind"] != "legal":
         h.append(CTA)
-    h.append(FOOT + "<script src='/site.js'></script><script src='/avis.js'></script>" + d.get("js", "") + "</body></html>")
+    h.append((AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script>" + d.get("js", "") + "</body></html>")
     return "".join(h)
 
 CSS = """
@@ -1214,6 +1221,12 @@ details p{margin:10px 0 0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
+/* Pastille flottante des avis. Le coin droit est pris par l'assistant et
+   le bouton de remontee : elle se pose a gauche. */
+.avis-flot{position:fixed;left:16px;bottom:16px;z-index:49;display:flex;align-items:center;gap:7px;padding:9px 14px;background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;font-size:.95rem;font-weight:700;line-height:1}
+.avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
+.avis-flot .et{color:#f5a623;letter-spacing:-1px}
+.avis-flot .nb{font-weight:500;font-size:.85rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -1238,6 +1251,8 @@ details p{margin:10px 0 0}
 .fgrid{gap:18px;grid-template-columns:1fr}
 .fgrid ul{columns:2;column-gap:16px}
 .fgrid li{break-inside:avoid}
+.avis-flot{left:8px;bottom:10px;padding:7px 11px;font-size:.86rem}
+.avis-flot .nb{font-size:.78rem}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
 .hero{padding:30px 0 34px}
@@ -1335,7 +1350,8 @@ var AVIS_MAX = 6;
 (function () {
   var section = document.getElementById("avis");
   var mini = document.getElementById("avis-mini");
-  if (!section && !mini) { return; }
+  var flot = document.getElementById("avis-flot");
+  if (!section && !mini && !flot) { return; }
   var box = document.getElementById("avis-widget");
   var minibox = document.getElementById("avis-widget-mini");
   if (section) { section.hidden = false; }
@@ -1404,6 +1420,11 @@ var AVIS_MAX = 6;
   }
   function dessiner(moy, total, liste, maj) {
     if (AVIS_HTML) { return; }
+    if (flot && total) {
+      var fn = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
+      flot.querySelector(".nt").textContent = fn + "/5";
+      flot.querySelector(".nb").textContent = total + " avis Google";
+    }
     var hero = document.getElementById("avis-hero");
     if (hero && total) {
       var n = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");

@@ -47,7 +47,8 @@ var AVIS_MAX = 6;
 (function () {
   var section = document.getElementById("avis");
   var mini = document.getElementById("avis-mini");
-  if (!section && !mini) { return; }
+  var flot = document.getElementById("avis-flot");
+  if (!section && !mini && !flot) { return; }
   var box = document.getElementById("avis-widget");
   var minibox = document.getElementById("avis-widget-mini");
   if (section) { section.hidden = false; }
@@ -116,6 +117,11 @@ var AVIS_MAX = 6;
   }
   function dessiner(moy, total, liste, maj) {
     if (AVIS_HTML) { return; }
+    if (flot && total) {
+      var fn = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
+      flot.querySelector(".nt").textContent = fn + "/5";
+      flot.querySelector(".nb").textContent = total + " avis Google";
+    }
     var hero = document.getElementById("avis-hero");
     if (hero && total) {
       var n = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
