@@ -870,9 +870,8 @@ def home_page(path, d, title, meta, scripts):
          (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, SAISON]
     _hc, _hb = hero_media("/")
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
-             "<div class='actions'><a class='btn' href='tel:%s'>Appelez-moi</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
-             "<p class='facts'>%s</p></div></div></section>" %
-             (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"]), TEL, PREUVE))
+             "</div></div></section>" %
+             (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"])))
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
     _faits = ("<li><strong>Depuis 2016</strong><span>dans la lutte contre les nuisibles</span></li>"
