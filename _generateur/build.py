@@ -1223,10 +1223,10 @@ details p{margin:10px 0 0}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 /* Pastille flottante des avis. Le coin droit est pris par l'assistant et
    le bouton de remontee : elle se pose a gauche. */
-.avis-flot{position:fixed;left:16px;bottom:16px;z-index:49;display:flex;align-items:center;gap:7px;padding:9px 14px;background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;font-size:.95rem;font-weight:700;line-height:1}
+.avis-flot{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:10px;padding:14px 22px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;font-size:1.18rem;font-weight:700;line-height:1}
 .avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
-.avis-flot .et{color:#f5a623;letter-spacing:-1px}
-.avis-flot .nb{font-weight:500;font-size:.85rem;opacity:.75}
+.avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.3rem}
+.avis-flot .nb{font-weight:500;font-size:1rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -1251,7 +1251,8 @@ details p{margin:10px 0 0}
 .fgrid{gap:18px;grid-template-columns:1fr}
 .fgrid ul{columns:2;column-gap:16px}
 .fgrid li{break-inside:avoid}
-.avis-flot{left:8px;bottom:10px;padding:7px 11px;font-size:.86rem}
+.avis-flot{left:8px;bottom:10px;padding:7px 11px;border-width:2px;font-size:.86rem;gap:7px}
+.avis-flot .et{font-size:.9rem}
 .avis-flot .nb{font-size:.78rem}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
