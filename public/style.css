@@ -77,7 +77,7 @@ details p{margin:10px 0 0}
 .foot ul{list-style:none;padding:0;margin:0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
-@media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.hero{padding:48px 0 40px}.top{position:static}}
+@media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -104,7 +104,9 @@ details p{margin:10px 0 0}
 .fgrid li{break-inside:avoid}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
-.hero h1{font-size:1.65rem;line-height:1.2}
+.hero{padding:30px 0 34px}
+.hero h1{font-size:1.65rem;line-height:1.2;margin:6px 0 10px}
+.hero .actions{margin-top:14px}
 .hero .label{font-size:.8rem}
 .hero p{font-size:.95rem}
 .saison .wrap{padding-top:18px;padding-bottom:18px}

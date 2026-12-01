@@ -382,7 +382,7 @@ home_pre = ("<section class='sec'><div class='wrap'><h2>Ce que je traite</h2><di
             "</div></div></section>" +
             "<section class='sec alt'><div class='wrap'><h2>Où j'interviens</h2><p>De Laval à Rennes, en passant par Vitré et Fougères. Choisissez votre commune.</p><ul class='chips'>" +
             "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (c[0], c[1]) for c in CITIES) + "</ul></div></section>")
-add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitré, et dans toute la Mayenne et l'Ille-et-Vilaine",
+add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitré, en Mayenne et Ille-et-Vilaine",
     title="Dératisation, Désinsectisation, Frelons | Proxinuisibles",
     meta="Anti-nuisibles en Mayenne et Ille-et-Vilaine : rats, insectes, frelons, guêpes, punaises de lit. Intervention rapide, devis gratuit. Appelez-nous.",
     lead="Rats, souris, insectes, frelons, guêpes, punaises de lit : j'interviens chez les particuliers, les agriculteurs et les professionnels en Mayenne et en Ille-et-Vilaine. Devis gratuit.",
@@ -861,7 +861,7 @@ def home_page(path, d, title, meta, scripts):
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
              "<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
              "<p class='facts'>%s</p></div></div></section>" %
-             (_hc, _hb, T("Dératiseur et désinsectisation · Mayenne et Ille-et-Vilaine"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, PREUVE))
+             (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, PREUVE))
     h.append(AVIS_MINI)
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
@@ -1213,7 +1213,7 @@ details p{margin:10px 0 0}
 .foot ul{list-style:none;padding:0;margin:0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
-@media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.hero{padding:48px 0 40px}.top{position:static}}
+@media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -1240,7 +1240,9 @@ details p{margin:10px 0 0}
 .fgrid li{break-inside:avoid}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
-.hero h1{font-size:1.65rem;line-height:1.2}
+.hero{padding:30px 0 34px}
+.hero h1{font-size:1.65rem;line-height:1.2;margin:6px 0 10px}
+.hero .actions{margin-top:14px}
 .hero .label{font-size:.8rem}
 .hero p{font-size:.95rem}
 .saison .wrap{padding-top:18px;padding-bottom:18px}
