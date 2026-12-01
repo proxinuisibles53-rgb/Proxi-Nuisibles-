@@ -156,7 +156,7 @@ _DFAQ = [
  ("Travaillez-vous avec les agences et les syndics ?", "Oui, régulièrement : devis avant, compte rendu écrit après, sur un logement comme sur plusieurs."),
  ("Évacuez-vous un matelas infesté par les punaises ?", "Oui, et en le protégeant avant de le sortir, pour ne pas disséminer les punaises dans le reste du bâtiment."),
  ("Quels moyens de paiement acceptez-vous ?", "Carte bancaire, espèces, chèque et virement. Le devis est gratuit et le déplacement est compris."),
- ("Sous quel délai intervenez-vous ?", "Je me déplace pour le devis sous 24 à 48 heures en général. La date du débarras se fixe ensuite avec vous, selon le volume."),
+ ("Sous quel délai intervenez-vous ?", "Je vous rappelle dans la journée et on convient d'un passage pour le devis. La date du débarras se fixe ensuite avec vous, selon le volume."),
 ]
 
 import itertools as _dit
