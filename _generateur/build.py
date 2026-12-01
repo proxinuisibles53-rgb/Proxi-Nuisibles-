@@ -208,8 +208,8 @@ add("/particuliers/", h1="Anti-nuisibles pour particuliers en Mayenne et Ille-et
     secs=[("Les problèmes que je règle", "- Rats et souris dans la maison, le garage ou le jardin\n- Nids de frelons et de guêpes\n- Punaises de lit, puces, cafards, fourmis\n- Chenilles processionnaires et taupes"),
           ("Comment ça se passe", "Vous m'appelez ou m'envoyez une photo, je vous donne un devis gratuit, puis nous fixons un créneau. Je vous explique chaque étape et les précautions à prendre.")],
     faq=[("Le devis est-il gratuit ?", "Oui, le diagnostic et le devis sont gratuits.")], kind="cible")
-add("/collectivites/", h1="Nuisibles : communes, mairies et collectivités",
-    title="Nuisibles pour les communes et collectivités (53 et 35)",
+add("/collectivites-mairies/", h1="Collectivités et mairies : dératisation et nuisibles",
+    title="Collectivités et mairies : nuisibles en 53 et 35",
     meta="Dératisation des réseaux d'assainissement et des bâtiments communaux, nids de guêpes et de frelons sur le domaine public. Mayenne et Ille-et-Vilaine.",
     lead="Une commune tient plusieurs fronts à la fois : son réseau d'assainissement, ses écoles, ses terrains de sport, ses bâtiments et tout ce qui pousse ou niche sur le domaine public. Je traite l'ensemble avec un seul interlocuteur, un tarif fixé à l'avance et un compte rendu écrit à chaque passage, utilisable en conseil municipal comme devant un administré.",
     secs=[("Les réseaux d'assainissement",
@@ -389,7 +389,7 @@ add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitr�
     pre=home_pre,
     secs=[("Particuliers, agriculteurs et professionnels", "Une infestation ne prévient pas. Je propose des interventions ponctuelles et des contrats de suivi annuels pour les restaurants, boulangeries, traiteurs, cuisines collectives, agences immobilières et syndics."),
           ],
-    links=[("Pour qui", [("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Professionnels", "/professionnels/"), ("Agences et syndics", "/agences-syndics/"), ("Collectivités et mairies", "/collectivites/"), ("Contrat annuel", "/contrat-annuel-deratisation/")])],
+    links=[("Pour qui", [("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Professionnels", "/professionnels/"), ("Agences et syndics", "/agences-syndics/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Contrat annuel", "/contrat-annuel-deratisation/")])],
     faq=[("Combien coûte la destruction d'un nid de frelons ?", "Le prix dépend de la hauteur et de l'accessibilité du nid. Appelez ou envoyez une photo, je vous donne un devis gratuit."),
          ("Quelles communes couvrez-vous ?", "Toute la Mayenne et l'Ille-et-Vilaine, de Laval à Rennes. Si votre commune n'est pas listée, appelez-moi."),
          ("Intervenez-vous en urgence ?", "Appelez-moi et nous convenons d'un créneau le plus tôt possible selon la situation.")], kind="home")
@@ -566,7 +566,7 @@ FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
         foot_col("Zones", [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
         foot_col("Professionnels", [("Restaurant", "/deratisation-restaurant-laval/"), ("Boulangerie", "/deratisation-boulangerie-laval/"), ("Boucherie", "/deratisation-boucherie-laval/"), ("Traiteur", "/deratisation-traiteur-laval/"), ("Cuisine collective", "/deratisation-cuisine-collective-laval/"), ("Contrat annuel", "/contrat-annuel-deratisation/"), ("Contrats métiers de bouche", "/contrats-metiers-de-bouche/"), ("Agences et syndics", "/agences-syndics/")]) +
-        foot_col("Proxinuisibles", [("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
+        foot_col("Proxinuisibles", [("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
 
 ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expanded='false' aria-label='Poser une question ou me contacter'>"
@@ -577,7 +577,7 @@ ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expa
              "<form class='asst-form'><input class='asst-q' type='text' maxlength='120' placeholder='Ex. : nid de guêpes, rats à Laval...' aria-label='Votre demande'><button class='btn' type='submit'>Trouver</button></form>"
              "<div class='asst-out' aria-live='polite'></div>"
              "<p class='asst-sub'>Je suis :</p><ul class='asst-quick'><li><a href='/particuliers/'>Particulier</a></li><li><a href='/agriculteurs/'>Agriculteur ou éleveur</a></li>"
-             "<li><a href='/contrats-metiers-de-bouche/'>Commerce de bouche</a></li><li><a href='/professionnels/'>Professionnel ou syndic</a></li><li><a href='/collectivites/'>Mairie ou collectivité</a></li></ul>"
+             "<li><a href='/contrats-metiers-de-bouche/'>Commerce de bouche</a></li><li><a href='/professionnels/'>Professionnel ou syndic</a></li><li><a href='/collectivites-mairies/'>Mairie ou collectivité</a></li></ul>"
              "<div class='asst-act'><a class='btn' href='tel:%s'>\u260e Appeler</a><a class='btn btn-ghost' href='/contact/'>Devis et contact</a></div></div></div>" % TEL)
 TOP_HTML = ("<button type='button' class='toplink' id='toplink' aria-label='Revenir en haut de la page' title='Revenir en haut' hidden>"
             "<svg class='tl-ring' viewBox='0 0 44 44' aria-hidden='true'>"
@@ -1021,7 +1021,7 @@ _CRUMB_NOM = {
  "/mentions-legales/": "Mentions légales", "/debarras/": "Débarras",
  "/particuliers/": "Particuliers", "/professionnels/": "Professionnels",
  "/agriculteurs/": "Agriculteurs et éleveurs", "/agences-syndics/": "Agences et syndics",
- "/collectivites/": "Collectivités et mairies",
+ "/collectivites-mairies/": "Collectivités et mairies",
  "/metiers-de-bouche/": "Métiers de bouche", "/contrats-metiers-de-bouche/": "Contrats métiers de bouche",
  "/contrat-annuel-deratisation/": "Contrat annuel", "/piegeur-agree/": "Piégeur agréé",
 }
@@ -1564,6 +1564,7 @@ _REDIR = [
     ("/prestations/", "/"),
     ("/prestations/*", "/"),
     ("/about/", "/qui-suis-je/"),
+    ("/collectivites/", "/collectivites-mairies/"),
     ("/galerie-photos/", "/"),
     ("/sitemap/", "/"),
 ]
