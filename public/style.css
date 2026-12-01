@@ -82,7 +82,8 @@ details p{margin:10px 0 0}
    le bouton de remontee : elle se pose a gauche. */
 .avis-flot{position:fixed;left:22px;bottom:22px;z-index:49;display:flex;align-items:center;gap:15px;padding:19px 30px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none;font-size:1.5rem;font-weight:700;line-height:1}
 .avis-flot .g{display:block;width:auto;height:23px;padding-right:15px;border-right:1px solid rgba(29,32,22,.22)}
-.avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
+.avis-flot{transition:opacity .25s linear,border-color .15s}
+.avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange);opacity:1}
 .avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.6rem}
 .avis-flot .nb{font-weight:500;font-size:1.2rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :

@@ -1229,7 +1229,8 @@ details p{margin:10px 0 0}
    le bouton de remontee : elle se pose a gauche. */
 .avis-flot{position:fixed;left:22px;bottom:22px;z-index:49;display:flex;align-items:center;gap:15px;padding:19px 30px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none;font-size:1.5rem;font-weight:700;line-height:1}
 .avis-flot .g{display:block;width:auto;height:23px;padding-right:15px;border-right:1px solid rgba(29,32,22,.22)}
-.avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
+.avis-flot{transition:opacity .25s linear,border-color .15s}
+.avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange);opacity:1}
 .avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.6rem}
 .avis-flot .nb{font-weight:500;font-size:1.2rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
@@ -1565,7 +1566,33 @@ for(var i=0;i<L.length;i++){L[i].addEventListener('click',function(){
 });}
 maj();})();
 """
-SITE_JS = SITE_JS + FORM_JS + TOP_JS + SAISON_JS
+AVIS_FLOT_JS = """
+/* La pastille d'avis s'efface a mesure qu'on descend : pleine en haut de
+   page, transparente en bas. Au survol elle revient entiere. */
+(function(){
+  var f=document.getElementById('avis-flot');if(!f)return;
+  var survol=false,tick=false;
+  function maj(){
+    var doc=document.documentElement;
+    var y=window.pageYOffset||doc.scrollTop;
+    var max=(doc.scrollHeight-window.innerHeight)||1;
+    var r=Math.min(1,Math.max(0,y/max));
+    var o=survol?1:1-r;
+    f.style.opacity=o.toFixed(3);
+    f.style.pointerEvents=o<0.06?'none':'auto';
+    tick=false;}
+  function demande(){if(!tick){tick=true;requestAnimationFrame(maj);}}
+  f.addEventListener('mouseenter',function(){survol=true;maj();});
+  f.addEventListener('mouseleave',function(){survol=false;maj();});
+  f.addEventListener('focus',function(){survol=true;maj();});
+  f.addEventListener('blur',function(){survol=false;maj();});
+  window.addEventListener('scroll',demande,{passive:true});
+  window.addEventListener('resize',demande);
+  maj();
+})();
+"""
+
+SITE_JS = SITE_JS + FORM_JS + TOP_JS + SAISON_JS + AVIS_FLOT_JS
 CARTE_JS = """
 (function(){var el=document.getElementById('carte');if(!el||typeof L==='undefined')return;
 var tactile=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;

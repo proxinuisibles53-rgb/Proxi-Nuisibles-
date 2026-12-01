@@ -113,3 +113,26 @@ for(var i=0;i<L.length;i++){L[i].addEventListener('click',function(){
 });}
 maj();})();
 (function(){var b=document.querySelector('.saison');if(!b){return;}var d=new Date(),m=d.getMonth()+1,j=d.getDate();var ouvert=(m===10&&j>=15)||m===11||m===12||m===1||m===2||(m===3&&j<=15);if(!ouvert){return;}b.hidden=false;})();
+/* La pastille d'avis s'efface a mesure qu'on descend : pleine en haut de
+   page, transparente en bas. Au survol elle revient entiere. */
+(function(){
+  var f=document.getElementById('avis-flot');if(!f)return;
+  var survol=false,tick=false;
+  function maj(){
+    var doc=document.documentElement;
+    var y=window.pageYOffset||doc.scrollTop;
+    var max=(doc.scrollHeight-window.innerHeight)||1;
+    var r=Math.min(1,Math.max(0,y/max));
+    var o=survol?1:1-r;
+    f.style.opacity=o.toFixed(3);
+    f.style.pointerEvents=o<0.06?'none':'auto';
+    tick=false;}
+  function demande(){if(!tick){tick=true;requestAnimationFrame(maj);}}
+  f.addEventListener('mouseenter',function(){survol=true;maj();});
+  f.addEventListener('mouseleave',function(){survol=false;maj();});
+  f.addEventListener('focus',function(){survol=true;maj();});
+  f.addEventListener('blur',function(){survol=false;maj();});
+  window.addEventListener('scroll',demande,{passive:true});
+  window.addEventListener('resize',demande);
+  maj();
+})();
