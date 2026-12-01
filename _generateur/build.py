@@ -870,9 +870,9 @@ def home_page(path, d, title, meta, scripts):
          (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, SAISON]
     _hc, _hb = hero_media("/")
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
-             "<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
+             "<div class='actions'><a class='btn' href='tel:%s'>Appelez-moi</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
              "<p class='facts'>%s</p></div></div></section>" %
-             (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, PREUVE))
+             (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"]), TEL, PREUVE))
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
     _faits = ("<li><strong>Depuis 2016</strong><span>dans la lutte contre les nuisibles</span></li>"
@@ -1227,11 +1227,11 @@ details p{margin:10px 0 0}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 /* Pastille flottante des avis. Le coin droit est pris par l'assistant et
    le bouton de remontee : elle se pose a gauche. */
-.avis-flot{position:fixed;left:20px;bottom:20px;z-index:49;display:flex;align-items:center;gap:12px;padding:15px 24px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;font-size:1.25rem;font-weight:700;line-height:1}
-.avis-flot .g{display:block;width:98px;height:18px;padding-right:12px;border-right:1px solid rgba(29,32,22,.22)}
+.avis-flot{position:fixed;left:22px;bottom:22px;z-index:49;display:flex;align-items:center;gap:15px;padding:19px 30px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none;font-size:1.5rem;font-weight:700;line-height:1}
+.avis-flot .g{display:block;width:auto;height:23px;padding-right:15px;border-right:1px solid rgba(29,32,22,.22)}
 .avis-flot:hover,.avis-flot:focus-visible{border-color:var(--orange)}
-.avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.35rem}
-.avis-flot .nb{font-weight:500;font-size:1.05rem;opacity:.75}
+.avis-flot .et{color:#f5a623;letter-spacing:-1px;font-size:1.6rem}
+.avis-flot .nb{font-weight:500;font-size:1.2rem;opacity:.75}
 /* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
    l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
    masque ni retire, tout est resserre et mis sur deux colonnes. */
@@ -1256,10 +1256,10 @@ details p{margin:10px 0 0}
 .fgrid{gap:18px;grid-template-columns:1fr}
 .fgrid ul{columns:2;column-gap:16px}
 .fgrid li{break-inside:avoid}
-.avis-flot{left:8px;bottom:10px;padding:9px 13px;border-width:2px;font-size:1rem;gap:8px}
-.avis-flot .g{padding-right:8px}
-.avis-flot .et{font-size:1rem}
-.avis-flot .nb{font-size:.86rem}
+.avis-flot{left:8px;bottom:10px;padding:11px 15px;border-width:2px;font-size:1.12rem;gap:9px}
+.avis-flot .g{height:19px;padding-right:9px}
+.avis-flot .et{font-size:1.12rem}
+.avis-flot .nb{font-size:.95rem}
 /* Le H1 est un titre de referencement : sur un telephone il faisait sept
    lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
 .hero{padding:30px 0 34px}
@@ -1269,6 +1269,13 @@ details p{margin:10px 0 0}
 .hero p{font-size:.95rem}
 .saison .wrap{padding-top:18px;padding-bottom:18px}
 .saison p{font-size:.86rem;line-height:1.45}
+}
+/* Petits telephones : la pastille reprend une taille qui tient sur 320 px. */
+@media(max-width:380px){
+.avis-flot{padding:8px 12px;font-size:.95rem;gap:7px}
+.avis-flot .g{height:16px;padding-right:7px}
+.avis-flot .et{font-size:.95rem}
+.avis-flot .nb{font-size:.82rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
