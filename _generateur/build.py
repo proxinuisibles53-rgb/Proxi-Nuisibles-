@@ -865,12 +865,25 @@ def home_page(path, d, title, meta, scripts):
     h.append(AVIS_MINI)
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
-    h.append("<section class='sec alt'><div class='wrap'><span class='label'>Pourquoi me choisir</span><h2>Un interlocuteur, une méthode, un suivi</h2><div class='why'>"
-             + "".join("<div><span class='num'>%s</span><h3>%s</h3><p>%s</p></div>" % (n, T(t), T(p)) for n, t, p in [
-                 ("01", "Un interlocuteur unique", "Je prends moi-même en charge votre problème, du premier appel au suivi, avec des explications claires à chaque étape."),
-                 ("02", "Une méthode adaptée", "J'identifie le nuisible et les zones d'activité avant de choisir le traitement adapté aux lieux."),
-                 ("03", "Un secteur que je connais", "J'interviens en Mayenne et en Ille-et-Vilaine, de Laval à Rennes, en ville comme à la campagne, pour des petites ou des plus grosses bêtes.")])
-             + "</div></div></section>")
+    _faits = ("<li><strong>Depuis 2016</strong><span>dans la lutte contre les nuisibles</span></li>"
+              "<li><strong>Ind\u00e9pendant depuis 2024</strong><span>un seul interlocuteur, du devis au suivi</span></li>"
+              "<li><strong>Mayenne et Ille-et-Vilaine</strong><span>de Laval \u00e0 Rennes, particuliers et professionnels</span></li>"
+              "<li><strong>Certibiocide n\u00b0 %s</strong><span>produits homologu\u00e9s, loi EGalim</span></li>" % CERT_NUM +
+              "<li><strong>8h - 21h en semaine</strong><span>9h - 18h le samedi et le dimanche</span></li>"
+              "<li><strong>Rappel dans la journ\u00e9e</strong><span>urgences r\u00e9elles en priorit\u00e9</span></li>"
+              "<li><strong>Devis gratuit, d\u00e9placement compris</strong><span>CB, esp\u00e8ces, ch\u00e8que et virement</span></li>")
+    _liens = ("<li><a href='/qui-suis-je/'>Mon parcours</a></li>"
+              "<li><a href='/zones-intervention/'>Mes zones d\u2019intervention</a></li>"
+              "<li><a href='/questions-frequentes/'>Questions fr\u00e9quentes</a></li>"
+              "<li><a href='/contact/'>Devis gratuit</a></li>")
+    h.append("<section class='sec alt' id='gwendal'><div class='wrap'><span class='label'>Qui suis-je ?</span>"
+             "<h2>%s</h2><p>%s</p><ul class='faits'>%s</ul><ul class='chips'>%s</ul></div></section>" % (
+                 T("Moi, c'est Gwendal, d\u00e9ratiseur \u00e0 Port-Brillet"),
+                 T("Je suis \u00e0 la t\u00eate de Proxinuisibles et j'interviens moi-m\u00eame, du premier appel "
+                   "jusqu'au suivi : chez les particuliers, les agriculteurs, les professionnels et les agences, "
+                   "en Mayenne et en Ille-et-Vilaine. Vous avez un seul interlocuteur, qui vous explique ce qu'il "
+                   "fait et pourquoi."),
+                 _faits, _liens))
     h.append("<section class='sec'><div class='wrap'><div class='cert'><span class='label'>Certification</span><h2>Certibiocide n° " + CERT_NUM + "</h2><p>Ce certificat est obligatoire depuis le 1er juillet 2015. Vous pouvez vérifier sa validité sur le site officiel : il suffit de saisir mon numéro de certificat, " + CERT_NUM + ", et mon nom, Renault.</p><a class='btn btn-ghost' href='" + CERT_URL + "' target='_blank' rel='noopener'>Vérifier mon certificat \u2197</a></div></div></section>")
     h.append("<section class='sec'><div class='wrap'><div class='band'><span class='label'>Nouveau</span><h2>Débarras : je vide, et je traite ce qui s'y cachait</h2>"
              "<p>%s</p><a class='btn' href='/debarras/'>Découvrir le débarras \u2197</a></div></div></section>" %
@@ -879,15 +892,6 @@ def home_page(path, d, title, meta, scripts):
              "<p>%s</p><p>%s</p><a class='btn' href='https://www.experts-guepes-frelons.fr/' target='_blank' rel='noopener'>Découvrir le groupement \u2197</a> <a href='https://www.experts-guepes-frelons.fr/' target='_blank' rel='noopener' style='color:#fff;margin-left:14px;text-decoration:underline'>www.experts-guepes-frelons.fr</a></div></div></div></div></section>" %
              (T("Je fais partie des Experts Guêpes et Frelons, un groupement d'indépendants pour une lutte raisonnée et durable. Son objectif : appliquer les méthodes les plus sûres connues à ce jour pour les nids de frelons et les chenilles processionnaires, en limitant l'impact sur la santé, l'environnement, la biodiversité et la sécurité des intervenants."),
               T("Chaque membre est indépendant, titulaire d'un Certibiocide valable et assuré en responsabilité civile professionnelle. Nous échangeons entre nous lors des interventions délicates, pour vous garantir une intervention sûre.")))
-    h.append("<section class='sec'><div class='wrap'><span class='label'>En bref</span><h2>Un artisan, un suivi direct</h2><ul class='faits'>"
-             "<li><strong>Depuis 2016</strong><span>dans la lutte contre les nuisibles</span></li>"
-             "<li><strong>Ind\u00e9pendant depuis 2024</strong><span>un seul interlocuteur, du devis au suivi</span></li>"
-             "<li><strong>Mayenne et Ille-et-Vilaine</strong><span>de Laval \u00e0 Rennes, particuliers et professionnels</span></li>"
-             "<li><strong>Certibiocide n\u00b0 " + CERT_NUM + "</strong><span>produits homologu\u00e9s, loi EGalim</span></li>"
-             "<li><strong>8h - 21h en semaine</strong><span>9h - 18h le samedi et le dimanche</span></li>"
-             "<li><strong>Rappel dans la journ\u00e9e</strong><span>urgences r\u00e9elles en priorit\u00e9</span></li>"
-             "<li><strong>Devis gratuit, d\u00e9placement compris</strong><span>CB, esp\u00e8ces, ch\u00e8que et virement</span></li>"
-             "</ul></div></section>")
     h.append("<section class='sec alt'><div class='wrap'><span class='label'>Me suivre</span><h2>Mes interventions au quotidien</h2>"
              "<div class='socgrid'>"
              "<a class='soc' href='https://www.facebook.com/profile.php?id=61557433013899' target='_blank' rel='noopener'>"
@@ -903,17 +907,10 @@ def home_page(path, d, title, meta, scripts):
     h.append("<section class='sec'><div class='wrap'><span class='label'>Ma méthode</span><h2>Observer. Traiter. Contrôler.</h2><p>%s</p>"
              "<div class='steps'><div><span class='num'>01</span>Échange et diagnostic</div><div><span class='num'>02</span>Protocole adapté aux lieux</div><div><span class='num'>03</span>Intervention et suivi</div></div>"
              "<a class='btn' href='/contact/'>Parlons de votre situation \u2197</a></div></section>" %
-             T("Chaque lieu est différent. Je commence par comprendre où les nuisibles circulent et pourquoi ils sont présents. J'explique ensuite le traitement proposé et les étapes de suivi."))
-    h.append("<section class='sec'><div class='wrap'><span class='label'>Proxinuisibles</span><h2>%s</h2><p>%s</p><p>%s</p><ul class='chips'>%s</ul></div></section>" %
-             (T("Dératisation et destruction de nids depuis Port-Brillet"),
-              T("Je suis Gwendal, à la tête de Proxinuisibles. J'interviens chez les particuliers, les agriculteurs, les professionnels et les agences en Mayenne et en Ille-et-Vilaine."),
-              T("Je cherche les indices, je vous explique ce que je vais faire et je précise comment se passe le suivi. Chaque prestation a sa page détaillée."),
-              "<li><a href='/qui-suis-je/'>Mon parcours</a></li><li><a href='/zones-intervention/'>Mes zones d'intervention</a></li><li><a href='/questions-frequentes/'>Questions fréquentes</a></li><li><a href='/contact/'>Devis gratuit</a></li>".replace("d'i", "d\u2019i")))
+             T("Chaque lieu est différent. J'identifie d'abord le nuisible et les zones où il circule, puis je choisis le traitement adapté aux lieux. Je vous explique le protocole et les étapes de suivi avant d'intervenir."))
     h.append("<section class='sec alt'><div class='wrap'><span class='label'>Où j'intervient</span><h2>De Laval à Rennes</h2><ul class='chips'>%s</ul></div></section>".replace("Où j'intervient", T("Où j'interviens")) % chips)
     h.append("<section class='sec'><div class='wrap'><span class='label'>Autour de Port-Brillet</span><h2>Communes où j\u2019interviens à moins de 20 km</h2><p>Une page dédiée par commune, avec les nuisibles du secteur, les conseils utiles et mes coordonnées.</p><ul class='chips'>%s</ul><p><a class='btn btn-ghost' href='/zones-intervention/'>Voir toutes les zones d\u2019intervention \u2197</a></p></div></section>" %
              "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (f[0], f[1]) for f in sorted(FICHES, key=lambda x: x[3]) if "/deratisation-%s/" % f[0] in P))
-    h.append("<section class='sec'><div class='wrap'><span class='label'>Qui suis-je ?</span><h2>Moi, c'est Gwendal.</h2><p>%s</p><a class='btn btn-ghost' href='/qui-suis-je/'>Découvrir mon parcours \u2197</a></div></section>".replace("c'est", "c\u2019est") %
-             T("Depuis le premier appel jusqu'au suivi, je viens moi-même comprendre votre problème de nuisibles et vous expliquer mon intervention."))
     h.append(faq_html(d))
     h.append(CTA)
     h.append(FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
