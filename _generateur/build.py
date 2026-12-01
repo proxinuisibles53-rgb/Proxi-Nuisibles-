@@ -665,6 +665,15 @@ SVG_IG = "<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><rect x='2
 SVG_MSG = "<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 3C6.9 3 2.8 6.5 2.8 10.9c0 2.3 1.1 4.3 2.9 5.8-.1 1-.6 2.4-1.4 3.4 0 0 2.5-.4 4.3-1.7 1 .3 2.1.4 3.4.4 5.1 0 9.2-3.5 9.2-7.9S17.1 3 12 3z'/></svg>"
 from urllib.parse import quote as _url_q
 WA_LIEN = "https://wa.me/33664576655?text=" + _url_q("Bonjour, je vous contacte depuis votre site.")
+
+# Barre d'appel fixe en bas d'ecran, telephone uniquement. Sur mobile
+# l'en-tete n'est pas collant : passe les premiers ecrans, plus aucun
+# lien d'appel n'etait visible.
+BARRE_TEL = ("<div class='barretel'>"
+             "<a class='bt-appel' href='tel:%s'>\u260e Appeler</a>"
+             "<a class='bt-wa' href='%s' target='_blank' rel='noopener'>WhatsApp</a>"
+             "</div>") % (TEL, WA_LIEN)
+
 LIEN_FB = "https://www.facebook.com/profile.php?id=61557433013899"
 LIEN_IG = "https://www.instagram.com/proxinuisibles/"
 UTIL = ("<div class='util'><div class='wrap'>"
@@ -923,7 +932,7 @@ def home_page(path, d, title, meta, scripts):
     h.append(faq_html(d))
     h.append(AVIS_MINI)
     h.append(CTA)
-    h.append((AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
+    h.append(BARRE_TEL + (AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script></body></html>")
     return "".join(h)
 
 MEDIA = {
@@ -1167,7 +1176,7 @@ def render(path, d):
         h.append(AVIS)
     if d["kind"] != "legal":
         h.append(CTA)
-    h.append((AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script>" + d.get("js", "") + "</body></html>")
+    h.append(BARRE_TEL + (AVIS_FLOT if path != "/avis/" else "") + FOOT + "<script src='/site.js'></script><script src='/avis.js'></script>" + d.get("js", "") + "</body></html>")
     return "".join(h)
 
 CSS = """
@@ -1224,6 +1233,17 @@ details p{margin:10px 0 0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
+/* Barre d'appel du bas : telephone seulement, l'en-tete y defile. */
+.barretel{display:none}
+@media(max-width:700px){
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.barretel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:1px;
+padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -3px 14px rgba(0,0,0,.26)}
+.barretel a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+padding:17px 8px;font-size:1.05rem;font-weight:700;text-decoration:none;line-height:1}
+.barretel .bt-appel{flex:2;background:var(--orange);color:var(--dark)}
+.barretel .bt-wa{background:#25d366;color:#07310f}
+}
 /* Pastille flottante des avis. Le coin droit est pris par l'assistant et
    le bouton de remontee : elle se pose a gauche. */
 .avis-flot{position:fixed;left:22px;bottom:22px;z-index:49;display:flex;align-items:center;gap:15px;padding:19px 30px;background:#fff;color:var(--dark);border:3px solid var(--dark);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none;font-size:1.5rem;font-weight:700;line-height:1}
@@ -1512,6 +1532,16 @@ for path, d in P.items():
     folder = OUT + path
     os.makedirs(folder, exist_ok=True)
     open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(render(path, d))
+CSS += """
+/* Dernier mot : ce qui flotte en bas doit passer au-dessus de la barre
+   d'appel. Pose en fin de feuille, apres les blocs qui fixent 'bottom'. */
+@media(max-width:700px){
+.avis-flot{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.asst{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.toplink{bottom:calc(208px + env(safe-area-inset-bottom,0px))}
+}
+"""
+
 open(OUT + "/style.css", "w", encoding="utf-8").write(CSS)
 open(OUT + "/avis.js", "w", encoding="utf-8").write("var AVIS_DATA = " + open("/home/claude/assets/avis.json", encoding="utf-8").read() + ";\n" + AVIS_JS)
 for _f in ("avis.json", "avis.exemple.json"):
