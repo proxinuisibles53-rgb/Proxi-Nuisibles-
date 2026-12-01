@@ -116,6 +116,11 @@ var AVIS_MAX = 6;
   }
   function dessiner(moy, total, liste, maj) {
     if (AVIS_HTML) { return; }
+    var hero = document.getElementById("avis-hero");
+    if (hero && total) {
+      var n = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
+      hero.textContent = n + "/5 sur Google, " + total + " avis";
+    }
     if (minibox) { minibox.innerHTML = ""; minibox.appendChild(resume(moy, total, maj)); }
     if (!box) { return; }
     box.innerHTML = "";

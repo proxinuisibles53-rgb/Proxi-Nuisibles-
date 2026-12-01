@@ -585,6 +585,15 @@ TOP_HTML = ("<button type='button' class='toplink' id='toplink' aria-label='Reve
             "<svg class='tl-arrow' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 6.5l6.5 7.2h-4.1v5.8h-4.8v-5.8H5.5z'/></svg>"
             "</button>")
 FOOT = FOOT + ASST_HTML + TOP_HTML
+_aj = json.load(open("/home/claude/assets/avis.json", encoding="utf-8"))
+AVIS_NB = _aj.get("nombre_total", 0)
+AVIS_NOTE = ("%s" % _aj.get("note_moyenne", 5)).replace(".", ",")
+# Preuve affichee sous le H1. Le nombre vient du fichier ; avis.js le remplace
+# par le compte reel de la fiche Google des que /api/avis repond.
+PREUVE = ("<span id='avis-hero'>%s/5 sur Google, %d avis</span>"
+          " \u00b7 Certibiocide n\u00b0 " + CERT_NUM +
+          " \u00b7 Devis gratuit, d\u00e9placement compris") % (AVIS_NOTE, AVIS_NB)
+
 AVIS_MINI = ("<section class='sec alt' id='avis-mini' hidden><div class='wrap'><span class='label'>La parole à mes clients</span>"
              "<h2>Ce que disent mes clients sur Google</h2><div id='avis-widget-mini'></div>"
              "<p><a class='btn' href='/avis/'>Lire les avis de mes clients \u2197</a></p></div></section>")
@@ -852,7 +861,8 @@ def home_page(path, d, title, meta, scripts):
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
              "<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='#services'>Découvrir mes services</a></div>"
              "<p class='facts'>%s</p></div></div></section>" %
-             (_hc, _hb, T("Dératiseur et désinsectisation · Mayenne et Ille-et-Vilaine"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, T("Mayenne et Ille-et-Vilaine · Particuliers, agriculteurs et professionnels · Diagnostic et devis gratuits")))
+             (_hc, _hb, T("Dératiseur et désinsectisation · Mayenne et Ille-et-Vilaine"), T(d["h1"]), T(d["lead"]), TEL, TEL_D, PREUVE))
+    h.append(AVIS_MINI)
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
     h.append("<section class='sec alt'><div class='wrap'><span class='label'>Pourquoi me choisir</span><h2>Un interlocuteur, une méthode, un suivi</h2><div class='why'>"
@@ -887,7 +897,6 @@ def home_page(path, d, title, meta, scripts):
              "<span class='soc-ico' aria-hidden='true'><svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><rect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='12' r='4.2' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='17.4' cy='6.6' r='1.4'/></svg></span>"
              "<span class='soc-txt'><strong>Instagram</strong><span>Photos et vid\u00e9os de nids, de pi\u00e8ges et de chantiers, prises sur le terrain.</span><span class='more'>Voir mon compte \u2197</span></span></a>"
              "</div></div></section>")
-    h.append(AVIS_MINI)
     h.append("<section class='sec'><div class='wrap'><div class='band'><span class='label'>Pour les professionnels</span><h2>Qui surveille votre établissement entre deux infestations ?</h2>"
              "<p>%s</p><a class='btn' href='/contrat-annuel-deratisation/'>Découvrir le contrat annuel \u2197</a></div></div></section>" %
              T("Restaurant, boulangerie, commerce, entrepôt ou bâtiment public : je mets en place un contrat annuel adapté à votre site, avec des passages réguliers et un compte rendu écrit."))
@@ -1208,6 +1217,38 @@ details p{margin:10px 0 0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.hero{padding:48px 0 40px}.top{position:static}}
+/* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
+   l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
+   masque ni retire, tout est resserre et mis sur deux colonnes. */
+@media(max-width:700px){
+.grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.scard{padding:14px 12px;border-top-width:4px}
+.scard .ico{width:42px;height:42px;margin-bottom:8px}
+.scard .ico svg{width:26px;height:26px}
+.scard .num{font-size:.68rem}
+.scard h3{font-size:1rem;margin:2px 0 6px}
+.scard p{font-size:.82rem;line-height:1.35;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.scard .more{font-size:.82rem}
+.chips{gap:6px;margin-top:14px}
+.chips a{padding:5px 11px;font-size:.84rem}
+.choix{padding:18px 16px}
+.choix ul{columns:2;column-gap:14px}
+.choix li{break-inside:avoid;padding:5px 0;font-size:.86rem;border-top:0}
+.faits{grid-template-columns:1fr 1fr;gap:12px}
+.faits li{padding-left:11px;border-left-width:3px}
+.faits strong{font-size:1rem}
+.faits span{font-size:.8rem}
+.fgrid{gap:18px;grid-template-columns:1fr}
+.fgrid ul{columns:2;column-gap:16px}
+.fgrid li{break-inside:avoid}
+/* Le H1 est un titre de referencement : sur un telephone il faisait sept
+   lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
+.hero h1{font-size:1.65rem;line-height:1.2}
+.hero .label{font-size:.8rem}
+.hero p{font-size:.95rem}
+.saison .wrap{padding-top:18px;padding-bottom:18px}
+.saison p{font-size:.86rem;line-height:1.45}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -1364,6 +1405,11 @@ var AVIS_MAX = 6;
   }
   function dessiner(moy, total, liste, maj) {
     if (AVIS_HTML) { return; }
+    var hero = document.getElementById("avis-hero");
+    if (hero && total) {
+      var n = (moy % 1 === 0) ? String(moy) : moy.toFixed(1).replace(".", ",");
+      hero.textContent = n + "/5 sur Google, " + total + " avis";
+    }
     if (minibox) { minibox.innerHTML = ""; minibox.appendChild(resume(moy, total, maj)); }
     if (!box) { return; }
     box.innerHTML = "";

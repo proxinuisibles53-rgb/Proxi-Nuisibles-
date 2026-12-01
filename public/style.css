@@ -78,6 +78,38 @@ details p{margin:10px 0 0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.hero{padding:48px 0 40px}.top{position:static}}
+/* Densite mobile. Sur un telephone la page faisait 20 000 px de haut :
+   l'essentiel du gachis venait de blocs a une seule colonne. Rien n'est
+   masque ni retire, tout est resserre et mis sur deux colonnes. */
+@media(max-width:700px){
+.grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.scard{padding:14px 12px;border-top-width:4px}
+.scard .ico{width:42px;height:42px;margin-bottom:8px}
+.scard .ico svg{width:26px;height:26px}
+.scard .num{font-size:.68rem}
+.scard h3{font-size:1rem;margin:2px 0 6px}
+.scard p{font-size:.82rem;line-height:1.35;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.scard .more{font-size:.82rem}
+.chips{gap:6px;margin-top:14px}
+.chips a{padding:5px 11px;font-size:.84rem}
+.choix{padding:18px 16px}
+.choix ul{columns:2;column-gap:14px}
+.choix li{break-inside:avoid;padding:5px 0;font-size:.86rem;border-top:0}
+.faits{grid-template-columns:1fr 1fr;gap:12px}
+.faits li{padding-left:11px;border-left-width:3px}
+.faits strong{font-size:1rem}
+.faits span{font-size:.8rem}
+.fgrid{gap:18px;grid-template-columns:1fr}
+.fgrid ul{columns:2;column-gap:16px}
+.fgrid li{break-inside:avoid}
+/* Le H1 est un titre de referencement : sur un telephone il faisait sept
+   lignes et repoussait le bouton d'appel sous la ligne de flottaison. */
+.hero h1{font-size:1.65rem;line-height:1.2}
+.hero .label{font-size:.8rem}
+.hero p{font-size:.95rem}
+.saison .wrap{padding-top:18px;padding-bottom:18px}
+.saison p{font-size:.86rem;line-height:1.45}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .label{display:inline-block;font-size:.95rem;font-weight:600;color:var(--olive);margin:0 0 .8em;padding-left:14px;border-left:4px solid var(--orange)}
