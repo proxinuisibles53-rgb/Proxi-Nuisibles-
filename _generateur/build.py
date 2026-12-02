@@ -570,7 +570,7 @@ FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
 
 ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expanded='false' aria-label='Poser une question ou me contacter'>"
-             "<span class='asst-bulle'>Une question ?<br><b>Je vous oriente !</b></span><img src='/logo-petit.webp' alt='' width='95' height='160'></button>"
+             "<span class='asst-bulle'>Une question ?<br><b>Je vous oriente !</b></span><img class='asst-rat' src='/logo-petit.webp' alt='' width='95' height='160'></button>"
              "<div class='asst-panel' role='dialog' aria-label='Poser une question' hidden>"
              "<div class='asst-head'><strong>Une question ? Je vous oriente.</strong><button type='button' class='asst-close' aria-label='Fermer'>\u00d7</button></div>"
              "<p class='asst-msg'>Dites-moi ce qui se passe : je vous envoie vers la bonne page du site.</p>"
@@ -765,9 +765,15 @@ SAISON_JS = ("(function(){var b=document.querySelector('.saison');if(!b){return;
 GUIRLANDE = "<div class='guirlande' hidden aria-hidden='true'></div>"
 
 GUIRLANDE_JS = """
-(function(){var g=document.querySelector('.guirlande');if(!g){return;}
+(function(){
   var d=new Date(),m=d.getMonth()+1,j=d.getDate();
-  if(m===12||(m===1&&j<=5)){g.hidden=false;}
+  if(!(m===12||(m===1&&j<=5))){return;}
+  var g=document.querySelector('.guirlande');if(g){g.hidden=false;}
+  /* Le rat flottant passe en tenue de Pere Noel. Seul celui du coin bas droit :
+     le logo de l'en-tete utilise la meme image et ne change pas. Les
+     proportions different un peu, d'ou les nouvelles dimensions. */
+  var r=document.querySelector('.asst-rat');
+  if(r){r.src='/rat-noel.webp';r.width=98;r.height=160;}
 })();
 """
 
@@ -1707,7 +1713,7 @@ if(tactile){m.on('click',function(){m.dragging.enable();});}
 })();
 """
 open(OUT + "/site.js", "w", encoding="utf-8").write(SITE_JS)
-for _f in ("logo.webp", "logo-petit.webp", "logo-texte.webp", "favicon.png", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "google-maps.svg"):
+for _f in ("logo.webp", "logo-petit.webp", "logo-texte.webp", "rat-noel.webp", "favicon.png", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "google-maps.svg"):
     shutil.copy("/home/claude/assets/" + _f, OUT + "/" + _f)
 os.makedirs(OUT + "/leaflet", exist_ok=True)
 for _f in ("leaflet.js", "leaflet.css", "LICENSE.txt"):

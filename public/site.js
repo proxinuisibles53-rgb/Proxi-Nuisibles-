@@ -184,7 +184,13 @@ maj();})();
   dim();raf=requestAnimationFrame(pas);
 })();
 
-(function(){var g=document.querySelector('.guirlande');if(!g){return;}
+(function(){
   var d=new Date(),m=d.getMonth()+1,j=d.getDate();
-  if(m===12||(m===1&&j<=5)){g.hidden=false;}
+  if(!(m===12||(m===1&&j<=5))){return;}
+  var g=document.querySelector('.guirlande');if(g){g.hidden=false;}
+  /* Le rat flottant passe en tenue de Pere Noel. Seul celui du coin bas droit :
+     le logo de l'en-tete utilise la meme image et ne change pas. Les
+     proportions different un peu, d'ou les nouvelles dimensions. */
+  var r=document.querySelector('.asst-rat');
+  if(r){r.src='/rat-noel.webp';r.width=98;r.height=160;}
 })();
