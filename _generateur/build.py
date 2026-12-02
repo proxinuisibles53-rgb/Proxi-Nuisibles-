@@ -135,7 +135,7 @@ SV = [
    ("Pourquoi vois-je encore des puces après le traitement ?", "Parce que les cocons éclosent progressivement. Les puces qui émergent entrent en contact avec le produit et meurent. Un second passage est parfois nécessaire ; je vous le dis dès le diagnostic."),
    ("Puis-je rester chez moi ?", "Selon le traitement, vous devrez parfois quitter les lieux quelques heures. Je vous le précise avant l'intervention."),
    ("J'ai des puces alors que je n'ai pas d'animal, est-ce possible ?", "Oui. Elles peuvent venir d'un logement voisin, d'un ancien occupant, d'un animal de passage, ou de rongeurs, de fouines ou d'oiseaux installés dans les combles. Je cherche l'origine.")]),
- ("chenilles-processionnaires", "Chenilles processionnaires", "Traitement des chenilles processionnaires en Mayenne et Ille-et-Vilaine",
+ ("chenilles-processionnaires", "Chenilles processionnaires", "Échenillage des chenilles processionnaires en Mayenne et Ille-et-Vilaine",
   "Chenilles Processionnaires Mayenne | Proxinuisibles",
   "Traitement des chenilles processionnaires du pin et du chêne en Mayenne et Ille-et-Vilaine. Intervention sécurisée, devis gratuit.",
   "Les poils urticants des chenilles processionnaires provoquent des irritations de la peau, des yeux et des voies respiratoires, et sont dangereux pour les chiens. Ne touchez pas aux cocons.",
