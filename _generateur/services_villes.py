@@ -202,12 +202,12 @@ _SVC_DEF = {
 
  "chenilles-processionnaires": dict(
   court="Chenilles processionnaires", stype="Traitement des chenilles processionnaires",
-  h1="Chenilles processionnaires à %(nom)s (%(dep)s) : pièges et retrait des cocons",
+  h1="Chenilles processionnaires à %(nom)s (%(dep)s) : échenillage et écopièges",
   titres=["Chenilles Processionnaires %(nom)s (%(dep)s)", "Chenilles Processionnaires %(nom)s", "Processionnaires %(nom)s | Proxinuisibles"],
   metas=["Chenilles processionnaires à %(nom)s (%(dep)s) : pièges sur les troncs, coupe des cocons, aspiration sans insecticide sur les chênes. Devis gratuit.",
          "Chenilles processionnaires à %(nom)s (%(dep)s) : pièges, coupe des cocons, devis gratuit."],
-  leads=["Un cocon blanc dans un pin, une file de chenilles au pied d'un arbre : à %(nom)s, je pose des pièges sur les troncs, je coupe les cocons et, sur les chênes, je les retire à l'aspirateur, sans insecticide.",
-         "À %(nom)s, je traite les chenilles processionnaires du pin et du chêne chez les particuliers, dans les résidences, les écoles et les espaces verts. Ne touchez pas aux cocons : appelez-moi."],
+  leads=["Un cocon blanc dans un pin, une file de chenilles au pied d'un arbre : à %(nom)s, je pratique l'échenillage, c'est-à-dire la coupe des cocons, je pose des écopièges sur les troncs et, sur les chênes, je retire les chenilles à l'aspirateur, sans insecticide.",
+         "À %(nom)s, je traite les chenilles processionnaires du pin et du chêne chez les particuliers, dans les résidences, les écoles et les espaces verts : échenillage en hiver, quand les cocons sont visibles, et écopièges posés avant la descente. Ne touchez pas aux cocons : appelez-moi."],
   pool=[("Processionnaire du pin ou du chêne ?", "La processionnaire du pin tisse en hiver des cocons blancs et soyeux au bout des branches. Les chenilles en descendent à la fin de l'hiver ou au printemps, en file, pour s'enfouir dans le sol.\nLa processionnaire du chêne vit en colonies sur le tronc et les branches des chênes, plus tard dans la saison. Les deux portent des poils urticants. Je vous dis de quelle espèce il s'agit et quand intervenir."),
         ("Les pièges posés sur le tronc", "Je pose autour du tronc un piège qui intercepte les chenilles au moment de leur descente. Elles sont recueillies dans un sac, sans atteindre le sol, la pelouse ou vos animaux.\nJe règle la pose pour qu'elle soit bien étanche autour de l'écorce, puis je reviens retirer le dispositif à la fin de la période de descente."),
         ("La coupe des cocons en hiver", "Quand les cocons sont visibles et accessibles, je les coupe en hiver, avant que les chenilles n'en sortent. Je coupe le cocon avec la branche qui le porte et je le place dans un sac fermé pour le détruire.\nJe porte une protection complète : les poils urticants se dispersent au moindre geste."),
