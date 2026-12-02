@@ -204,13 +204,14 @@ _SVC_DEF = {
   court="Chenilles processionnaires", stype="Traitement des chenilles processionnaires",
   h1="Chenilles processionnaires à %(nom)s (%(dep)s) : échenillage et écopièges",
   titres=["Chenilles Processionnaires %(nom)s (%(dep)s)", "Chenilles Processionnaires %(nom)s", "Processionnaires %(nom)s | Proxinuisibles"],
-  metas=["Chenilles processionnaires à %(nom)s (%(dep)s) : pièges sur les troncs, coupe des cocons, aspiration sans insecticide sur les chênes. Devis gratuit.",
-         "Chenilles processionnaires à %(nom)s (%(dep)s) : pièges, coupe des cocons, devis gratuit."],
+  metas=["Chenilles processionnaires du pin et du chêne à %(nom)s (%(dep)s) : échenillage, coupe des cocons et écopièges sur les troncs. Devis gratuit.",
+         "Chenilles processionnaires à %(nom)s (%(dep)s) : échenillage, écopièges, devis gratuit."],
   leads=["Un cocon blanc dans un pin, une file de chenilles au pied d'un arbre : à %(nom)s, je pratique l'échenillage, c'est-à-dire la coupe des cocons, je pose des écopièges sur les troncs et, sur les chênes, je retire les chenilles à l'aspirateur, sans insecticide.",
          "À %(nom)s, je traite les chenilles processionnaires du pin et du chêne chez les particuliers, dans les résidences, les écoles et les espaces verts : échenillage en hiver, quand les cocons sont visibles, et écopièges posés avant la descente. Ne touchez pas aux cocons : appelez-moi."],
+  toujours=("La coupe des cocons, ou échenillage",),
   pool=[("Processionnaire du pin ou du chêne ?", "La processionnaire du pin tisse en hiver des cocons blancs et soyeux au bout des branches. Les chenilles en descendent à la fin de l'hiver ou au printemps, en file, pour s'enfouir dans le sol.\nLa processionnaire du chêne vit en colonies sur le tronc et les branches des chênes, plus tard dans la saison. Les deux portent des poils urticants. Je vous dis de quelle espèce il s'agit et quand intervenir."),
         ("Les pièges posés sur le tronc", "Je pose autour du tronc un piège qui intercepte les chenilles au moment de leur descente. Elles sont recueillies dans un sac, sans atteindre le sol, la pelouse ou vos animaux.\nJe règle la pose pour qu'elle soit bien étanche autour de l'écorce, puis je reviens retirer le dispositif à la fin de la période de descente."),
-        ("La coupe des cocons en hiver", "Quand les cocons sont visibles et accessibles, je les coupe en hiver, avant que les chenilles n'en sortent. Je coupe le cocon avec la branche qui le porte et je le place dans un sac fermé pour le détruire.\nJe porte une protection complète : les poils urticants se dispersent au moindre geste."),
+        ("La coupe des cocons, ou échenillage", "Quand les cocons sont visibles et accessibles, je les coupe en hiver, avant que les chenilles n'en sortent. Je coupe le cocon avec la branche qui le porte et je le place dans un sac fermé pour le détruire.\nJe porte une protection complète : les poils urticants se dispersent au moindre geste."),
         ("Sur les chênes, l'aspirateur sans insecticide", "Sur les chênes, je retire les cocons et les chenilles avec un aspirateur, sans aucun insecticide. Rien n'est répandu dans le jardin, près des enfants, des animaux ou d'une aire de jeux.\nLes cocons et les chenilles sont récupérés pour être détruits, au lieu de tomber au sol."),
         ("Un vrai danger pour les enfants et les chiens", "Les poils des chenilles provoquent des démangeaisons, des irritations des yeux et parfois des gênes respiratoires. Ils restent urticants longtemps, même dans un cocon abandonné.\nLes chiens sont particulièrement exposés, car ils flairent et lèchent les chenilles. Si votre chien a été en contact, appelez sans attendre un vétérinaire."),
         ("Particuliers, écoles et collectivités", "J'interviens dans les jardins des particuliers, les résidences, les écoles, les campings, les aires de jeux et les espaces verts communaux.\nPour un site qui accueille du public, je vous aide à organiser les interventions d'une année sur l'autre, car un arbre touché l'est souvent à nouveau."),
@@ -327,13 +328,26 @@ for _svc, _villes in _SVV.items():
         v = {"nom": _nom, "dep": _dep}
         # Même principe que pour les questions : une prestation dont le vivier
         # dépasse six sections les fait toutes tourner.
-        _c3 = _COMB3 if len(D["pool"]) <= 6 else list(_it.combinations(range(len(D["pool"])), 3))
-        # Le pas doit être premier avec le nombre de combinaisons, sinon la
-        # rotation ne parcourt qu'une fraction d'entre elles : avec 84
-        # combinaisons, un pas de 7 n'en atteint que douze.
-        _pas = next(n for n in range(7, 7 + len(_c3)) if _gcd(n, len(_c3)) == 1)
-        _k = (_i * _pas + len(_svc)) % len(_c3)
-        secs = [_loc] + [D["pool"][j] for j in _c3[_k]]
+        _touj = D.get("toujours", ())
+        if _touj:
+            # Une section peut être trop importante pour être tirée au sort :
+            # l'échenillage est la méthode principale de cette prestation, il
+            # doit figurer sur chaque page. Les deux autres continuent de
+            # tourner, pour que les pages ne soient pas identiques.
+            _oblig = [x for x in D["pool"] if x[0] in _touj]
+            _reste = [x for x in D["pool"] if x[0] not in _touj]
+            _cN = list(_it.combinations(range(len(_reste)), max(0, 3 - len(_oblig))))
+            _pas = next(n for n in range(7, 7 + len(_cN)) if _gcd(n, len(_cN)) == 1)
+            _k = (_i * _pas + len(_svc)) % len(_cN)
+            secs = [_loc] + _oblig + [_reste[j] for j in _cN[_k]]
+        else:
+            _c3 = _COMB3 if len(D["pool"]) <= 6 else list(_it.combinations(range(len(D["pool"])), 3))
+            # Le pas doit être premier avec le nombre de combinaisons, sinon la
+            # rotation ne parcourt qu'une fraction d'entre elles : avec 84
+            # combinaisons, un pas de 7 n'en atteint que douze.
+            _pas = next(n for n in range(7, 7 + len(_c3)) if _gcd(n, len(_c3)) == 1)
+            _k = (_i * _pas + len(_svc)) % len(_c3)
+            secs = [_loc] + [D["pool"][j] for j in _c3[_k]]
         secs.append(("Mon intervention à %s" % _nom, D["fin"][_i % len(D["fin"])] % v))
         # Les combinaisons sont calculées sur la longueur réelle de la liste :
         # une prestation qui compte six questions les fait toutes tourner.

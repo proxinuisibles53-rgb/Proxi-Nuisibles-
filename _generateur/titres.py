@@ -113,8 +113,17 @@ _FAM = [
         "Désinsectisation %s (%s) : cafards, puces, fourmis" % (_a(v), d),
         "Désinsectisation %s (%s) : cafards et puces" % (_a(v), d),
         "Désinsectisation %s (%s)" % (_a(v), d)]),
+    # Le titre ne peut pas tout porter : « chenilles processionnaires » mange
+    # 26 des 60 caractères, et la commune jusqu'à 28. Entre l'essence d'arbre
+    # et le mot « échenillage », on garde l'essence, parce que c'est elle qui
+    # permet au visiteur de reconnaître son problème dans la page de résultats.
+    # « Échenillage » est porté par la description, le H1 et une section de
+    # chaque page, qui ont la place.
     ("/chenilles-processionnaires-", lambda v, d: [
-        "Chenilles processionnaires %s (%s) : échenillage" % (_a(v), d),
+        "Chenilles processionnaires pin et chêne %s (%s)" % (_a(v), d),
+        "Chenilles processionnaires pin et chêne %s" % _a(v),
+        "Chenilles processionnaires du pin %s (%s)" % (_a(v), d),
+        "Chenilles processionnaires du pin %s" % _a(v),
         "Chenilles processionnaires %s (%s)" % (_a(v), d),
         "Chenilles processionnaires %s" % _a(v)]),
     ("/taupier-", lambda v, d: [
@@ -167,8 +176,8 @@ _META = {
         "Entreprise de dépigeonnage en Mayenne et Ille-et-Vilaine : pics, "
         "filets et câbles pour façades, toitures et bâtiments. Devis gratuit.",
     "/chenilles-processionnaires-laval/":
-        "Chenilles processionnaires à Laval (53) : écopièges sur les troncs, "
-        "coupe des cocons en hiver, aspiration sans insecticide sur les chênes.",
+        "Chenilles processionnaires du pin et du chêne à Laval (53) : échenillage, "
+        "coupe des cocons et écopièges sur les troncs. Devis gratuit.",
 }
 for _p, _m in _META.items():
     if _p in P:
