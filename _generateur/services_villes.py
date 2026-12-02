@@ -176,6 +176,24 @@ _L("piegeur-agree", "cosse-le-vivien", "Cossé-le-Vivien", "53", "Campagne et pl
 
 
 # ======================= CONTENU PAR PRESTATION =======================
+# L'Ille-et-Vilaine a son arrêté préfectoral chenilles processionnaires
+# (20240703_AP_35). La rédaction reste prudente : le texte intégral n'a pas pu
+# être lu, les obligations varient selon la zone, et le FGDON 35 rappelle que
+# la lutte ne doit pas être systématique. On décrit donc le cadre et on renvoie
+# à la mairie, sans affirmer une obligation ferme au cas par cas.
+_ARRETE_35 = ("En Ille-et-Vilaine, un arrêté préfectoral encadre la lutte",
+ "Les chenilles processionnaires du pin et du chêne figurent sur la liste des espèces dont la "
+ "prolifération est nuisible à la santé humaine. À ce titre, un arrêté préfectoral s'applique dans "
+ "le département. Selon la fréquentation du lieu, le responsable — propriétaire, locataire ou "
+ "gestionnaire — peut être tenu de faire intervenir un prestataire dans un délai d'un mois, par "
+ "destruction mécanique des cocons ou par piégeage.\n"
+ "Ce sont précisément les deux méthodes que je pratique : je coupe, j'aspire ou je piège, et je ne "
+ "pulvérise aucun produit. Les écoles, les terrains de sport, les parcs et les abords fréquentés "
+ "sont les premiers concernés.\n"
+ "Je ne suis pas juriste : pour savoir ce qui s'applique chez vous, demandez à votre mairie ou à la "
+ "préfecture. Mais si un cocon est visible sur un lieu de passage, le retirer est de toute façon la "
+ "bonne décision.")
+
 _SVC_DEF = {
  "desinsectisation": dict(
   court="Désinsectisation", stype="Désinsectisation",
@@ -348,6 +366,8 @@ for _svc, _villes in _SVV.items():
             _pas = next(n for n in range(7, 7 + len(_c3)) if _gcd(n, len(_c3)) == 1)
             _k = (_i * _pas + len(_svc)) % len(_c3)
             secs = [_loc] + [D["pool"][j] for j in _c3[_k]]
+        if _svc == "chenilles-processionnaires" and _dep == "35":
+            secs.append(_ARRETE_35)
         secs.append(("Mon intervention à %s" % _nom, D["fin"][_i % len(D["fin"])] % v))
         # Les combinaisons sont calculées sur la longueur réelle de la liste :
         # une prestation qui compte six questions les fait toutes tourner.
