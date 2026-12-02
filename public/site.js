@@ -136,3 +136,55 @@ maj();})();
   window.addEventListener('resize',demande);
   maj();
 })();
+
+/* Neige de decembre. Trois garde-fous : elle ne s'affiche que du 1er
+   decembre au 5 janvier et disparait donc seule, elle se coupe si le
+   visiteur a demande moins d'animations, et elle s'arrete quand l'onglet
+   passe en arriere-plan pour ne pas vider la batterie. */
+(function(){
+  var d=new Date(),m=d.getMonth()+1,j=d.getDate();
+  if(!(m===12||(m===1&&j<=5))){return;}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  var c=document.createElement('canvas');c.className='neige';c.setAttribute('aria-hidden','true');
+  document.body.appendChild(c);
+  var x=c.getContext('2d'),w=0,h=0,fl=[],on=true,raf=null;
+  function dim(){
+    var dp=Math.min(window.devicePixelRatio||1,2);
+    w=c.width=Math.floor(innerWidth*dp);h=c.height=Math.floor(innerHeight*dp);
+    c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(dp,0,0,dp,0,0);
+    var n=innerWidth<700?75:160;
+    fl=[];for(var i=0;i<n;i++){fl.push({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      r:Math.random()*2.1+0.9,v:Math.random()*0.45+0.22,
+      o:Math.random()*0.4+0.45,a:Math.random()*Math.PI*2,
+      d:Math.random()*0.012+0.004});}
+  }
+  function pas(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      f.y+=f.v;f.a+=f.d;f.x+=Math.sin(f.a)*0.4;
+      if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth;}
+      if(f.x<-4){f.x=innerWidth+4;}else if(f.x>innerWidth+4){f.x=-4;}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);
+      /* Bleu-gris tres pale, et non blanc : le site est clair sur la plus
+         grande partie de ses pages, ou des flocons blancs seraient invisibles.
+         Cette teinte se lit sur le blanc et passe pour de la neige sur le
+         fond olive et le bandeau sombre. */
+      x.fillStyle='rgba(188,206,224,'+f.o+')';
+      x.shadowColor='rgba(120,140,165,0.5)';x.shadowBlur=2;
+      x.fill();x.shadowBlur=0;}
+    if(on){raf=requestAnimationFrame(pas);}
+  }
+  function demarre(){if(!on){on=true;raf=requestAnimationFrame(pas);}}
+  function arrete(){on=false;if(raf){cancelAnimationFrame(raf);raf=null;}}
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){arrete();}else{demarre();}});
+  var t=null;
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(dim,200);});
+  dim();raf=requestAnimationFrame(pas);
+})();
+
+(function(){var g=document.querySelector('.guirlande');if(!g){return;}
+  var d=new Date(),m=d.getMonth()+1,j=d.getDate();
+  if(m===12||(m===1&&j<=5)){g.hidden=false;}
+})();

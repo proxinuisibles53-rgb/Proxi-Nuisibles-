@@ -759,6 +759,67 @@ SAISON_JS = ("(function(){var b=document.querySelector('.saison');if(!b){return;
              "if(!ouvert){return;}b.hidden=false;"
                           "})();")
 
+# Guirlande de Noel, aux couleurs de la marque. Comme la neige, elle
+# n'apparait que du 1er decembre au 5 janvier : GUIRLANDE_JS la revele,
+# donc elle disparait seule meme si le site n'est pas regenere.
+GUIRLANDE = "<div class='guirlande' hidden aria-hidden='true'></div>"
+
+GUIRLANDE_JS = """
+(function(){var g=document.querySelector('.guirlande');if(!g){return;}
+  var d=new Date(),m=d.getMonth()+1,j=d.getDate();
+  if(m===12||(m===1&&j<=5)){g.hidden=false;}
+})();
+"""
+
+NEIGE_JS = """
+/* Neige de decembre. Trois garde-fous : elle ne s'affiche que du 1er
+   decembre au 5 janvier et disparait donc seule, elle se coupe si le
+   visiteur a demande moins d'animations, et elle s'arrete quand l'onglet
+   passe en arriere-plan pour ne pas vider la batterie. */
+(function(){
+  var d=new Date(),m=d.getMonth()+1,j=d.getDate();
+  if(!(m===12||(m===1&&j<=5))){return;}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  var c=document.createElement('canvas');c.className='neige';c.setAttribute('aria-hidden','true');
+  document.body.appendChild(c);
+  var x=c.getContext('2d'),w=0,h=0,fl=[],on=true,raf=null;
+  function dim(){
+    var dp=Math.min(window.devicePixelRatio||1,2);
+    w=c.width=Math.floor(innerWidth*dp);h=c.height=Math.floor(innerHeight*dp);
+    c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(dp,0,0,dp,0,0);
+    var n=innerWidth<700?75:160;
+    fl=[];for(var i=0;i<n;i++){fl.push({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      r:Math.random()*2.1+0.9,v:Math.random()*0.45+0.22,
+      o:Math.random()*0.4+0.45,a:Math.random()*Math.PI*2,
+      d:Math.random()*0.012+0.004});}
+  }
+  function pas(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      f.y+=f.v;f.a+=f.d;f.x+=Math.sin(f.a)*0.4;
+      if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth;}
+      if(f.x<-4){f.x=innerWidth+4;}else if(f.x>innerWidth+4){f.x=-4;}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);
+      /* Bleu-gris tres pale, et non blanc : le site est clair sur la plus
+         grande partie de ses pages, ou des flocons blancs seraient invisibles.
+         Cette teinte se lit sur le blanc et passe pour de la neige sur le
+         fond olive et le bandeau sombre. */
+      x.fillStyle='rgba(188,206,224,'+f.o+')';
+      x.shadowColor='rgba(120,140,165,0.5)';x.shadowBlur=2;
+      x.fill();x.shadowBlur=0;}
+    if(on){raf=requestAnimationFrame(pas);}
+  }
+  function demarre(){if(!on){on=true;raf=requestAnimationFrame(pas);}}
+  function arrete(){on=false;if(raf){cancelAnimationFrame(raf);raf=null;}}
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){arrete();}else{demarre();}});
+  var t=null;
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(dim,200);});
+  dim();raf=requestAnimationFrame(pas);
+})();
+"""
+
 HEADER = ("<header class='top'>" + UTIL + "<div class='wrap bar'><a class='logo' href='/'><img src='/logo-petit.webp' alt='' width='95' height='160'><img class='logo-txt' src='/logo-texte.webp' alt='Proxinuisibles, accueil' width='92' height='62'></a>"
   "<button class='burger' type='button' aria-label='Menu' aria-expanded='false'>\u2630</button>"
   "<nav id='nav'><ul><li><a href='/'>Accueil</a></li>"
@@ -879,7 +940,7 @@ def home_page(path, d, title, meta, scripts):
     chips = "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (c[0], c[1]) for c in CITIES)
     h = ["<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>"
          "<title>%s</title><meta name='description' content=\"%s\"><link rel='canonical' href='%s%s'><link rel='stylesheet' href='/style.css'><link rel='icon' href='/favicon.ico' sizes='any'><link rel='icon' type='image/png' href='/favicon.png' sizes='64x64'><link rel='apple-touch-icon' href='/apple-touch-icon.png'><meta name='theme-color' content='#24261a'><meta property='og:site_name' content='Proxinuisibles'><meta property='og:locale' content='fr_FR'>%s%s</head><body>" %
-         (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, SAISON]
+         (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, GUIRLANDE, SAISON]
     _hc, _hb = hero_media("/")
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
              "</div></div></section>" %
@@ -1161,7 +1222,7 @@ def render(path, d):
     h = ["<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
          "<title>%s</title><meta name='description' content=\"%s\"><link rel='canonical' href='%s%s'><link rel='stylesheet' href='/style.css'><link rel='icon' href='/favicon.ico' sizes='any'><link rel='icon' type='image/png' href='/favicon.png' sizes='64x64'><link rel='apple-touch-icon' href='/apple-touch-icon.png'><meta name='theme-color' content='#24261a'><meta property='og:site_name' content='Proxinuisibles'><meta property='og:locale' content='fr_FR'>%s" % (title, meta.replace('"', ''), BASE, path, partage(path, title, meta)) + d.get("head", ""),
          "".join(scripts), "</head><body>",
-         HEADER,
+         HEADER, GUIRLANDE,
          SAISON if path.startswith("/chenilles-processionnaires") else "",
          "<section class='hero%s'>%s<div class='wrap'>%s%s<h1>%s</h1><p>%s</p>" % (hero_media(path) + (crumbs_html(_cs), ico(path), T(d["h1"]), T(d["lead"])))]
     if d["kind"] != "legal":
@@ -1236,6 +1297,9 @@ details p{margin:10px 0 0}
 .foot li{margin:0 0 6px}
 .small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
+.guirlande{height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22132%22%20height%3D%2230%22%20viewBox%3D%220%200%20132%2030%22%3E%3Cpath%20d%3D%22M0%204%20Q33%2020%2066%204%20T132%204%22%20fill%3D%22none%22%20stroke%3D%22%233b3f30%22%20stroke-width%3D%222.2%22%2F%3E%3Cg%20stroke%3D%22%233b3f30%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M22%2013.2v3%22%2F%3E%3Cpath%20d%3D%22M66%205.5v3%22%2F%3E%3Cpath%20d%3D%22M110%2013.2v3%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2220%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%23ff851b%22%2F%3E%3Cellipse%20cx%3D%2266%22%20cy%3D%2212.3%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%236b7355%22%2F%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%2220%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%23f3e3c8%22%2F%3E%3Cellipse%20cx%3D%2220.4%22%20cy%3D%2218%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2264.4%22%20cy%3D%2210.3%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22%2F%3E%3Cellipse%20cx%3D%22108.4%22%20cy%3D%2218%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3C%2Fsvg%3E") repeat-x center top;background-size:auto 30px;margin-bottom:-4px;position:relative;z-index:9}
+@media(max-width:700px){.guirlande{height:24px;background-size:auto 24px}}
+.neige{position:fixed;inset:0;z-index:30;pointer-events:none}
 /* Barre d'appel du bas : telephone seulement, l'en-tete y defile. */
 .barretel{display:none}
 @media(max-width:700px){
@@ -1628,7 +1692,7 @@ AVIS_FLOT_JS = """
 })();
 """
 
-SITE_JS = SITE_JS + FORM_JS + TOP_JS + SAISON_JS + AVIS_FLOT_JS
+SITE_JS = SITE_JS + FORM_JS + TOP_JS + SAISON_JS + AVIS_FLOT_JS + NEIGE_JS + GUIRLANDE_JS
 CARTE_JS = """
 (function(){var el=document.getElementById('carte');if(!el||typeof L==='undefined')return;
 var tactile=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
@@ -1667,7 +1731,7 @@ _404 = ("<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
         "<link rel='icon' href='/favicon.ico' sizes='any'>"
         "<link rel='icon' type='image/png' href='/favicon.png' sizes='64x64'>"
         "<meta name='theme-color' content='#24261a'></head><body>"
-        + HEADER +
+        + HEADER + GUIRLANDE +
         "<section class='hero'><div class='wrap'><div>"
         "<span class='label'>Erreur 404</span>"
         "<h1>Cette page n\u2019existe pas</h1>"
