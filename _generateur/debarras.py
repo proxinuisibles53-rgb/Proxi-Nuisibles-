@@ -190,9 +190,14 @@ for _i, (slug, nom, dep, lead, local) in enumerate(_DV):
     path = "/debarras-%s/" % slug
     if path in P:
         continue
-    secs = [local] + [_DPOOL[j] for j in _DCOMBOS[_i % len(_DCOMBOS)]]
-    _d = _DIOG[_i % len(_DIOG)]
-    secs.append((_d[0] % {"nom": nom}, _d[1] % {"nom": nom}))
+    # Décembre 2026 : les sections tirées de _DPOOL et _DIOG tournaient d'une
+    # commune à l'autre (71 % de texte commun). Le détail reste sur /debarras/ ;
+    # la page de commune garde son texte local, un résumé et « Mon intervention ».
+    secs = [local, ("Débarras et nuisibles à %s, dans le même passage" % nom,
+        "Je viens voir le volume et les accès, je vous remets un devis gratuit, puis je vide en triant : ce que vous gardez, "
+        "ce qui peut être donné, ce qui part en déchetterie. Si je découvre des rongeurs, des cafards ou des punaises de lit, "
+        "je vous les montre et je les traite dans la foulée, avec votre accord. Successions, logements à reprendre et "
+        "logements très encombrés compris. <a href='/debarras/'>Le débarras en détail</a>")]
     secs.append(("Mon intervention à %s" % nom, _DFIN[_i % len(_DFIN)] % {"nom": nom}))
     faq = [("Intervenez-vous dans un cas de syndrome de Diogène ?",
             "Oui, régulièrement. Je viens voir sans juger, je peux travailler par étapes, et le traitement des nuisibles fait partie du chantier. J'interviens à la demande de la personne comme d'un proche, d'un tuteur, d'un bailleur ou d'un syndic.")] \

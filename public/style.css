@@ -72,7 +72,7 @@ details p{margin:10px 0 0}
 .cta .actions{justify-content:center}
 .foot{background:var(--dark);color:#fff;padding:44px 0 28px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.2)}
 .foot a{color:#fff}
-.foot h3{color:var(--orange)}
+.foot .fh{color:var(--orange);font-weight:700;font-size:1.1rem;line-height:1.2;margin:0 0 .6em}
 .fgrid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .foot ul{list-style:none;padding:0;margin:0}
 .foot li{margin:0 0 6px}

@@ -1,5 +1,27 @@
 # Journal des modifications
 
+## 2026-12-09 — Référencement : contenu répété et balisage
+- Pages de commune (dératisation, contrats métiers de bouche, désinsectisation,
+  chenilles, taupier, dépigeonnage, piégeur agréé, débarras) : les sections
+  génériques qui tournaient d'une commune à l'autre sont remplacées par un
+  résumé court avec un lien vers la page de la prestation. Chaque page garde
+  son texte local. Part de texte commun : dératisation 61 % → 40 %,
+  contrats 74 % → 49 %.
+- Pages principales enrichies avec ce détail, écrit une seule fois :
+  Dératisation (524 → 1 010 mots), Contrats métiers de bouche (438 → 830),
+  Désinsectisation, Taupier, Dépigeonnage, Piégeur agréé.
+- Les mentions EGalim, HACCP, produits homologués, méthodes et proofing restent
+  présentes sur chaque page (badges + résumé).
+- Images d'en-tête des pages : texte alternatif (alt) renseigné au lieu de vide ;
+  logos des références clients idem.
+- Pied de page : titres de colonnes en paragraphe au lieu de h3.
+- Données structurées : identifiant unique de l'entreprise (@id) relié aux
+  pages Service et WebSite ; zones Mayenne et Ille-et-Vilaine ; fondateur avec
+  le Certibiocide ; adhésion à Experts Guêpes et Frelons ; lien Facebook
+  corrigé (sameAs pointait vers une adresse différente de celle du site).
+- Générateur : chemins relatifs au dossier `_generateur` (il ne dépend plus de
+  `/home/claude`).
+
 ## 2026-11-09
 - Page Désinsectisation : « Punaises de lit » était la seule entrée de la liste
   sans lien, c'est corrigé. La mention « (page dédiée) », répétée quatre fois,

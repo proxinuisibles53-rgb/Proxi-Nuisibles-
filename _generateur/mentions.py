@@ -19,6 +19,8 @@ _S_HACCP = ("Je respecte les normes HACCP et la loi EGalim",
 def _badges(items):
     return "<section class='sec'><div class='wrap'><ul class='badges'>%s</ul></div></section>" % "".join("<li>%s</li>" % b for b in items)
 
+_SANS_BLOCS = set(globals().get("PAGES_LOCALES", ())) - {"/deratisation-laval/"}
+
 for _p, _d in P.items():
     if not _p.startswith(_PREF):
         continue
@@ -35,6 +37,10 @@ for _p, _d in P.items():
     else:
         ajout.append(_S_EGALIM)
     _d["pre"] = _badges(badges) + _d.get("pre", "")
+    # Pages de commune : les badges suffisent, le résumé de méthode
+    # (extras600.py) reprend ces mentions et renvoie vers la page principale.
+    if _p in _SANS_BLOCS:
+        continue
     _d["secs"] = list(_d["secs"]) + ajout
 
 # --- Proofing (protection des bâtiments contre le retour des rongeurs), tournures variées selon le public ---
@@ -80,7 +86,8 @@ for _p, _d in P.items():
     if not _k:
         continue
     _i = zlib.crc32(_p.encode()) % 3
-    _d["secs"] = list(_d["secs"]) + [(_PROOF_TITRES[_k][_i], _PROOF_TEXTES[_k][(_i + 1) % 3])]
+    if _p not in _SANS_BLOCS:
+        _d["secs"] = list(_d["secs"]) + [(_PROOF_TITRES[_k][_i], _PROOF_TEXTES[_k][(_i + 1) % 3])]
     if _p.startswith(_PREF):
         _d["pre"] = _d["pre"].replace("</ul>", "<li>✓ Proofing : protection contre le retour des rongeurs</li></ul>", 1)
 

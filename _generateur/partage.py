@@ -8,11 +8,13 @@ imposé par les réseaux, et le JPEG est le seul que tous savent lire.
 À relancer après l'ajout d'un média : python3 partage.py
 """
 import os
+import os as _os
+_GEN = _os.path.dirname(_os.path.abspath(__file__))
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-MEDIA = "/home/claude/assets/media"
-ASSETS = "/home/claude/assets"
-SORTIE = "/home/claude/assets/partage"
+MEDIA = _GEN + "/assets/media"
+ASSETS = _GEN + "/assets"
+SORTIE = _GEN + "/assets/partage"
 L, H = 1200, 630
 
 ORANGE = (255, 133, 27)

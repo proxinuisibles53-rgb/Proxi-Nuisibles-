@@ -316,6 +316,50 @@ _SVC_DEF = {
        ("Intervenez-vous pour les ragondins ?", "Oui, autour des étangs, des mares, des fossés et des cours d'eau, chez les particuliers, les agriculteurs et les collectivités.")]),
 }
 
+# --- Décembre 2026 : résumé court sur les pages de commune ---
+# Les sections du « pool » tournaient d'une commune à l'autre : 70 à 80 % du
+# texte était commun entre les pages d'une même prestation. Elles sont
+# désormais écrites une seule fois, sur la page de la prestation ; chaque page
+# de commune garde son paragraphe local, un résumé court avec un lien vers la
+# prestation, et la section « Mon intervention ».
+_RESUME_SV = {
+ "desinsectisation": ("Ma méthode de désinsectisation à %(nom)s",
+   "J'identifie d'abord l'insecte : blattes, fourmis, puces et mouches ne se traitent pas de la même façon. "
+   "Je traite ensuite avec des produits homologués, dans le respect de la loi EGalim (Certibiocide n° 059860), "
+   "et je vous laisse des conseils pour éviter leur retour. "
+   "<a href='/desinsectisation/'>Ma méthode de désinsectisation en détail</a>"),
+ "chenilles-processionnaires": ("Échenillage, écopièges et aspiration à %(nom)s",
+   "Selon l'arbre et la saison : coupe des cocons (échenillage) en hiver, écopièges posés sur les troncs avant la descente "
+   "des chenilles et, sur les chênes, retrait des cocons à l'aspirateur, sans insecticide. Toujours avec une protection complète "
+   "contre les poils urticants. "
+   "<a href='/chenilles-processionnaires/'>Le traitement des chenilles processionnaires en détail</a>"),
+ "taupier": ("Le piégeage des taupes à %(nom)s",
+   "Je repère les galeries actives, je pose les pièges, puis je repasse les relever jusqu'à ce que de nouvelles taupinières "
+   "n'apparaissent plus. Ni répulsif ni produit : le piégeage reste la méthode la plus fiable. "
+   "<a href='/taupier/'>Mon travail de taupier en détail</a>"),
+ "depigeonnage": ("Mes solutions de dépigeonnage à %(nom)s",
+   "Selon le bâtiment : pics, filets ou câbles pour empêcher les pigeons de se poser, et piégeage en cage quand une colonie est "
+   "déjà installée. Je vous indique aussi ce qui les attire, pour que le résultat dure. "
+   "<a href='/depigeonnage/'>Le dépigeonnage en détail</a>"),
+ "piegeur-agree": ("Le piégeage à %(nom)s",
+   "Fouine, ragondin ou rat musqué : j'identifie l'animal et ses passages, je pose le piège adapté dans le respect de la "
+   "réglementation, je le relève régulièrement, puis je vous indique les accès à fermer. "
+   "<a href='/piegeur-agree/'>Mon travail de piégeur agréé en détail</a>"),
+}
+# Sections du pool reprises sur la page de la prestation (toutes, sauf celles
+# que la page traite déjà sous un autre titre).
+_POOL_PILIER_EXCLU = {
+ "chenilles-processionnaires": {"Processionnaire du pin ou du chêne ?", "Les pièges posés sur le tronc",
+                                "La coupe des cocons, ou échenillage", "Sur les chênes, l'aspirateur sans insecticide",
+                                "Particuliers, écoles et collectivités", "Le calendrier commande tout",
+                                "Un vrai danger pour les enfants et les chiens"},
+ "piegeur-agree": {"Un piégeage encadré par la loi", "La fouine dans les combles", "Comment je travaille",
+                   "Particuliers, agriculteurs et agences"},
+ "taupier": {"Le piégeage, la méthode la plus fiable"},
+ "depigeonnage": {"Le piégeage en cage"},
+ "desinsectisation": set(),
+}
+
 from math import gcd as _gcd
 _COMB3 = list(_it.combinations(range(6), 3))
 _FCOMB3 = list(_it.combinations(range(5), 3))
@@ -344,28 +388,8 @@ for _svc, _villes in _SVV.items():
         if path in P:
             continue
         v = {"nom": _nom, "dep": _dep}
-        # Même principe que pour les questions : une prestation dont le vivier
-        # dépasse six sections les fait toutes tourner.
-        _touj = D.get("toujours", ())
-        if _touj:
-            # Une section peut être trop importante pour être tirée au sort :
-            # l'échenillage est la méthode principale de cette prestation, il
-            # doit figurer sur chaque page. Les deux autres continuent de
-            # tourner, pour que les pages ne soient pas identiques.
-            _oblig = [x for x in D["pool"] if x[0] in _touj]
-            _reste = [x for x in D["pool"] if x[0] not in _touj]
-            _cN = list(_it.combinations(range(len(_reste)), max(0, 3 - len(_oblig))))
-            _pas = next(n for n in range(7, 7 + len(_cN)) if _gcd(n, len(_cN)) == 1)
-            _k = (_i * _pas + len(_svc)) % len(_cN)
-            secs = [_loc] + _oblig + [_reste[j] for j in _cN[_k]]
-        else:
-            _c3 = _COMB3 if len(D["pool"]) <= 6 else list(_it.combinations(range(len(D["pool"])), 3))
-            # Le pas doit être premier avec le nombre de combinaisons, sinon la
-            # rotation ne parcourt qu'une fraction d'entre elles : avec 84
-            # combinaisons, un pas de 7 n'en atteint que douze.
-            _pas = next(n for n in range(7, 7 + len(_c3)) if _gcd(n, len(_c3)) == 1)
-            _k = (_i * _pas + len(_svc)) % len(_c3)
-            secs = [_loc] + [D["pool"][j] for j in _c3[_k]]
+        _h, _x = _RESUME_SV[_svc]
+        secs = [_loc, (_h % v, _x)]
         if _svc == "chenilles-processionnaires" and _dep == "35":
             secs.append(_ARRETE_35)
         secs.append(("Mon intervention à %s" % _nom, D["fin"][_i % len(D["fin"])] % v))
@@ -392,3 +416,10 @@ for _svc, _villes in _SVV.items():
     _l = [("%s à %s" % (D["court"], n), "/%s-%s/" % (_svc, s)) for s, n, *_ in _villes]
     P["/%s/" % _svc]["links"] = list(P["/%s/" % _svc].get("links") or []) + [("%s, commune par commune" % D["court"], _l)]
     P["/zones-intervention/"]["links"].append(("%s, commune par commune" % D["court"], _l))
+
+# 3) le détail du pool, une seule fois, sur la page de la prestation
+for _svc in _SVV:
+    _pp = P["/%s/" % _svc]
+    _deja = {x[0] for x in _pp["secs"]}
+    _pp["secs"] = list(_pp["secs"]) + [x for x in _SVC_DEF[_svc]["pool"]
+                                       if x[0] not in _deja and x[0] not in _POOL_PILIER_EXCLU.get(_svc, ())]

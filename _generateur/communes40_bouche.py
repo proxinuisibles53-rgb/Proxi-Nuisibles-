@@ -2,7 +2,7 @@
 # Pages « contrat de dératisation » boulangerie et boucherie : 51 communes à moins de 40 km de Port-Brillet
 # (communes les plus peuplées ; distances à vol d'oiseau, centre à centre). Texte volontairement sans affirmation sur les commerces locaux.
 import json as _json
-_B40 = _json.load(open("/home/claude/bouche40.json", encoding="utf-8"))
+_B40 = _json.load(open(_GEN + "/bouche40.json", encoding="utf-8"))
 _DEP = {"53": "Mayenne", "35": "Ille-et-Vilaine"}
 _NOM40 = {s: n for n, s, d_, k, nb in _B40}
 

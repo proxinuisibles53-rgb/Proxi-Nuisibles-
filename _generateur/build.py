@@ -1,11 +1,13 @@
 import os, json, shutil, zipfile
+import os as _os
+_GEN = _os.path.dirname(_os.path.abspath(__file__))
 
 BASE = "https://www.proxinuisibles.fr"
 FICHE = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7"
 CERT_URL = "https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat"
 CERT_NUM = "059860"
 TEL_D, TEL, MAIL = "06 64 57 66 55", "+33664576655", "proxinuisibles53@gmail.com"
-OUT = "/home/claude/site"
+OUT = _GEN + "/site"
 
 # Les autres endroits où l'entreprise existe. Sert au champ sameAs des données
 # structurées : c'est ce qui permet à un moteur ou à une IA de rattacher le site
@@ -13,8 +15,10 @@ OUT = "/home/claude/site"
 PLACE_ID = "ChIJNz0w97RLa6UR206AJMBfdTY"
 SAME_AS = [
     "https://www.google.com/maps/place/?q=place_id:" + PLACE_ID,
-    "https://www.facebook.com/proxinuisibles",
-    "https://www.instagram.com/proxinuisibles",
+    # Mêmes adresses que les icônes de l'en-tête : un lien sameAs qui ne mène
+    # nulle part empêche le rattachement de la page à l'entreprise.
+    "https://www.facebook.com/profile.php?id=61557433013899",
+    "https://www.instagram.com/proxinuisibles/",
 ]
 GEO = {"@type": "GeoCoordinates", "latitude": 48.1157303, "longitude": -0.9694453}
 SIRET = "98424277600016"
@@ -446,9 +450,9 @@ _REFS = [
      "Vitré, Argentré-du-Plessis, Châteaubourg, Fougères"),
 ]
 _REF_CARTE = ("<li class='refc'><span class='refl'>"
-              "<img src='/media/ref-%s.webp' alt='' width='88' height='48' loading='lazy' decoding='async'></span>"
+              "<img src='/media/ref-%s.webp' alt='Logo %s' width='88' height='48' loading='lazy' decoding='async'></span>"
               "<div><h3>%s</h3><p>%s</p><span class='refv'>%s</span></div></li>")
-_REF_LISTE = "".join(_REF_CARTE % r for r in _REFS)
+_REF_LISTE = "".join(_REF_CARTE % (r[0], r[1], r[1], r[2], r[3]) for r in _REFS)
 
 CONFIANCE = (
     "<style>"
@@ -529,19 +533,19 @@ add("/questions-frequentes/", h1="Questions fréquentes sur les nuisibles",
     lead="Les questions que l'on me pose le plus souvent. Une autre question ? Appelez-moi.",
     secs=[], faq=_faq, kind="info")
 
-exec(open("/home/claude/communes_data.py", encoding="utf-8").read())
-exec(open("/home/claude/communes20km.py", encoding="utf-8").read())
-exec(open("/home/claude/communes40_bouche.py", encoding="utf-8").read())
-exec(open("/home/claude/extras600.py", encoding="utf-8").read())
-exec(open("/home/claude/debarras.py", encoding="utf-8").read())
-exec(open("/home/claude/punaises_villes.py", encoding="utf-8").read())
-exec(open("/home/claude/frelons_villes.py", encoding="utf-8").read())
-exec(open("/home/claude/services_villes.py", encoding="utf-8").read())
-exec(open("/home/claude/communes_hors_rayon.py", encoding="utf-8").read())
-exec(open("/home/claude/mentions.py", encoding="utf-8").read())
-exec(open("/home/claude/seo_deratiseur.py", encoding="utf-8").read())
-exec(open("/home/claude/laval.py", encoding="utf-8").read())
-exec(open("/home/claude/chenilles.py", encoding="utf-8").read())
+exec(open(_GEN + "/communes_data.py", encoding="utf-8").read())
+exec(open(_GEN + "/communes20km.py", encoding="utf-8").read())
+exec(open(_GEN + "/communes40_bouche.py", encoding="utf-8").read())
+exec(open(_GEN + "/extras600.py", encoding="utf-8").read())
+exec(open(_GEN + "/debarras.py", encoding="utf-8").read())
+exec(open(_GEN + "/punaises_villes.py", encoding="utf-8").read())
+exec(open(_GEN + "/frelons_villes.py", encoding="utf-8").read())
+exec(open(_GEN + "/services_villes.py", encoding="utf-8").read())
+exec(open(_GEN + "/communes_hors_rayon.py", encoding="utf-8").read())
+exec(open(_GEN + "/mentions.py", encoding="utf-8").read())
+exec(open(_GEN + "/seo_deratiseur.py", encoding="utf-8").read())
+exec(open(_GEN + "/laval.py", encoding="utf-8").read())
+exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
 
 # ---------- RENDU ----------
 NAV = [("Dératisation", "/deratisation/"), ("Frelons et guêpes", "/frelons-guepes/"), ("Désinsectisation", "/desinsectisation/"), ("Professionnels", "/professionnels/"), ("Devis et contact", "/contact/")]
@@ -560,7 +564,9 @@ def body(txt):
     return "".join(out)
 
 def foot_col(title, items):
-    return "<div><h3>%s</h3><ul>%s</ul></div>" % (title, "".join("<li><a href='%s'>%s</a></li>" % (u, l) for l, u in items))
+    # Titre de colonne en simple paragraphe : un h3 répété sur toutes les pages
+    # brouillerait la hiérarchie des titres que lit Google.
+    return "<div><p class='fh'>%s</p><ul>%s</ul></div>" % (title, "".join("<li><a href='%s'>%s</a></li>" % (u, l) for l, u in items))
 
 FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
@@ -585,7 +591,7 @@ TOP_HTML = ("<button type='button' class='toplink' id='toplink' aria-label='Reve
             "<svg class='tl-arrow' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 6.5l6.5 7.2h-4.1v5.8h-4.8v-5.8H5.5z'/></svg>"
             "</button>")
 FOOT = FOOT + ASST_HTML + TOP_HTML
-_aj = json.load(open("/home/claude/assets/avis.json", encoding="utf-8"))
+_aj = json.load(open(_GEN + "/assets/avis.json", encoding="utf-8"))
 AVIS_NB = _aj.get("nombre_total", 0)
 AVIS_NOTE = ("%s" % _aj.get("note_moyenne", 5)).replace(".", ",")
 # Preuve affichee sous le H1. Le nombre vient du fichier ; avis.js le remplace
@@ -1052,6 +1058,13 @@ def media_famille(path):
             return None
     return None
 
+def _alt_famille(path):
+    """Texte alternatif de l'image héritée : celui du média de la page mère."""
+    for prefixe, mere in _FAM_MEDIA:
+        if path.startswith(prefixe) and MEDIA.get(mere):
+            return T(MEDIA[mere][2]).replace('"', '')
+    return ""
+
 def has_hero_video(path):
     if path in HERO_SKIP:
         return False
@@ -1062,14 +1075,15 @@ def hero_media(path):
     if not has_hero_video(path):
         return "", ""
     if path not in MEDIA:
-        el = "<img src='/media/%s.webp' alt='' aria-hidden='true' fetchpriority='high'>" % media_famille(path)
-        return " hero-media", "<div class='hero-bg' aria-hidden='true'>%s</div>" % el
+        el = "<img src='/media/%s.webp' alt=\"%s\" fetchpriority='high'>" % (media_famille(path), _alt_famille(path))
+        return " hero-media", "<div class='hero-bg'>%s</div>" % el
     kind, name = MEDIA[path][0], MEDIA[path][1]
     if kind == "video":
         el = ("<video autoplay muted loop playsinline preload='metadata' poster='/media/%s-poster.webp' aria-hidden='true' tabindex='-1'>"
               "<source src='/media/%s.mp4' type='video/mp4'></video>" % (name, name))
     else:
-        el = "<img src='/media/%s.webp' alt='' aria-hidden='true'>" % name
+        el = "<img src='/media/%s.webp' alt=\"%s\">" % (name, T(MEDIA[path][2]).replace('"', ''))
+        return " hero-media", "<div class='hero-bg'>%s</div>" % el
     return " hero-media", "<div class='hero-bg' aria-hidden='true'>%s</div>" % el
 
 def media_html(path):
@@ -1187,17 +1201,22 @@ def service_ld(path, d):
         stype = d.get("stype") or ("Contrat de dératisation" if path.startswith("/contrat-deratisation-") else "Dératisation")
         area = _lieu(d)
     ld = {"@context": "https://schema.org", "@type": "Service", "name": d["h1"], "serviceType": stype, "url": BASE + path,
-          "provider": {"@type": "LocalBusiness", "name": "Proxinuisibles", "url": BASE + "/", "telephone": TEL}}
+          "provider": {"@id": BASE + "/#entreprise"}}
     if area:
         ld["areaServed"] = {"@type": "City", "name": area}
     return ld
 
 def render(path, d):
     title, meta = T(d["title"]), T(d["meta"])
-    ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Proxinuisibles", "url": BASE + "/",
+    ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": BASE + "/#entreprise", "name": "Proxinuisibles", "url": BASE + "/",
           "telephone": TEL, "email": MAIL,
           "description": "Dératiseur : dératisation, destruction de nids de frelons et guêpes, désinsectisation en Mayenne et Ille-et-Vilaine.",
-          "areaServed": [c[1] for c in CITIES], "hasMap": FICHE,
+          "areaServed": [{"@type": "AdministrativeArea", "name": "Mayenne"}, {"@type": "AdministrativeArea", "name": "Ille-et-Vilaine"}]
+                        + [{"@type": "City", "name": c[1]} for c in CITIES], "hasMap": FICHE,
+          "founder": {"@type": "Person", "name": "Gwendal Renault", "jobTitle": "Dératiseur",
+                      "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Certibiocide n° " + CERT_NUM,
+                                        "credentialCategory": "Certificat individuel produits biocides", "url": CERT_URL}},
+          "memberOf": {"@type": "Organization", "name": "Experts Guêpes et Frelons", "url": "https://experts-guepes-frelons.fr/"},
           "address": {"@type": "PostalAddress", "streetAddress": "7 rue des Lavandières", "postalCode": "53410", "addressLocality": "Port-Brillet", "addressCountry": "FR"},
           "openingHoursSpecification": [
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "21:00"},
@@ -1211,7 +1230,7 @@ def render(path, d):
     if d["kind"] == "home":
         site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Proxinuisibles",
                    "alternateName": ["Proxi Nuisibles", "Proxinuisibles 53"], "url": BASE + "/",
-                   "publisher": {"@type": "LocalBusiness", "name": "Proxinuisibles", "url": BASE + "/"}}
+                   "publisher": {"@id": BASE + "/#entreprise"}}
         scripts.append('<script type="application/ld+json">%s</script>' % json.dumps(site_ld, ensure_ascii=False))
     if d["faq"]:
         fq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -1297,7 +1316,7 @@ details p{margin:10px 0 0}
 .cta .actions{justify-content:center}
 .foot{background:var(--dark);color:#fff;padding:44px 0 28px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.2)}
 .foot a{color:#fff}
-.foot h3{color:var(--orange)}
+.foot .fh{color:var(--orange);font-weight:700;font-size:1.1rem;line-height:1.2;margin:0 0 .6em}
 .fgrid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .foot ul{list-style:none;padding:0;margin:0}
 .foot li{margin:0 0 6px}
@@ -1599,7 +1618,7 @@ SITE_JS = """document.addEventListener("click",function(e){var b=e.target.closes
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
-exec(open("/home/claude/titres.py", encoding="utf-8").read())
+exec(open(_GEN + "/titres.py", encoding="utf-8").read())
 
 for path, d in P.items():
     folder = OUT + path
@@ -1620,9 +1639,9 @@ open(OUT + "/style.css", "w", encoding="utf-8").write(CSS)
 # recopie FICHE_URL dans le script plutot que de tenir deux adresses.
 AVIS_JS = AVIS_JS.replace('var AVIS_LIEN_FICHE = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7";',
                           'var AVIS_LIEN_FICHE = "%s";' % FICHE_URL)
-open(OUT + "/avis.js", "w", encoding="utf-8").write("var AVIS_DATA = " + open("/home/claude/assets/avis.json", encoding="utf-8").read() + ";\n" + AVIS_JS)
+open(OUT + "/avis.js", "w", encoding="utf-8").write("var AVIS_DATA = " + open(_GEN + "/assets/avis.json", encoding="utf-8").read() + ";\n" + AVIS_JS)
 for _f in ("avis.json", "avis.exemple.json"):
-    shutil.copy("/home/claude/assets/" + _f, OUT + "/" + _f)
+    shutil.copy(_GEN + "/assets/" + _f, OUT + "/" + _f)
 _COM = {}
 for _p in P:
     _m = re.match(r"^/deratisation-([a-z0-9-]+)/$", _p)
@@ -1630,7 +1649,7 @@ for _p in P:
         _nm = re.search(r" à (.+?)(?: \(|:|,|$)", P[_p]["h1"])
         if _nm:
             _COM[re.sub(r"\s+", " ", re.sub(r"['\-]", " ", unicodedata.normalize("NFD", _nm.group(1).lower())).encode("ascii", "ignore").decode()).strip()] = [_nm.group(1), _p]
-ASST_JS = open("/home/claude/assets/assistant.js", encoding="utf-8").read().replace("/*COM*/{}", json.dumps(_COM, ensure_ascii=False))
+ASST_JS = open(_GEN + "/assets/assistant.js", encoding="utf-8").read().replace("/*COM*/{}", json.dumps(_COM, ensure_ascii=False))
 SITE_JS = SITE_JS + ASST_JS
 
 FORM_JS = """
@@ -1714,17 +1733,17 @@ if(tactile){m.on('click',function(){m.dragging.enable();});}
 """
 open(OUT + "/site.js", "w", encoding="utf-8").write(SITE_JS)
 for _f in ("logo.webp", "logo-petit.webp", "logo-texte.webp", "rat-noel.webp", "favicon.png", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "google-maps.svg"):
-    shutil.copy("/home/claude/assets/" + _f, OUT + "/" + _f)
+    shutil.copy(_GEN + "/assets/" + _f, OUT + "/" + _f)
 os.makedirs(OUT + "/leaflet", exist_ok=True)
 for _f in ("leaflet.js", "leaflet.css", "LICENSE.txt"):
-    shutil.copy("/home/claude/assets/leaflet/" + _f, OUT + "/leaflet/" + _f)
-open(OUT + "/carte.js", "w", encoding="utf-8").write("var ZONE = " + open("/home/claude/assets/zone.geojson", encoding="utf-8").read() + ";\n" + CARTE_JS)
+    shutil.copy(_GEN + "/assets/leaflet/" + _f, OUT + "/leaflet/" + _f)
+open(OUT + "/carte.js", "w", encoding="utf-8").write("var ZONE = " + open(_GEN + "/assets/zone.geojson", encoding="utf-8").read() + ";\n" + CARTE_JS)
 os.makedirs(OUT + "/partage", exist_ok=True)
-for _f in os.listdir("/home/claude/assets/partage"):
-    shutil.copy("/home/claude/assets/partage/" + _f, OUT + "/partage/" + _f)
+for _f in os.listdir(_GEN + "/assets/partage"):
+    shutil.copy(_GEN + "/assets/partage/" + _f, OUT + "/partage/" + _f)
 os.makedirs(OUT + "/media", exist_ok=True)
-for _f in os.listdir("/home/claude/assets/media"):
-    shutil.copy("/home/claude/assets/media/" + _f, OUT + "/media/" + _f)
+for _f in os.listdir(_GEN + "/assets/media"):
+    shutil.copy(_GEN + "/assets/media/" + _f, OUT + "/media/" + _f)
 open(OUT + "/wrangler.jsonc", "w", encoding="utf-8").write('{\n  "name": "proxinuisibles",\n  "compatibility_date": "2026-11-02",\n  "assets": { "directory": "./" }\n}\n')
 open(OUT + "/.assetsignore", "w", encoding="utf-8").write("wrangler.jsonc\n.assetsignore\n.git\nnode_modules\n")
 # ----- page d'erreur 404 -----
