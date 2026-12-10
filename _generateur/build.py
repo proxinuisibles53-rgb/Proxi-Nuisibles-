@@ -1890,10 +1890,32 @@ _REDIR = [
     ("/sitemap/", "/"),
 ]
 # Décembre 2026 : les 115 anciennes pages de contrat par commune renvoient
-# vers la page du métier correspondant. Règles précises d'abord, puis un
-# filet pour toute adresse de contrat qui aurait été indexée sans être générée.
-_REDIR += sorted(CONTRAT_SUPPRIMES.items())
-_REDIR += [("/contrat-deratisation-*", "/contrats-metiers-de-bouche/")]
+# vers la page du métier correspondant.
+#
+# Attention : Cloudflare Pages ne traite que les 100 premières règles de ce
+# fichier et ignore silencieusement les suivantes. Une règle par ancienne
+# adresse (115 lignes) dépassait le plafond et la moitié ne s'appliquait pas.
+# On passe donc par des motifs, un par métier : 9 règles au lieu de 116, et
+# elles couvrent aussi les adresses indexées que le générateur ne produisait
+# plus. L'ordre compte, Cloudflare applique la première qui correspond : les
+# préfixes composés doivent précéder les préfixes simples qui les contiennent.
+_REDIR += [
+    ("/contrat-deratisation-boulangerie-patisserie-*", "/deratisation-boulangerie/"),
+    ("/contrat-deratisation-boucherie-traiteur-*", "/deratisation-boucherie/"),
+    ("/contrat-deratisation-restauration-entreprise-*", "/deratisation-cuisine-collective/"),
+    ("/contrat-deratisation-cuisine-collective-*", "/deratisation-cuisine-collective/"),
+    ("/contrat-deratisation-boulangerie-*", "/deratisation-boulangerie/"),
+    ("/contrat-deratisation-boucherie-*", "/deratisation-boucherie/"),
+    ("/contrat-deratisation-restaurant-*", "/deratisation-restaurant/"),
+    ("/contrat-deratisation-traiteur-*", "/deratisation-traiteur/"),
+    ("/contrat-deratisation-*", "/contrats-metiers-de-bouche/"),
+]
+assert len(_REDIR) <= 100, "Cloudflare Pages ignore les règles au-delà de la 100e (%d ici)" % len(_REDIR)
+# contrôle : chaque ancienne page est bien couverte par un motif
+for _anc, _cible in CONTRAT_SUPPRIMES.items():
+    _m = next(a for a, b in _REDIR if a.endswith("*") and _anc.startswith(a[:-1]))
+    _t = next(b for a, b in _REDIR if a.endswith("*") and _anc.startswith(a[:-1]))
+    assert _t == _cible, "%s : motif %s renvoie vers %s au lieu de %s" % (_anc, _m, _t, _cible)
 open(OUT + "/_redirects", "w", encoding="utf-8").write(
     "".join("%s %s 301\n" % (a, b) for a, b in _REDIR))
 
