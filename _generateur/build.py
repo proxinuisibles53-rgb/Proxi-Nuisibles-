@@ -546,6 +546,83 @@ exec(open(_GEN + "/mentions.py", encoding="utf-8").read())
 exec(open(_GEN + "/seo_deratiseur.py", encoding="utf-8").read())
 exec(open(_GEN + "/laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
+exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
+
+# ---------------------------------------------------------------------
+# Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
+# Mesure Search Console sur 3 mois : 1 clic, 682 impressions, position 36,5.
+# Elles sont remplacées par les cinq pages de metiers.py et redirigées (voir _REDIR).
+# On laisse les générateurs les construire, puis on les retire ici et on
+# réécrit toutes les références qui pointaient vers elles.
+# ---------------------------------------------------------------------
+_MET_DE = [("boulangerie-patisserie", "/deratisation-boulangerie/"),
+           ("boucherie-traiteur", "/deratisation-boucherie/"),
+           ("restauration-entreprise", "/deratisation-cuisine-collective/"),
+           ("cuisine-collective", "/deratisation-cuisine-collective/"),
+           ("boulangerie", "/deratisation-boulangerie/"),
+           ("boucherie", "/deratisation-boucherie/"),
+           ("restaurant", "/deratisation-restaurant/"),
+           ("traiteur", "/deratisation-traiteur/")]
+
+
+def _cible_metier(path):
+    """Page métier qui remplace une ancienne page de contrat."""
+    reste = path[len("/contrat-deratisation-"):]
+    for pref, cible in _MET_DE:
+        if reste.startswith(pref + "-"):
+            return cible
+    return "/contrats-metiers-de-bouche/"
+
+
+CONTRAT_SUPPRIMES = {p: _cible_metier(p) for p in list(P)
+                     if p.startswith("/contrat-deratisation-")}
+for _p in CONTRAT_SUPPRIMES:
+    del P[_p]
+
+
+def _nettoie_liens(groupes):
+    out = []
+    for _titre, _items in groupes:
+        gardes, vus = [], set()
+        for _lab, _u in _items:
+            _u2 = CONTRAT_SUPPRIMES.get(_u, _u)
+            if _u2 in P and _u2 not in vus:
+                vus.add(_u2)
+                gardes.append((_lab if _u2 == _u else P[_u2]["h1"].split(" —")[0], _u2))
+        if gardes:
+            out.append((_titre, gardes))
+    return out
+
+
+for _p, _d in P.items():
+    if _d.get("links"):
+        _d["links"] = _nettoie_liens(_d["links"])
+    # liens écrits en dur dans le texte
+    for _champ in ("lead", "pre"):
+        _v = _d.get(_champ)
+        if isinstance(_v, str) and "/contrat-deratisation-" in _v:
+            for _old, _new in CONTRAT_SUPPRIMES.items():
+                _v = _v.replace(_old, _new)
+            _d[_champ] = _v
+    for _champ in ("secs", "faq"):
+        if _d.get(_champ):
+            _s2 = []
+            for _t1, _tx in _d[_champ]:
+                if isinstance(_tx, str) and "/contrat-deratisation-" in _tx:
+                    for _old, _new in CONTRAT_SUPPRIMES.items():
+                        _tx = _tx.replace(_old, _new)
+                _s2.append((_t1, _tx))
+            _d[_champ] = _s2
+
+# la page d'ensemble ne liste plus des communes mais les cinq métiers
+P["/contrats-metiers-de-bouche/"].update(
+    h1="Contrats de dératisation pour les métiers de bouche en Mayenne et Ille-et-Vilaine",
+    lead="Restaurant, boulangerie, boucherie, traiteur, cuisine collective : chaque métier a ses points faibles et ses nuisibles de prédilection. Choisissez le vôtre pour voir comment j'organise le contrat, à quelle fréquence je passe et ce que je vous remets après chaque visite.",
+    secs=[("Un contrat, cinq façons de l'appliquer", "Le principe est le même partout : un diagnostic gratuit, des postes posés et numérotés, des passages à fréquence définie avec vous, un compte rendu écrit à chaque visite. Ce qui change d'un métier à l'autre, c'est l'endroit où se joue l'affaire — le local à sous-produits en boucherie, la réserve de farine en boulangerie, le bac à graisse en restaurant, la réserve de matériel chez un traiteur, le quai de livraison en cuisine collective."),
+          ("Ce que dit la réglementation", "Le règlement européen sur l'hygiène des denrées alimentaires impose à tout établissement de disposer de procédures de lutte contre les nuisibles. Ce n'est pas une obligation de résultat mais une obligation de moyens : il faut un dispositif, et il faut pouvoir le montrer. Un contrat avec un prestataire titulaire du Certibiocide, un plan des postes et des comptes rendus datés répondent à cette exigence et se présentent tels quels lors d'un contrôle.")],
+    links=[("Les cinq métiers", [(P[_m]["h1"].split(" —")[0], _m) for _m in METIER_PAGES]),
+           ("Voir aussi", [("Contrat annuel pour les professionnels", "/contrat-annuel-deratisation/"),
+                           ("Dératisation", "/deratisation/"), ("Professionnels", "/professionnels/")])])
 
 # ---------- RENDU ----------
 NAV = [("Dératisation", "/deratisation/"), ("Frelons et guêpes", "/frelons-guepes/"), ("Désinsectisation", "/desinsectisation/"), ("Professionnels", "/professionnels/"), ("Devis et contact", "/contact/")]
@@ -1121,6 +1198,18 @@ _CRUMB_FAM = (
  ("/debarras-", "Débarras", "/debarras/"),
  ("/contrats-metiers-de-bouche", None, None),
  ("/contrat-deratisation-", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ # Les cinq pages métier dépendent des contrats, pas des zones d'intervention ;
+ # leurs déclinaisons locales (…-laval/) dépendent de la page métier.
+ ("/deratisation-boucherie/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ ("/deratisation-boulangerie/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ ("/deratisation-restaurant/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ ("/deratisation-traiteur/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ ("/deratisation-cuisine-collective/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
+ ("/deratisation-boucherie-", "Boucherie et charcuterie", "/deratisation-boucherie/"),
+ ("/deratisation-boulangerie-", "Boulangerie et pâtisserie", "/deratisation-boulangerie/"),
+ ("/deratisation-restaurant-", "Restaurant", "/deratisation-restaurant/"),
+ ("/deratisation-traiteur-", "Traiteur", "/deratisation-traiteur/"),
+ ("/deratisation-cuisine-collective-", "Cuisine collective", "/deratisation-cuisine-collective/"),
  ("/deratisation-", "Zones d'intervention", "/zones-intervention/"),
 )
 _CRUMB_NOM = {
@@ -1800,6 +1889,11 @@ _REDIR = [
     ("/galerie-photos/", "/"),
     ("/sitemap/", "/"),
 ]
+# Décembre 2026 : les 115 anciennes pages de contrat par commune renvoient
+# vers la page du métier correspondant. Règles précises d'abord, puis un
+# filet pour toute adresse de contrat qui aurait été indexée sans être générée.
+_REDIR += sorted(CONTRAT_SUPPRIMES.items())
+_REDIR += [("/contrat-deratisation-*", "/contrats-metiers-de-bouche/")]
 open(OUT + "/_redirects", "w", encoding="utf-8").write(
     "".join("%s %s 301\n" % (a, b) for a, b in _REDIR))
 
