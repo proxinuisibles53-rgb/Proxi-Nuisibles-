@@ -94,25 +94,16 @@ for _p, _d in P.items():
 # Les mentions demandées (produits homologués, EGalim, HACCP, méthodes
 # chimique, mécanique et multicapture, proofing) restent présentes en
 # toutes lettres dans le résumé et dans les badges de chaque page.
-PAGES_LOCALES = set(_p for _p in _cibles if _p in P)
-
-# Résumés volontairement courts : ils se répètent d'une commune à l'autre,
-# le texte propre à chaque commune doit rester majoritaire.
-_RESUME_COM = ("Ma méthode de dératisation à {nom}",
-    "Diagnostic sur place, puis traitement adapté : méthode chimique (produits homologués en boîtiers verrouillés, loi EGalim, Certibiocide n° 059860), "
-    "mécanique ou multicapture. Je termine par le proofing, pour fermer les accès aux rongeurs, et je repasse contrôler. "
-    "<a href='/deratisation/'>Ma méthode de dératisation en détail</a>")
-_RESUME_MET = ("Votre contrat de dératisation à {nom}",
-    "Diagnostic des locaux, points de contrôle numérotés à distance des denrées, passages de 1 à 12 fois par an et compte rendu écrit après chaque visite. "
-    "Normes HACCP, loi EGalim, produits homologués, méthodes chimique, mécanique ou multicapture, et proofing. "
-    "<a href='/contrats-metiers-de-bouche/'>Le contrat métiers de bouche en détail</a>")
-
-for _p in PAGES_LOCALES:
-    if _p == "/deratisation-laval/":
-        continue  # page écrite à la main (laval.py), qui a déjà sa section méthode
-    _t, _nom = _cibles[_p]
-    _h, _x = _RESUME_COM if _t == "com" else _RESUME_MET
-    P[_p]["secs"] = list(P[_p]["secs"]) + [(_h.format(nom=_nom), _x)]
+for _p, (_t, _nom) in _cibles.items():
+    if _p not in P:
+        continue
+    _pool = _COM if _t == "com" else _MET
+    _m = _metier_nom(_p)
+    _extra = []
+    for _i, (_h2, _vars) in enumerate(_pool):
+        _txt = _vars[_hh(_p, _i)]
+        _extra.append((_h2.format(nom=_nom, m=_m), _txt.format(nom=_nom, m=_m)))
+    P[_p]["secs"] = list(P[_p]["secs"]) + _extra
 
 # Le détail générique, écrit une seule fois sur les pages principales.
 _DERAT_DETAIL = [

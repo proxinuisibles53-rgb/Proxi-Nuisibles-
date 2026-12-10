@@ -17,8 +17,8 @@ SAME_AS = [
     "https://www.google.com/maps/place/?q=place_id:" + PLACE_ID,
     # Mêmes adresses que les icônes de l'en-tête : un lien sameAs qui ne mène
     # nulle part empêche le rattachement de la page à l'entreprise.
-    "https://www.facebook.com/profile.php?id=61557433013899",
-    "https://www.instagram.com/proxinuisibles/",
+    "https://www.facebook.com/proxinuisibles",
+    "https://www.instagram.com/proxinuisibles",
 ]
 GEO = {"@type": "GeoCoordinates", "latitude": 48.1157303, "longitude": -0.9694453}
 SIRET = "98424277600016"
@@ -682,8 +682,8 @@ BARRE_TEL = ("<div class='barretel'>"
              "<a class='bt-wa' href='%s' target='_blank' rel='noopener'>WhatsApp</a>"
              "</div>") % (TEL, WA_LIEN)
 
-LIEN_FB = "https://www.facebook.com/profile.php?id=61557433013899"
-LIEN_IG = "https://www.instagram.com/proxinuisibles/"
+LIEN_FB = "https://www.facebook.com/proxinuisibles"
+LIEN_IG = "https://www.instagram.com/proxinuisibles"
 UTIL = ("<div class='util'><div class='wrap'>"
   "<a class='util-ico' href='" + LIEN_FB + "' target='_blank' rel='noopener' aria-label='Proxinuisibles sur Facebook' title='Facebook'>" + SVG_FB + "</a>"
   "<a class='util-ico' href='" + LIEN_IG + "' target='_blank' rel='noopener' aria-label='Proxinuisibles sur Instagram' title='Instagram'>" + SVG_IG + "</a>"
@@ -988,10 +988,10 @@ def home_page(path, d, title, meta, scripts):
               T("Chaque membre est indépendant, titulaire d'un Certibiocide valable et assuré en responsabilité civile professionnelle. Nous échangeons entre nous lors des interventions délicates, pour vous garantir une intervention sûre.")))
     h.append("<section class='sec alt'><div class='wrap'><span class='label'>Me suivre</span><h2>Mes interventions au quotidien</h2>"
              "<div class='socgrid'>"
-             "<a class='soc' href='https://www.facebook.com/profile.php?id=61557433013899' target='_blank' rel='noopener'>"
+             "<a class='soc' href='https://www.facebook.com/proxinuisibles' target='_blank' rel='noopener'>"
              "<span class='soc-ico' aria-hidden='true'><svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z'/></svg></span>"
              "<span class='soc-txt'><strong>Facebook</strong><span>Mes interventions, mes conseils et l'actualit\u00e9 des nuisibles dans le secteur.</span><span class='more'>Voir ma page \u2197</span></span></a>"
-             "<a class='soc' href='https://www.instagram.com/proxinuisibles/' target='_blank' rel='noopener'>"
+             "<a class='soc' href='https://www.instagram.com/proxinuisibles' target='_blank' rel='noopener'>"
              "<span class='soc-ico' aria-hidden='true'><svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><rect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='12' r='4.2' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='17.4' cy='6.6' r='1.4'/></svg></span>"
              "<span class='soc-txt'><strong>Instagram</strong><span>Photos et vid\u00e9os de nids, de pi\u00e8ges et de chantiers, prises sur le terrain.</span><span class='more'>Voir mon compte \u2197</span></span></a>"
              "</div></div></section>")
