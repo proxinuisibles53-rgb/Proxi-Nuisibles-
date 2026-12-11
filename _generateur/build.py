@@ -152,12 +152,10 @@ SV = [
   "Traitement Punaises de Lit Mayenne | Proxinuisibles",
   "Traitement des punaises de lit en Mayenne et Ille-et-Vilaine : diagnostic, traitement discret et suivi. Particuliers, locations et gîtes.",
   "Piqûres au réveil, petites taches noires sur le matelas ou le sommier : les punaises de lit se cachent bien et ne partent pas seules. Je traite discrètement, chez les particuliers comme dans les locations et les hébergements.",
-  [("Reconnaître une infestation", "Piqûres alignées, taches de sang ou points noirs sur la literie, odeur douceâtre. Les punaises se logent dans le matelas, le sommier, les plinthes et les meubles."),
-   ("Un traitement discret", "Après un diagnostic, je traite les zones touchées puis je contrôle le résultat. Selon l'ampleur, un ou plusieurs passages sont nécessaires."),
-   ("Avant mon passage", "Lavez le linge à 60 °C si possible et ne déplacez pas les meubles dans d'autres pièces, pour ne pas disséminer les punaises."),
-   ("Locations, gîtes et agences", "Je peux intervenir rapidement dans un logement loué pour que les occupants suivants ne soient pas touchés.")],
+  [("Reconnaître une infestation", "Quatre traces valent mieux que des boutons, parce que la réaction cutanée varie énormément d'une personne à l'autre et qu'une absence de piqûres ne prouve rien. Cherchez les <strong>points noirs</strong>, de minuscules taches comme faites au feutre fin, sur les coutures du matelas et les angles du sommier : c'est le signe le plus fiable. Puis les petites taches de sang sur le drap, les peaux de mue translucides couleur miel, et l'insecte lui-même — 4 à 7 mm, brun-rouge, aplati comme un pépin de pomme, qui ne vole pas et ne saute pas. Prenez une lampe et regardez dans un rayon de deux mètres autour du lit : au-delà, ce sont rarement des punaises."),
+   ("Les trois erreurs qui aggravent la situation", "<strong>Changer de chambre ou dormir sur le canapé.</strong> C'est la plus coûteuse : les punaises suivent le dormeur, vous ne leur échappez pas, vous leur ouvrez une seconde pièce. Restez où vous êtes jusqu'au traitement.<br><br><strong>Acheter une bombe insecticide.</strong> Elle tue quelques individus en surface et disperse le reste dans les cloisons et les pièces voisines, ce qui allonge et renchérit le traitement ensuite.<br><br><strong>Sortir le matelas sur le trottoir.</strong> Il est presque toujours récupérable après traitement, et vous semez des punaises dans tout l'escalier en le descendant.")],
   [("Puis-je les éliminer avec des produits de grande surface ?", "Ils suffisent rarement pour une infestation installée : les œufs et les cachettes résistent. Un traitement professionnel est plus fiable."),
-   ("Combien de passages faut-il ?", "Cela dépend de l'ampleur. Je vous l'indique dès le diagnostic.")]),
+   ("Mon logement est-il mal tenu ?", "Non, et c'est important de le dire. Les punaises voyagent dans les bagages, un sac posé au sol, un meuble d'occasion ou depuis un logement voisin. Un intérieur impeccable se fait infester aussi bien qu'un autre.")]),
  ("taupier", "Taupier", "Taupier : piégeage des taupes en Mayenne et Ille-et-Vilaine",
   "Taupier en Mayenne et Ille-et-Vilaine | Proxinuisibles",
   "Piégeage de taupes en Mayenne et Ille-et-Vilaine : jardins, terrains de sport, prairies. Intervention rapide, devis gratuit.",
@@ -547,6 +545,7 @@ exec(open(_GEN + "/seo_deratiseur.py", encoding="utf-8").read())
 exec(open(_GEN + "/laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
 exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
+exec(open(_GEN + "/departements.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».

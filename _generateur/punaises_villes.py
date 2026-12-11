@@ -232,3 +232,43 @@ P["/punaises-de-lit/"]["links"] = list(P["/punaises-de-lit/"].get("links") or []
     ("Punaises de lit, ville par ville", [("Punaises de lit à %s" % n, "/punaises-de-lit-%s/" % s) for s, n, *_ in _PV])]
 P["/zones-intervention/"]["links"].append(
     ("Traitement des punaises de lit, ville par ville", [("Punaises de lit %s" % n, "/punaises-de-lit-%s/" % s) for s, n, *_ in _PV]))
+
+# --- Décembre 2026 : Laval et Vitré étoffées ---
+# Mesure : sur « punaises de lit Laval », Rodentis sort 5e et Proxinuisibles
+# nulle part, alors que la page existe. Elle faisait 678 mots (Vitré 546)
+# quand la page dératisation de Laval en fait 1 855. Sections propres à
+# chaque ville : rien ici n'est repris d'une autre page du site.
+
+P["/punaises-de-lit-laval/"]["secs"] = list(P["/punaises-de-lit-laval/"]["secs"]) + [
+ ("Le logement étudiant, un cas à part",
+  "Laval compte plusieurs établissements d'enseignement supérieur, et avec eux des studios, des colocations et des résidences où l'on entre en septembre et d'où l'on repart en juin. Ce rythme est exactement celui qui favorise les punaises de lit : des allers-retours fréquents, des meubles d'occasion qui circulent entre étudiants, des valises posées au sol, et des logements qui changent d'occupant tous les ans.\nDans une résidence, le signalement arrive souvent tard, parce qu'un étudiant hésite à en parler. Si vous gérez ce type de parc, le traitement entre deux locataires est le moment le plus efficace et le moins coûteux : le logement est vide, j'ai accès à tout, et l'occupant suivant ne subit rien."),
+ ("Ce que je regarde dans un appartement lavallois",
+  "L'ordre a son importance, parce qu'il va du plus probable au moins probable. Je commence par les coutures du matelas sur les quatre côtés, puis les angles ; ensuite le sommier, retourné, avec ses équerres et ses trous de vis ; puis la tête de lit et le mur derrière ; la table de nuit, dessous et coulisses de tiroir ; et enfin les plinthes et le tour des prises dans un rayon de deux mètres.\nDans les immeubles anciens du centre, j'ajoute les lambris, les plinthes hautes et les passages de gaines vers le logement voisin. C'est souvent là que se joue la différence entre une infestation qu'on règle et une qui revient."),
+ ("Le voisinage, la vraie difficulté en immeuble",
+  "C'est le point sur lequel je suis le plus direct avec mes clients lavallois : dans un immeuble, traiter un seul appartement donne parfois un résultat partiel. Les punaises circulent par les gaines techniques, les plinthes et les cloisons mitoyennes, et elles reviennent depuis le logement d'à côté si celui-ci est touché.\nQuand le diagnostic me fait penser que le foyer dépasse votre porte, je vous le dis, et je vous conseille d'en parler au syndic ou au bailleur plutôt que de payer deux fois. J'interviens sur plusieurs logements d'un même immeuble quand la copropriété le décide."),
+]
+P["/punaises-de-lit-laval/"]["faq"] = list(P["/punaises-de-lit-laval/"]["faq"]) + [
+ ("Faut-il que je quitte l'appartement pendant le traitement ?",
+  "Oui, le logement doit être libre pendant l'intervention, animaux compris. Vous le récupérez le soir même, sans odeur de produit ni résidu à nettoyer."),
+ ("Puis-je garder mon matelas ?",
+  "Dans la très grande majorité des cas, oui. Le traitement thermique le traite en place. Sortir un matelas infesté par la cage d'escalier est même le meilleur moyen de contaminer l'immeuble."),
+ ("Je gère une résidence à Laval, pouvez-vous intervenir sur plusieurs logements ?",
+  "Oui. Je traite plusieurs logements dans la même journée quand ils sont dans le même bâtiment, et je remets un compte rendu écrit par logement."),
+]
+
+P["/punaises-de-lit-vitre/"]["secs"] = list(P["/punaises-de-lit-vitre/"]["secs"]) + [
+ ("Pans de bois, lambris et planchers anciens",
+  "Le bâti du centre de Vitré pose une difficulté particulière, et c'est précisément celle que la chaleur règle le mieux. Un plancher ancien n'est pas étanche : entre les lames, sous les plinthes hautes, derrière un lambris ou dans un colombage, il existe des interstices profonds qu'aucun traitement de surface n'atteint. Une punaise peut s'y réfugier pendant des semaines.\nLe traitement thermique ne pulvérise rien : il amène la chaleur au cœur des matériaux, et elle y arrive aussi bien que dans un matelas. Dans ce type de logement, c'est l'écart le plus net entre une méthode qui tient et une qui donne l'illusion d'avoir réussi."),
+ ("Location de courte durée : ce qui se joue en quelques jours",
+  "Pour un gîte, une chambre d'hôtes ou un meublé de tourisme à Vitré, le problème n'est pas seulement l'insecte, c'est le délai. Un voyageur qui se fait piquer le raconte en ligne, et l'avis reste.\nJe traite sans vider les lieux et sans produit rémanent, ce qui permet de rouvrir la chambre rapidement. Je peux aussi contrôler les chambres voisines au même passage, et vous remettre une attestation d'intervention datée à présenter à une plateforme ou à un client qui pose la question. Au moindre doute, mieux vaut me faire venir pour un contrôle que d'attendre la confirmation par un deuxième voyageur."),
+ ("Vitré, Châteaubourg, Argentré : mon secteur en Ille-et-Vilaine",
+  "Je suis installé à Port-Brillet et je couvre l'est de l'Ille-et-Vilaine depuis l'axe Laval-Rennes : Vitré, Châteaubourg, Argentré-du-Plessis, Étrelles, La Guerche-de-Bretagne et les communes alentour. Le déplacement est compris dans le prix annoncé, il n'apparaît pas en supplément.\nJe suis titulaire du Certibiocide n° 059860 et assuré en responsabilité civile professionnelle. Si vous avez besoin de ces pièces pour un dossier, une agence ou une plateforme, je vous les fournis."),
+]
+P["/punaises-de-lit-vitre/"]["faq"] = list(P["/punaises-de-lit-vitre/"]["faq"]) + [
+ ("Combien de temps dure l'intervention ?",
+  "Comptez une bonne partie de la journée pour un logement courant. La chaleur doit atteindre le cœur des matériaux, ce qui demande une montée progressive et un maintien, pas un passage rapide."),
+ ("Dois-je tout sortir de la pièce ?",
+  "Non. Vous retirez les objets sensibles à la chaleur — bougies, aérosols, disques, médicaments, plantes, instruments — et vous dégagez les pourtours du lit. Le reste peut rester en place."),
+ ("Je suis locataire à Vitré, qui doit payer ?",
+  "En principe le propriétaire : depuis la loi ELAN de 2018, un logement décent doit être exempt d'infestation d'espèces nuisibles. Signalez par écrit, gardez une trace, et contactez l'ADIL d'Ille-et-Vilaine si la situation se bloque."),
+]
