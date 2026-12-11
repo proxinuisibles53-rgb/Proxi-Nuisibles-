@@ -546,6 +546,7 @@ exec(open(_GEN + "/laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
 exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
 exec(open(_GEN + "/departements.py", encoding="utf-8").read())
+exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
