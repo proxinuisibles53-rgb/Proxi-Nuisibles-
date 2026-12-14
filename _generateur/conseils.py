@@ -93,7 +93,7 @@ _art("rongeurs-maison-automne-hiver", "2026-12-14", "Mes conseils",
      "/deratisation/", "Rongeurs en hiver")
 
 # ---------------------------------------------------------------------
-_art("nid-de-frelons-en-hiver", "2026-12-24", "Mes conseils",
+_art("nid-de-frelons-en-hiver", "2027-03-15", "Mes conseils",
      "Nid de frelons découvert en hiver : faut-il le détruire ?",
      "Les arbres se dégarnissent et le nid apparaît. En hiver il est vide : pourquoi il ne sert à rien de le détruire, et ce qui compte vraiment au printemps.",
      "Un nid de frelons asiatiques en hiver : faut-il le faire détruire ?",
