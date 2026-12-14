@@ -181,6 +181,29 @@ _art("boucher-les-entrees-de-rats", "2026-12-18", "Retour de terrain",
       _SIGN],
      "/deratisation/", "Boucher les entrées")
 
+# ---------------------------------------------------------------------
+_art("taupinieres-au-printemps", "2027-03-15", "Mes conseils",
+     "Pourquoi il y a plus de taupinières au printemps",
+     "La reproduction a lieu en mars-avril : les mâles creusent plus pour trouver une femelle, d'où le pic de taupinières. Pourquoi reboucher ne suffit pas.",
+     "Pourquoi il y a soudain beaucoup plus de taupinières au printemps",
+     "Chaque année, c'est le même appel début mars : « il n'y en avait presque pas cet hiver, et là le jardin est couvert de taupinières en une semaine. » Ce n'est pas une impression. C'est le calendrier de l'animal, et il est très précis.",
+     [("La taupe ne disparaît pas l'hiver, elle se fait juste discrète",
+       "Première chose à savoir : la taupe <strong>ne hiberne pas</strong>. Elle est active toute l'année, de jour comme de nuit, et elle doit manger en permanence — jusqu'à la moitié de son poids en vers de terre par vingt-quatre heures, elle ne jeûne jamais longtemps. L'hiver, elle chasse dans des galeries profondes, là où les vers descendent avec le froid. Peu de terre remonte en surface, donc peu de taupinières visibles.<br><br>Ce n'est donc pas qu'elle « se réveille » au printemps. C'est que son comportement change."),
+      ("Mars-avril, c'est la reproduction",
+       "Les accouplements de la taupe d'Europe ont lieu en <strong>mars et avril</strong>. À cette période, les mâles quittent leur secteur habituel et creusent de nombreuses galeries supplémentaires pour partir à la recherche d'une femelle. Chaque mètre de galerie neuve évacue de la terre, et chaque tas évacué est une taupinière.<br><br>Au même moment, le sol se réchauffe et s'humidifie, les vers de terre remontent vers la surface, et les taupes creusent des galeries de chasse plus superficielles pour les suivre. Les deux phénomènes s'additionnent : plus de galeries creusées, et des galeries plus proches de la surface, donc plus visibles. C'est ce qui donne cette impression de prolifération soudaine, alors que la population n'a souvent pas changé."),
+      ("Pourquoi reboucher les taupinières ne sert à rien",
+       "C'est l'erreur la plus courante : aplatir les monticules à la pelle ou au rouleau, en pensant régler le problème. Une taupinière n'est que le rejet d'une galerie de chasse, creusée et abandonnée en quelques heures. La vraie cible, <strong>la galerie principale</strong>, ne fait aucune taupinière au-dessus d'elle — c'est elle que la taupe emprunte tous les jours pour circuler, et c'est elle qu'il faut trouver pour piéger efficacement.<br><br>Rebouchez autant que vous voulez, la taupe en refait ailleurs le jour même."),
+      ("Ce qui ne marche pas, malgré ce qu'on lit partout",
+       "- <strong>Les plantes et granulés « répulsifs »</strong> (euphorbe, ricin) : aucun effet démontré sur la durée.<br>- <strong>Les appareils à ultrasons ou à vibrations</strong> : la taupe s'y habitue en quelques jours.<br>- <strong>La strychnine</strong> : interdite depuis longtemps, et dangereuse pour les autres animaux.<br>- <strong>L'idée que la taupe serait hémophile</strong> et mourrait d'une simple griffure : c'est une légende, pas une méthode.<br><br>Le seul geste qui fonctionne durablement, c'est le piégeage mécanique sur la galerie active, sans aucun produit."),
+      ("Comment je procède",
+       "Je repère d'abord les <strong>galeries actives</strong> — celles qui se reforment après avoir été écrasées au pied, signe qu'elles sont toujours empruntées — et je pose des pièges adaptés directement dedans, pas sous la taupinière. Je repasse les relever et je poursuis jusqu'à la disparition complète des indices d'activité. Pas de produit, pas de gaz : uniquement du mécanique, ce qui convient aussi bien à un jardin avec enfants et animaux qu'à une parcelle agricole."),
+      ("Jardins, terrains de sport, cimetières, prairies",
+       "J'interviens aussi bien chez les particuliers que sur les terrains de sport et les cimetières, où les taupinières posent un problème de sécurité et d'entretien autant qu'esthétique, et sur les prairies et parcelles agricoles, où elles abîment le matériel de fauche et salissent le fourrage. Le principe de piégeage reste le même ; seule la densité des pièges change avec la surface."),
+      ("Le bon réflexe cette semaine",
+       "Si vous voyez les premières taupinières fraîches, c'est le bon moment pour intervenir : les galeries de surface sont actives et faciles à repérer, et traiter maintenant évite que la portée de printemps (trois à quatre petits, élevés par la femelle seule) ne reparte sur un jardin déjà infesté l'an prochain."),
+      _SIGN],
+     "/taupier/", "Pourquoi autant de taupinières")
+
 # =====================================================================
 #  CONSTRUCTION DES PAGES
 # =====================================================================
@@ -204,7 +227,8 @@ _SERVICE_NOM = {"/deratisation/": "Dératisation",
                 "/punaises-de-lit/": "Punaises de lit",
                 "/frelons-guepes/": "Frelons et guêpes",
                 "/chenilles-processionnaires/": "Chenilles processionnaires",
-                "/ragondin/": "Piégeage du ragondin"}
+                "/ragondin/": "Piégeage du ragondin",
+                "/taupier/": "Taupier"}
 
 for _a in _PARUS:
     _p = "/conseils/%s/" % _a["slug"]
