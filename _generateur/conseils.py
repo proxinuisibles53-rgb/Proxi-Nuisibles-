@@ -114,7 +114,7 @@ _art("nid-de-frelons-en-hiver", "2027-03-15", "Mes conseils",
      "/frelons-guepes/", "Nid de frelons en hiver")
 
 # ---------------------------------------------------------------------
-_art("crottes-rat-ou-souris", "2027-01-14", "Mes conseils",
+_art("crottes-rat-ou-souris", "2027-01-04", "Mes conseils",
      "Crottes de rat ou de souris : les reconnaître",
      "Taille, forme, quantité, emplacement : comment savoir si les crottes trouvées chez vous sont celles d'un rat ou d'une souris, et ce que ça change.",
      "Crottes de rat ou de souris : comment faire la différence",
@@ -159,7 +159,7 @@ _art("reconnaitre-punaises-de-lit", "2027-01-24", "Mes conseils",
 
 
 # ---------------------------------------------------------------------
-_art("boucher-les-entrees-de-rats", "2027-01-04", "Retour de terrain",
+_art("boucher-les-entrees-de-rats", "2026-12-18", "Retour de terrain",
      "Boucher les entrées de rats : un chantier à Rennes",
      "Deux buses de 30 cm vidées de leur remblai par les rats, dans une cave à Rennes. Obturation à la tôle d'acier : pourquoi c'est la moitié du travail.",
      "Deux buses de 30 cm, une cave pleine de terre : pourquoi je ferme toujours les accès",
