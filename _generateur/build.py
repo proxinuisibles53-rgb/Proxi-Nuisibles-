@@ -547,6 +547,7 @@ exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
 exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
 exec(open(_GEN + "/departements.py", encoding="utf-8").read())
 exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
+exec(open(_GEN + "/ragondin.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
@@ -1094,7 +1095,7 @@ MEDIA = {
  "/deratisation/": ("video", "deratisation-rats", "Des rats surmulots qui mangent de la nourriture laissée à l'extérieur", "Rats surmulots attirés par de la nourriture accessible : c'est ainsi qu'une infestation commence."),
  "/piegeur-agree/": ("video", "piegeage-ragondin", "Un ragondin au bord de l'eau, dans les roseaux", "Un ragondin au bord de l'eau : son piégeage est encadré par la loi."),
  "/desinsectisation/": ("video", "desinsectisation-fourmis", "Des fourmis autour de l'entrée de leur nid", "Des fourmis à l'entrée de leur nid : repérer le passage est la première étape du traitement."),
- "/chenilles-processionnaires/": ("image", "chenilles-nid-pin", "Un cocon de chenilles processionnaires dans la cime d'un pin", "Un nid de chenilles processionnaires, visible en haut d'un pin."),
+ "/chenilles-processionnaires/": ("image", "chenilles-nid-pin", "Un cocon de chenilles processionnaires dans la cime d'un pin", "Un cocon de chenilles processionnaires, visible en haut d'un pin."),
  "/depigeonnage/": ("video", "depigeonnage-pigeons-toit", "Des pigeons posés sur un toit, près d'une ventilation", "Des pigeons sur une toiture : ils s'installent vite sur les rebords et les ventilations.", 500),
  "/punaises-de-lit/": ("video", "punaises-lit-reelle", "Punaises de lit vivantes, œufs et taches noires dans la couture d'un matelas, filmés lors d'une intervention", "Images prises lors d'une de mes interventions : punaises vivantes, œufs et traces noires le long d'une couture.", 360),
  "/qui-suis-je/": ("image", "gwendal-portrait", "Portrait illustré de Gwendal, fondateur de Proxinuisibles, en tee-shirt noir à l'effigie de la marque", "Gwendal, fondateur de Proxinuisibles, basé à Port-Brillet.", 420),
@@ -1200,6 +1201,8 @@ _CRUMB_FAM = (
  ("/contrat-deratisation-", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
  # Les cinq pages métier dépendent des contrats, pas des zones d'intervention ;
  # leurs déclinaisons locales (…-laval/) dépendent de la page métier.
+ ("/ragondin-collectivites/", "Piégeage du ragondin", "/ragondin/"),
+ ("/ragondin/", "Piégeur agréé", "/piegeur-agree/"),
  ("/deratisation-boucherie/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
  ("/deratisation-boulangerie/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
  ("/deratisation-restaurant/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
