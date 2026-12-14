@@ -548,6 +548,7 @@ exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
 exec(open(_GEN + "/departements.py", encoding="utf-8").read())
 exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
 exec(open(_GEN + "/ragondin.py", encoding="utf-8").read())
+exec(open(_GEN + "/conseils.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
@@ -650,7 +651,7 @@ FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
         foot_col("Zones", [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
         foot_col("Professionnels", [("Restaurant", "/deratisation-restaurant-laval/"), ("Boulangerie", "/deratisation-boulangerie-laval/"), ("Boucherie", "/deratisation-boucherie-laval/"), ("Traiteur", "/deratisation-traiteur-laval/"), ("Cuisine collective", "/deratisation-cuisine-collective-laval/"), ("Contrat annuel", "/contrat-annuel-deratisation/"), ("Contrats métiers de bouche", "/contrats-metiers-de-bouche/"), ("Agences et syndics", "/agences-syndics/")]) +
-        foot_col("Proxinuisibles", [("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
+        foot_col("Proxinuisibles", [("Le blog de Gwendal", "/conseils/"), ("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
 
 ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expanded='false' aria-label='Poser une question ou me contacter'>"
@@ -1201,6 +1202,7 @@ _CRUMB_FAM = (
  ("/contrat-deratisation-", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
  # Les cinq pages métier dépendent des contrats, pas des zones d'intervention ;
  # leurs déclinaisons locales (…-laval/) dépendent de la page métier.
+ ("/conseils/", "Le blog de Gwendal", "/conseils/"),
  ("/ragondin-collectivites/", "Piégeage du ragondin", "/ragondin/"),
  ("/ragondin/", "Piégeur agréé", "/piegeur-agree/"),
  ("/deratisation-boucherie/", "Contrats métiers de bouche", "/contrats-metiers-de-bouche/"),
@@ -1298,6 +1300,24 @@ def service_ld(path, d):
         ld["areaServed"] = {"@type": "City", "name": area}
     return ld
 
+
+def article_ld(path, d):
+    """Données structurées d'un article du blog (kind="article")."""
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting",
+          "headline": T(d["h1"])[:110], "description": T(d["meta"]),
+          "url": BASE + path, "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + path},
+          "inLanguage": "fr-FR",
+          "author": {"@type": "Person", "name": "Gwendal Renault",
+                     "jobTitle": "Dératiseur", "url": BASE + "/qui-suis-je/"},
+          "publisher": {"@id": BASE + "/#entreprise"},
+          "isPartOf": {"@type": "Blog", "name": "Le blog de Gwendal", "@id": BASE + "/conseils/"}}
+    if d.get("date"):
+        ld["datePublished"] = d["date"]
+        ld["dateModified"] = d.get("maj") or d["date"]
+    if d.get("rubrique"):
+        ld["articleSection"] = d["rubrique"]
+    return ld
+
 def render(path, d):
     title, meta = T(d["title"]), T(d["meta"])
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": BASE + "/#entreprise", "name": "Proxinuisibles", "url": BASE + "/",
@@ -1331,9 +1351,12 @@ def render(path, d):
     _cs = crumbs(path, d, title) if d["kind"] != "home" else None
     if _cs:
         scripts.append('<script type="application/ld+json">%s</script>' % json.dumps(crumbs_ld(_cs), ensure_ascii=False))
-    _sv = service_ld(path, d)
-    if _sv:
-        scripts.append('<script type="application/ld+json">%s</script>' % json.dumps(_sv, ensure_ascii=False))
+    if d["kind"] == "article":
+        scripts.append('<script type="application/ld+json">%s</script>' % json.dumps(article_ld(path, d), ensure_ascii=False))
+    else:
+        _sv = service_ld(path, d)
+        if _sv:
+            scripts.append('<script type="application/ld+json">%s</script>' % json.dumps(_sv, ensure_ascii=False))
     if d["kind"] == "home":
         return home_page(path, d, title, meta, scripts)
     h = ["<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
@@ -1412,7 +1435,7 @@ details p{margin:10px 0 0}
 .fgrid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .foot ul{list-style:none;padding:0;margin:0}
 .foot li{margin:0 0 6px}
-.small{margin-top:28px;font-size:.88rem}
+.meta-art{color:#6b6f5e;font-size:.92rem;margin:0 0 4px;letter-spacing:.02em}.small{margin-top:28px;font-size:.88rem}
 @media(max-width:700px){.btn{width:100%;text-align:center}.top .btn{width:auto}.sec{padding:40px 0}.top{position:static}}
 .guirlande{height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22132%22%20height%3D%2230%22%20viewBox%3D%220%200%20132%2030%22%3E%3Cpath%20d%3D%22M0%204%20Q33%2020%2066%204%20T132%204%22%20fill%3D%22none%22%20stroke%3D%22%233b3f30%22%20stroke-width%3D%222.2%22%2F%3E%3Cg%20stroke%3D%22%233b3f30%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M22%2013.2v3%22%2F%3E%3Cpath%20d%3D%22M66%205.5v3%22%2F%3E%3Cpath%20d%3D%22M110%2013.2v3%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2220%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%23ff851b%22%2F%3E%3Cellipse%20cx%3D%2266%22%20cy%3D%2212.3%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%236b7355%22%2F%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%2220%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%23f3e3c8%22%2F%3E%3Cellipse%20cx%3D%2220.4%22%20cy%3D%2218%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2264.4%22%20cy%3D%2210.3%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22%2F%3E%3Cellipse%20cx%3D%22108.4%22%20cy%3D%2218%22%20rx%3D%221.3%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3C%2Fsvg%3E") repeat-x center top;background-size:auto 30px;margin-bottom:-4px;position:relative;z-index:9}
 @media(max-width:700px){.guirlande{height:24px;background-size:auto 24px}}
