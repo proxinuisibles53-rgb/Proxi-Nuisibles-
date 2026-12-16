@@ -543,6 +543,7 @@ exec(open(_GEN + "/communes_hors_rayon.py", encoding="utf-8").read())
 exec(open(_GEN + "/mentions.py", encoding="utf-8").read())
 exec(open(_GEN + "/seo_deratiseur.py", encoding="utf-8").read())
 exec(open(_GEN + "/laval.py", encoding="utf-8").read())
+exec(open(_GEN + "/nuisibles_laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
 exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
 exec(open(_GEN + "/departements.py", encoding="utf-8").read())
@@ -649,7 +650,7 @@ def foot_col(title, items):
 
 FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
-        foot_col("Zones", [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
+        foot_col("Zones", [("Nuisibles à Laval", "/nuisibles-laval/")] + [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
         foot_col("Professionnels", [("Restaurant", "/deratisation-restaurant-laval/"), ("Boulangerie", "/deratisation-boulangerie-laval/"), ("Boucherie", "/deratisation-boucherie-laval/"), ("Traiteur", "/deratisation-traiteur-laval/"), ("Cuisine collective", "/deratisation-cuisine-collective-laval/"), ("Contrat annuel", "/contrat-annuel-deratisation/"), ("Contrats métiers de bouche", "/contrats-metiers-de-bouche/"), ("Agences et syndics", "/agences-syndics/")]) +
         foot_col("Proxinuisibles", [("Le blog de Gwendal", "/conseils/"), ("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
