@@ -1909,13 +1909,18 @@ _404 = ("<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
 open(OUT + "/404.html", "w", encoding="utf-8").write(_404)
 
 # Décembre 2026 : Search Console signale proxinuisibles.fr/ comme "page avec
-# redirection" en échec — toutes les pages du site déclarent leur canonique
-# sur www.proxinuisibles.fr (BASE), alors que la propriété vérifiée et
+# redirection" en échec — toutes les pages du site déclaraient leur canonique
+# sur www.proxinuisibles.fr (ancien BASE), alors que la propriété vérifiée et
 # utilisée partout (fiche Google, réseaux sociaux) est le domaine sans www.
-# Les deux domaines répondaient indépendamment (contenu dupliqué) : on force
-# ici la redirection vers l'apex pour ne laisser qu'une seule version indexable.
+# Les deux domaines répondent indépendamment (contenu dupliqué, vérifié : la
+# version www renvoie un 200, pas un 301). Une redirection www -> apex dans ce
+# fichier _redirects n'a aucun effet ici (testé) : Cloudflare Pages ne fait pas
+# de redirection inter-domaines via ce fichier quand les deux domaines sont
+# rattachés en domaines personnalisés séparés. Il faut une règle côté
+# Cloudflare (Rules > Redirect Rules, au niveau de la zone) ; en attendant,
+# chaque page déclare sa canonique sur l'apex (BASE), seul signal qu'on
+# maîtrise depuis le générateur pour que Google consolide sur la bonne version.
 _REDIR = [
-    ("https://www.proxinuisibles.fr/*", "https://proxinuisibles.fr/:splat"),
 ]
 # Anciennes URL du site Wix encore cherchées par Google (404 relevés en Search
 # Console le 17/11/2026). On les renvoie vers la page équivalente du nouveau site.
