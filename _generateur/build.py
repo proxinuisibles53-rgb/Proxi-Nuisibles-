@@ -409,7 +409,11 @@ add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitr�
     links=[("Pour qui", [("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Professionnels", "/professionnels/"), ("Agences et syndics", "/agences-syndics/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Contrat annuel", "/contrat-annuel-deratisation/")])],
     faq=[("Combien coûte la destruction d'un nid de frelons ?", "Le prix dépend de la hauteur et de l'accessibilité du nid. Appelez ou envoyez une photo, je vous donne un devis gratuit."),
          ("Quelles communes couvrez-vous ?", "Toute la Mayenne et l'Ille-et-Vilaine, de Laval à Rennes. Si votre commune n'est pas listée, appelez-moi."),
-         ("Intervenez-vous en urgence ?", "Appelez-moi et nous convenons d'un créneau le plus tôt possible selon la situation.")], kind="home")
+         ("Intervenez-vous en urgence ?", "Appelez-moi et nous convenons d'un créneau le plus tôt possible selon la situation."),
+         ("Je suis locataire, qui doit payer la dératisation ou la désinsectisation ?", "En principe le propriétaire. Les frais de dératisation ne figurent pas dans la liste des charges récupérables du décret du 26 août 1987, et depuis la loi ELAN un logement décent doit être exempt d'infestation d'espèces nuisibles. Signalez-le par écrit à votre bailleur ; l'ADIL de votre département renseigne gratuitement en cas de blocage."),
+         ("Voir des rats, des souris ou des cafards veut-il dire que mon logement est sale ?", "Pas forcément. Ces nuisibles cherchent avant tout de la nourriture, de l'eau et un abri : une habitation propre peut être concernée si un accès extérieur, une haie ou un voisinage touché leur permet d'entrer."),
+         ("Les répulsifs ou les ultrasons suffisent-ils ?", "Rarement sur une installation déjà en place : au mieux, ils déplacent le problème sans le régler. Un traitement professionnel cible le foyer et les points d'entrée, pas seulement les individus visibles."),
+         ("Et si le problème revient après votre passage ?", "Je repasse. Mon intervention comprend un contrôle, et je vous dis dès le diagnostic si une situation nécessite plusieurs visites plutôt qu'une seule.")], kind="home")
 
 # ---------- CONTACT / MENTIONS ----------
 add("/contact/", h1="Devis et contact", title="Devis et Contact Anti-Nuisibles Laval | Proxinuisibles",
@@ -1097,7 +1101,7 @@ def home_page(path, d, title, meta, scripts):
              "<div class='steps'><div><span class='num'>01</span>Échange et diagnostic</div><div><span class='num'>02</span>Protocole adapté aux lieux</div><div><span class='num'>03</span>Intervention et suivi</div></div>"
              "<a class='btn' href='/contact/'>Parlons de votre situation \u2197</a></div></section>" %
              T("Chaque lieu est différent. J'identifie d'abord le nuisible et les zones où il circule, puis je choisis le traitement adapté aux lieux. Je vous explique le protocole et les étapes de suivi avant d'intervenir."))
-    h.append("<section class='sec alt'><div class='wrap'><span class='label'>Où j'intervient</span><h2>De Laval à Rennes</h2><ul class='chips'>%s</ul></div></section>".replace("Où j'intervient", T("Où j'interviens")) % chips)
+    h.append(("<section class='sec alt'><div class='wrap'><span class='label'>Où j'intervient</span><h2>De Laval à Rennes</h2><ul class='chips'>%s</ul>" + globals().get("HOME_LIEN_LAVAL", "") + "</div></section>").replace("Où j'intervient", T("Où j'interviens")) % chips)
     h.append("<section class='sec'><div class='wrap'><span class='label'>Autour de Port-Brillet</span><h2>Communes où j\u2019interviens à moins de 20 km</h2><p>Une page dédiée par commune, avec les nuisibles du secteur, les conseils utiles et mes coordonnées.</p><ul class='chips'>%s</ul><p><a class='btn btn-ghost' href='/zones-intervention/'>Voir toutes les zones d\u2019intervention \u2197</a></p></div></section>" %
              "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (f[0], f[1]) for f in sorted(FICHES, key=lambda x: x[3]) if "/deratisation-%s/" % f[0] in P))
     h.append(faq_html(d))

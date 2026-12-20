@@ -104,8 +104,18 @@ add("/nuisibles-laval/",
 
 FOOT_ZONES_AJOUT = ("Nuisibles à Laval", "/nuisibles-laval/")
 
-# Lien retour depuis la page dératisation (la plus visitée des pages lavalloises)
-if "/deratisation-laval/" in P:
-    P["/deratisation-laval/"]["links"] = [
-        ("Tous les nuisibles à Laval", [("Vue d'ensemble", "/nuisibles-laval/")])
-    ] + list(P["/deratisation-laval/"].get("links") or [])
+# Lien retour depuis chaque page lavalloise vers la page carrefour, pour un
+# maillage à double sens (la page carrefour descend vers elles, elles
+# remontent vers elle).
+_TOUTES_PAGES_LAVAL = ["/deratisation-laval/"] + [u for _, u, _ in _LAVAL_SVC] + [u for _, u in _LAVAL_PRO]
+if "/debarras-laval/" in P:
+    _TOUTES_PAGES_LAVAL.append("/debarras-laval/")
+for _p in _TOUTES_PAGES_LAVAL:
+    if _p in P:
+        P[_p]["links"] = [
+            ("Tous les nuisibles à Laval", [("Vue d'ensemble", "/nuisibles-laval/")])
+        ] + list(P[_p].get("links") or [])
+
+# Lien depuis la page d'accueil : ajouté dans home_page() via HOME_LIEN_LAVAL,
+# lu juste avant la section « De Laval à Rennes ».
+HOME_LIEN_LAVAL = ("<p><a href='/nuisibles-laval/'>Toutes mes prestations à Laval, en un seul endroit \u2192</a></p>")
