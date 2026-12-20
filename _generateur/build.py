@@ -2,7 +2,7 @@ import os, json, shutil, zipfile
 import os as _os
 _GEN = _os.path.dirname(_os.path.abspath(__file__))
 
-BASE = "https://www.proxinuisibles.fr"
+BASE = "https://proxinuisibles.fr"
 FICHE = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7"
 CERT_URL = "https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat"
 CERT_NUM = "059860"
@@ -522,7 +522,7 @@ add("/mentions-legales/", h1="Mentions légales", title="Mentions légales | Pro
     secs=[("Éditeur et propriétaire du site", "Gwendal Renault, entreprise individuelle, exerçant sous le nom commercial Proxi Nuisibles\n7 rue des Lavandières, 53410 Port-Brillet\nTéléphone : 06 64 57 66 55\nE-mail : " + MEL + "\nSIRET : 984 242 776 00016\nAssurance multirisque professionnelle : MAAF Assurances, contrat n° 153027432 N 001, garantie France métropolitaine\nCertificat Certibiocide n° " + CERT_NUM + " (nom : Renault) - " + clink("vérifier la validité du certificat") + "\nResponsable de publication et webmaster : Gwendal Renault"),
           ("Hébergeur", "Le site est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (<a href='https://www.cloudflare.com' target='_blank' rel='noopener'>cloudflare.com</a>).\nLe nom de domaine est enregistré auprès de OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."),
           ("Médiateur de la consommation", "Depuis le 1er janvier 2016, en tant que professionnel, je dois permettre à tout consommateur l'accès à un dispositif de médiation de la consommation en vue de la résolution amiable de tout éventuel litige (article L.612-1 du code de la consommation).\nJ'ai choisi un médiateur inscrit sur la liste prévue à l'article L.615-1 du code de la consommation : Société de la Médiation Professionnelle - Médiateur de la consommation (<a href='https://mediateurconsommationsmp.fr' target='_blank' rel='noopener'>mediateurconsommationsmp.fr</a>), 24 rue Albert de Mun, 33000 Bordeaux."),
-          ("1. Conditions générales d'utilisation du site", "Le site constitue une œuvre de l'esprit protégée par le code de la propriété intellectuelle et les réglementations internationales applicables. Le client ne peut en aucune manière réutiliser, céder ou exploiter pour son propre compte tout ou partie des éléments ou travaux du site.\nL'utilisation du site www.proxinuisibles.fr implique l'acceptation pleine et entière des présentes conditions générales d'utilisation. Elles peuvent être modifiées ou complétées à tout moment : les utilisateurs sont invités à les consulter régulièrement.\nLe site est normalement accessible à tout moment. Une interruption pour maintenance technique peut être décidée par Gwendal Renault, qui s'efforcera d'en informer préalablement les utilisateurs. Les mentions légales peuvent également être modifiées à tout moment et s'imposent à l'utilisateur."),
+          ("1. Conditions générales d'utilisation du site", "Le site constitue une œuvre de l'esprit protégée par le code de la propriété intellectuelle et les réglementations internationales applicables. Le client ne peut en aucune manière réutiliser, céder ou exploiter pour son propre compte tout ou partie des éléments ou travaux du site.\nL'utilisation du site proxinuisibles.fr implique l'acceptation pleine et entière des présentes conditions générales d'utilisation. Elles peuvent être modifiées ou complétées à tout moment : les utilisateurs sont invités à les consulter régulièrement.\nLe site est normalement accessible à tout moment. Une interruption pour maintenance technique peut être décidée par Gwendal Renault, qui s'efforcera d'en informer préalablement les utilisateurs. Les mentions légales peuvent également être modifiées à tout moment et s'imposent à l'utilisateur."),
           ("2. Description des services fournis", "Le site a pour objet de fournir une information sur l'ensemble des activités de l'entreprise. Gwendal Renault s'efforce de fournir des informations aussi précises que possible, mais ne peut être tenu responsable des oublis, des inexactitudes et des carences de mise à jour, qu'elles soient de son fait ou du fait de tiers partenaires.\nToutes les informations sont données à titre indicatif, ne sont pas exhaustives et sont susceptibles d'évoluer."),
           ("3. Limitations contractuelles sur les données techniques", "Le site utilise la technologie JavaScript. Il ne pourra être tenu responsable de dommages matériels liés à son utilisation. L'utilisateur s'engage à y accéder avec un matériel récent, exempt de virus, et un navigateur à jour."),
           ("4. Propriété intellectuelle et contrefaçons", "Gwendal Renault est propriétaire des droits de propriété intellectuelle et détient les droits d'usage sur tous les éléments du site : textes, images, graphismes, logos, icônes. Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie de ces éléments, quel que soit le moyen ou le procédé, est interdite sans autorisation écrite préalable de Gwendal Renault.\nToute exploitation non autorisée du site ou de l'un de ses éléments sera considérée comme une contrefaçon et poursuivie conformément aux articles L.335-2 et suivants du code de la propriété intellectuelle."),
@@ -1908,9 +1908,18 @@ _404 = ("<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
         + CTA + FOOT + "<script src='/site.js'></script></body></html>")
 open(OUT + "/404.html", "w", encoding="utf-8").write(_404)
 
+# Décembre 2026 : Search Console signale proxinuisibles.fr/ comme "page avec
+# redirection" en échec — toutes les pages du site déclarent leur canonique
+# sur www.proxinuisibles.fr (BASE), alors que la propriété vérifiée et
+# utilisée partout (fiche Google, réseaux sociaux) est le domaine sans www.
+# Les deux domaines répondaient indépendamment (contenu dupliqué) : on force
+# ici la redirection vers l'apex pour ne laisser qu'une seule version indexable.
+_REDIR = [
+    ("https://www.proxinuisibles.fr/*", "https://proxinuisibles.fr/:splat"),
+]
 # Anciennes URL du site Wix encore cherchées par Google (404 relevés en Search
 # Console le 17/11/2026). On les renvoie vers la page équivalente du nouveau site.
-_REDIR = [
+_REDIR += [
     ("/dératisationvitré/", "/deratisation-vitre/"),
     ("/d%C3%A9ratisationvitr%C3%A9/", "/deratisation-vitre/"),
     ("/destructionniddeguêpesvitré/", "/frelons-guepes-vitre/"),
