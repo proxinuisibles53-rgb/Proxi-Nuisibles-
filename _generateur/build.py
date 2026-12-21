@@ -849,19 +849,41 @@ def partage(path, title, meta):
             "<meta name='twitter:image' content=\"%s\">") % (BASE, path, t, m, img, t, t, m, img)
 
 SAISON = ("<aside class='saison' hidden>"
-          "<div class='wrap'><span class='saison-tag'>En ce moment</span>"
+          "<div class='wrap'>"
+          "<div class='saison-msg' data-sais='chenilles1' hidden><span class='saison-tag'>En ce moment</span>"
           "<p><strong>C’est la saison de l’échenillage.</strong> Les cocons de chenilles "
           "processionnaires sont bien visibles dans les pins : je coupe les branches qui les "
           "portent et je les évacue. Les écopièges, eux, doivent être posés avant la descente "
           "des chenilles, qui démarre en février.</p>"
           "<a class='btn btn-light' href='/chenilles-processionnaires/'>Échenillage et écopièges \u2197</a></div>"
+          "<div class='saison-msg' data-sais='rongeurs' hidden><span class='saison-tag'>En ce moment</span>"
+          "<p><strong>L’hiver, les rongeurs cherchent à rentrer au chaud.</strong> Dès que les "
+          "températures baissent, rats et souris trouvent le moindre passage vers les combles, "
+          "les caves et les cuisines. Mieux vaut agir avant l’installation que repartir d’une "
+          "infestation déjà en place.</p>"
+          "<a class='btn btn-light' href='/deratisation/'>Dératisation \u2197</a></div>"
+          "<div class='saison-msg' data-sais='chenilles2' hidden><span class='saison-tag'>En ce moment</span>"
+          "<p><strong>Les chenilles processionnaires descendent des arbres.</strong> Leurs poils "
+          "urticants sont dangereux pour les enfants et les animaux : éloignez-les des zones "
+          "infestées et évitez tout contact. Si des cocons sont encore accessibles, j’interviens "
+          "en priorité.</p>"
+          "<a class='btn btn-light' href='/chenilles-processionnaires/'>Intervention chenilles \u2197</a></div>"
+          "</div>"
           "<svg width='0' height='0' aria-hidden='true' style='position:absolute'><symbol id='ch' viewBox='0 0 62 22'><g stroke='#e8a86c' stroke-width='1.1' stroke-linecap='round'><path d='M9 9.5 7 5M13 9 13 4.3M17 9 19 4.6M22 9 22 4.2M26 9.2 28 4.8M31 9 31 4.4M35 9.2 37 5M40 9 40 4.6'/></g><g stroke='#7a4420' stroke-width='1.6' stroke-linecap='round'><path d='M11 17 10 20.5M17 17.2 18 20.5M24 17 23 20.5M30 17.2 31 20.5M37 17 36 20.5M43 17.2 44 20.5'/></g><g fill='#c87a38'><circle cx='11' cy='13' r='5.4'/><circle cx='18' cy='13.2' r='5.7'/><circle cx='25' cy='13' r='5.9'/><circle cx='32' cy='13.2' r='5.8'/><circle cx='39' cy='13' r='5.6'/></g><circle cx='47' cy='12.8' r='6.2' fill='#8a4a1e'/><g stroke='#8a4a1e' stroke-width='1.2' stroke-linecap='round'><path d='M48 7 50 3M51.5 8.5 55 5.5'/></g><circle cx='49.6' cy='11.6' r='1.25' fill='#2a1a10'/></symbol></svg><div class='chenilles-piste piste-bas' aria-hidden='true'><div class='file'><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg></div></div><div class='chenilles-piste piste-haut' aria-hidden='true'><div class='file'><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg><svg class='chenille' viewBox='0 0 62 22'><use href='#ch'/></svg></div></div></aside>")
 
 SAISON_JS = ("(function(){var b=document.querySelector('.saison');if(!b){return;}"
              "var d=new Date(),m=d.getMonth()+1,j=d.getDate();"
-             # du 15 octobre au 15 mars
-             "var ouvert=(m===10&&j>=15)||m===11||m===12||m===1||m===2||(m===3&&j<=15);"
-             "if(!ouvert){return;}b.hidden=false;"
+             # 15 oct -> 15 dec : coupe des cocons (echenillage)
+             # 16 dec -> 31 janv : rongeurs qui rentrent au chaud pour l'hiver
+             # 1 fev -> 15 mars : alerte, les chenilles descendent des arbres
+             "var cle=null;"
+             "if((m===10&&j>=15)||m===11||(m===12&&j<=15)){cle='chenilles1';}"
+             "else if((m===12&&j>15)||m===1){cle='rongeurs';}"
+             "else if(m===2||(m===3&&j<=15)){cle='chenilles2';}"
+             "if(!cle){return;}"
+             "var msg=b.querySelector(\"[data-sais='\"+cle+\"']\");"
+             "if(msg){msg.hidden=false;}"
+             "b.hidden=false;"
                           "})();")
 
 # Guirlande de Noel, aux couleurs de la marque. Comme la neige, elle
