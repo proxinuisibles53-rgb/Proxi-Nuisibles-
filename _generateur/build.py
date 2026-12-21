@@ -1133,6 +1133,7 @@ def home_page(path, d, title, meta, scripts):
     return "".join(h)
 
 MEDIA = {
+ "/": ("image", "gwendal-intervention", "Gwendal, de Proxinuisibles, inspecte le bas d'un mur à la lampe torche lors d'un diagnostic", "Un diagnostic chez un client : je cherche les points de passage avant toute intervention."),
  "/mouches/": ("image", "badigeon-mouches", "Application au pinceau d'un badigeon anti-mouches sur le dormant d'une fenêtre", "Le badigeon s'applique au pinceau, sur les surfaces où les mouches se posent."),
  "/frelons-guepes/": ("video", "frelons-nid-primaire", "Une guêpe et son nid primaire, placés dans un bocal après une intervention", "Un nid primaire et sa fondatrice, récupérés lors d'une intervention au printemps."),
  "/deratisation/": ("video", "deratisation-rats", "Des rats surmulots qui mangent de la nourriture laissée à l'extérieur", "Rats surmulots attirés par de la nourriture accessible : c'est ainsi qu'une infestation commence."),
