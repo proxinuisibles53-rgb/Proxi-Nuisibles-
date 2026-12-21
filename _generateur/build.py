@@ -35,9 +35,9 @@ def add(path, **kw):
 
 # ---------- SERVICES ----------
 SV = [
- ("deratisation", "Dératisation", "Dératisation en Mayenne et Ille-et-Vilaine : rats et souris",
-  "Dératisation Mayenne et Ille-et-Vilaine | Proxinuisibles",
-  "Dératisation de rats et souris en Mayenne et Ille-et-Vilaine : maisons, fermes, commerces. Diagnostic et devis gratuits.",
+ ("deratisation", "Dératisation", "Dératiseur en Mayenne et Ille-et-Vilaine : rats et souris",
+  "Dératiseur Mayenne et Ille-et-Vilaine | Proxinuisibles",
+  "Dératiseur en Mayenne et Ille-et-Vilaine : rats et souris, maisons, fermes, commerces. Diagnostic et devis gratuits.",
   "Des bruits dans les combles, des crottes dans un placard, des câbles rongés : je cherche d'où viennent les rongeurs, je les élimine et je ferme les accès pour qu'ils ne reviennent pas.",
   [("Comment se passe une dératisation", "Je commence par un diagnostic : repérage des passages, des traces et des points d'eau ou de nourriture. Je choisis ensuite le traitement adapté (postes sécurisés, pièges) et je repasse vérifier que l'infestation est terminée."),
    ("Rats ou souris : ce qui change", "Le rat creuse des galeries, ronge les canalisations et s'installe près des égouts, des berges et des bâtiments d'élevage. La souris se glisse par de très petits trous et s'installe dans les cuisines, les placards et les combles. Le traitement n'est pas le même."),
@@ -399,9 +399,9 @@ home_pre = ("<section class='sec'><div class='wrap'><h2>Ce que je traite</h2><di
             "</div></div></section>" +
             "<section class='sec alt'><div class='wrap'><h2>Où j'interviens</h2><p>De Laval à Rennes, en passant par Vitré et Fougères. Choisissez votre commune.</p><ul class='chips'>" +
             "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (c[0], c[1]) for c in CITIES) + "</ul></div></section>")
-add("/", h1="Dératisation, désinsectisation et nids de frelons à Laval, Vitré, en Mayenne et Ille-et-Vilaine",
-    title="Dératisation, Désinsectisation, Frelons | Proxinuisibles",
-    meta="Anti-nuisibles en Mayenne et Ille-et-Vilaine : rats, insectes, frelons, guêpes, punaises de lit. Intervention rapide, devis gratuit. Appelez-nous.",
+add("/", h1="Dératiseur, désinsectisation et nids de frelons à Laval, Vitré, en Mayenne et Ille-et-Vilaine",
+    title="Dératiseur, Désinsectisation, Frelons | Proxinuisibles",
+    meta="Dératiseur en Mayenne et Ille-et-Vilaine : rats, insectes, frelons, guêpes, punaises de lit. Intervention rapide, devis gratuit. Appelez-nous.",
     lead="Rats, souris, insectes, frelons, guêpes, punaises de lit : j'interviens chez les particuliers, les agriculteurs et les professionnels en Mayenne et en Ille-et-Vilaine. Devis gratuit.",
     pre=home_pre,
     secs=[("Particuliers, agriculteurs et professionnels", "Une infestation ne prévient pas. Je propose des interventions ponctuelles et des contrats de suivi annuels pour les restaurants, boulangeries, traiteurs, cuisines collectives, agences immobilières et syndics."),
@@ -434,14 +434,6 @@ add("/mentions-legales/", h1="Mentions légales", title="Mentions légales | Pro
     faq=[], kind="legal")
 
 
-add("/qui-suis-je/", h1="Qui suis-je ? Gwendal, spécialiste anti-nuisibles en Mayenne",
-    title="Qui suis-je ? | Anti-Nuisibles Mayenne | Proxinuisibles",
-    meta="Gwendal, à la tête de Proxinuisibles : dératisation, nids de frelons et désinsectisation en Mayenne et Ille-et-Vilaine.",
-    lead="Je dirige Proxinuisibles depuis la Mayenne et j'interviens chez les particuliers, les agriculteurs et les professionnels.",
-    secs=[("Moi, c'est Gwendal", "Je viens moi-même comprendre votre problème de nuisibles, vous expliquer mon intervention et assurer le suivi. Vous avez un interlocuteur unique, du premier appel à la fin de la prestation."),
-          ("Ma façon de travailler", "- J'observe : je cherche les indices et les zones d'activité\n- Je traite : je choisis le protocole adapté aux lieux\n- Je contrôle : je vérifie le résultat et je précise les conditions de suivi"),
-          ("Mes qualifications", "[À compléter : vos certifications et formations, par exemple Certibiocide si vous l'avez]")],
-    faq=[], kind="info")
 add("/zones-intervention/", h1="Zones d'intervention en Mayenne et Ille-et-Vilaine",
     title="Zones d'intervention Mayenne et 35 | Proxinuisibles",
     meta="Proxinuisibles intervient de Laval à Rennes : Vitré, Fougères, Ernée, Mayenne, Saint-Berthevin, Châteaubourg, Cesson-Sévigné.",
@@ -510,9 +502,9 @@ P["/zones-intervention/"]["js"] = "<script src='/leaflet/leaflet.js'></script><s
 def clink(label):
     return "<a href='" + CERT_URL + "' target='_blank' rel='noopener'>" + label + "</a>"
 
-add("/qui-suis-je/", h1="Qui suis-je ? Gwendal, spécialiste anti-nuisibles en Mayenne",
-    title="Qui suis-je ? | Anti-Nuisibles Mayenne | Proxinuisibles",
-    meta="Gwendal, à la tête de Proxinuisibles : dératisation, nids de frelons et désinsectisation en Mayenne et Ille-et-Vilaine. Certibiocide.",
+add("/qui-suis-je/", h1="Qui suis-je ? Gwendal, dératiseur en Mayenne et Ille-et-Vilaine",
+    title="Qui suis-je ? | Dératiseur Mayenne | Proxinuisibles",
+    meta="Gwendal, dératiseur à la tête de Proxinuisibles : nids de frelons et désinsectisation en Mayenne et Ille-et-Vilaine. Certibiocide.",
     lead="Je dirige Proxinuisibles depuis la Mayenne et j'interviens chez les particuliers, les agriculteurs et les professionnels.",
     secs=[("Moi, c'est Gwendal", "J'exerce dans la lutte contre les nuisibles depuis 2016 et je suis installé à mon compte depuis 2024, basé à Port-Brillet, entre Vitré et Laval. Je travaille seul, sans intermédiaire : de votre premier appel jusqu'à l'intervention chez vous, c'est toujours moi que vous avez au bout du fil et sur le terrain.\nCette relation directe me permet de comprendre rapidement votre situation et de proposer une solution efficace, durable et adaptée à votre environnement. J'interviens sur le bassin lavallois, sur Vitré et sur le bassin rennais, pour les particuliers comme pour les professionnels."),
           ("Ma façon de travailler", "- J'observe : je cherche les indices et les zones d'activité\n- Je traite : je choisis le protocole adapté aux lieux\n- Je contrôle : je vérifie le résultat et je précise les conditions de suivi"),
