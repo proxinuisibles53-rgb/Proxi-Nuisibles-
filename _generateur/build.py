@@ -23,6 +23,11 @@ SAME_AS = [
 GEO = {"@type": "GeoCoordinates", "latitude": 48.1157303, "longitude": -0.9694453}
 SIRET = "98424277600016"
 
+# Note Google (fiche Proxi Nuisibles) : à mettre à jour de temps en temps à la main
+# en relevant la note et le nombre d'avis affichés sur la fiche. Ne jamais inventer
+# ces chiffres : ils doivent toujours correspondre à ce qui est réellement affiché.
+GOOGLE_RATING, GOOGLE_REVIEW_COUNT = "5.0", 120
+
 import re
 import unicodedata
 
@@ -1369,6 +1374,8 @@ def render(path, d):
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "21:00"},
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "18:00"}],
           "paymentAccepted": "Carte bancaire, espèces, chèque, virement", "priceRange": "$$",
+          "aggregateRating": {"@type": "AggregateRating", "ratingValue": GOOGLE_RATING, "reviewCount": GOOGLE_REVIEW_COUNT,
+                               "bestRating": "5", "worstRating": "1"},
           "sameAs": SAME_AS, "geo": GEO,
           "image": BASE + "/logo.webp", "logo": BASE + "/logo.webp",
           "vatID": "FR34984242776",
