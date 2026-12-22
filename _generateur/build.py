@@ -2006,6 +2006,47 @@ open(OUT + "/sitemap.xml", "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, p, _TODAY) for p in P if p != "/mentions-legales/") + "</urlset>")
 
+# llms.txt (convention llmstxt.org) : un résumé lisible par les IA génératives
+# (ChatGPT, Perplexity, Claude...) pour qu'elles comprennent vite qui est
+# l'entreprise, ce qu'elle fait et où trouver chaque page clé, sans avoir à
+# explorer tout le site. À tenir à jour si de nouvelles pages majeures arrivent.
+_LLMS_PRESTATIONS = "\n".join(
+    "- [%s](%s/%s/): %s" % (s[1], BASE, s[0], T(s[4])) for s in SV)
+_LLMS = """# Proxinuisibles
+
+> Gwendal Renault, dératiseur et spécialiste anti-nuisibles indépendant, intervient en Mayenne et Ille-et-Vilaine (Laval, Vitré, Rennes et alentours) chez les particuliers, agriculteurs, professionnels, agences immobilières, syndics et collectivités. Certifié Certibiocide (n° %s). Devis gratuit, intervention sous 24 à 48h.
+
+## Prestations
+%s
+- [Piégeage du ragondin](%s/ragondin/): piégeur agréé pour le ragondin.
+- [Débarras](%s/debarras/): débarras de maison, cave ou grenier, couplé au traitement des nuisibles.
+
+## Profils de clients
+- [Particuliers](%s/particuliers/)
+- [Agriculteurs et éleveurs](%s/agriculteurs/)
+- [Professionnels](%s/professionnels/): restaurants, commerces, entreprises
+- [Agences immobilières et syndics](%s/agences-syndics/)
+- [Collectivités et mairies](%s/collectivites-mairies/)
+- [Contrat annuel de dératisation](%s/contrat-annuel-deratisation/)
+
+## À propos
+- [Qui est Gwendal ?](%s/qui-suis-je/)
+- [Zones d'intervention](%s/zones-intervention/)
+- [Avis clients Google](%s/avis/): note %s/5 sur %s avis
+- [Questions fréquentes](%s/questions-frequentes/)
+- [Devis et contact](%s/contact/): %s, %s
+
+## Blog
+- [Conseils et retours de terrain](%s/conseils/)
+
+## Zones d'intervention
+- [Nuisibles à Laval](%s/nuisibles-laval/)
+- Pages dédiées par commune de Mayenne et Ille-et-Vilaine (voir le sitemap : %s/sitemap.xml)
+""" % (CERT_NUM, _LLMS_PRESTATIONS, BASE, BASE, BASE, BASE, BASE, BASE, BASE, BASE,
+       BASE, BASE, BASE, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, BASE, BASE, TEL_D, MAIL,
+       BASE, BASE, BASE)
+open(OUT + "/llms.txt", "w", encoding="utf-8").write(_LLMS)
+
 # empreinte de version sur les fichiers css/js : le navigateur recharge
 # la nouvelle version des qu'un de ces fichiers change
 import hashlib as _hl
