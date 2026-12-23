@@ -44,8 +44,8 @@ _nouvelles = [
 
     ("L'échenillage, de la coupe à l'évacuation",
      "Échenillage est le nom technique de la coupe des cocons. Concrètement, je coupe la branche qui porte "
-     "le cocon, je l'enferme aussitôt dans un sac fermé, et je l'évacue pour destruction. Rien ne tombe au sol, "
-     "rien ne reste dans votre jardin.\n"
+     "le cocon, je l'enferme aussitôt dans un sac fermé, et je l'évacue pour destruction. "
+     "Aucun cocon coupé ne reste dans votre jardin.\n"
      "Je porte une protection complète, parce que les poils se libèrent dès qu'on touche au cocon et qu'ils "
      "restent urticants longtemps, même sur un cocon vide ou tombé. C'est précisément pour cela que je vous "
      "déconseille de monter sur une échelle avec un sécateur : ce n'est pas la hauteur le danger, c'est le "

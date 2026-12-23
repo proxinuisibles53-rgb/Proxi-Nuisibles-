@@ -1423,7 +1423,7 @@ def render(path, d):
     h.append(d.get("pre", ""))
     h.append(media_html(path))
     for i, (t, p) in enumerate(d["secs"]):
-        h.append("<section class='sec%s'><div class='wrap'><h2>%s</h2>%s</div></section>" % (" alt" if i % 2 == (0 if d.get("pre") else 1) else "", T(t), body(p)))
+        h.append("<section class='sec%s'><div class='wrap'><h2>%s</h2>%s%s</div></section>" % (" alt" if i % 2 == (0 if d.get("pre") else 1) else "", T(t), body(p), d.get("photos", {}).get(i, "")))
     for t, items in d.get("links", []):
         h.append("<section class='sec'><div class='wrap'><h2>%s</h2><ul class='chips'>%s</ul></div></section>" % (T(t), "".join("<li><a href='%s'>%s</a></li>" % (u, T(l)) for l, u in items)))
     if d["faq"]:
@@ -1814,6 +1814,9 @@ CSS += """
 .avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
 .hero .garantie{display:inline-block;margin:18px 0 0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--dark);border-left:5px solid var(--orange);text-shadow:none;font-size:1rem;line-height:1.4}
+.photos{display:grid;gap:18px;margin-top:22px;max-width:620px}.photos.duo{grid-template-columns:1fr 1fr;max-width:none}
+.photos figure{margin:0}.photos img{display:block;width:100%;height:auto;border-radius:12px}.photos figcaption{font-size:.92rem;color:#333;padding-top:8px}
+@media(max-width:700px){.photos.duo{grid-template-columns:1fr}}
 .cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
 .cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
 .cform .opt{font-weight:400;opacity:.75}

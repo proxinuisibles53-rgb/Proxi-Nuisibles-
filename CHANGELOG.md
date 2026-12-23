@@ -13,6 +13,8 @@
 - Pages frelons et guêpes : « Je reviens gratuitement si le nid n'est pas
   totalement détruit ».
 - llms.txt : délai de 24 à 48 h retiré (plus annoncé).
+- Quatre photos de chenilles de Gwendal sur la page prestation et les 35 pages
+  communes (lieu inconnu : ne pas nommer de commune en légende).
 - 35 pages chenilles par commune entièrement réécrites, un texte propre à
   chacune (`_generateur/chenilles_communes.txt`) ; plus aucun bloc commun.
 - Pages chenilles : le bandeau affiche toujours le message chenilles.

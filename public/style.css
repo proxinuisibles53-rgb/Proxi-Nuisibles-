@@ -228,6 +228,9 @@ padding:17px 8px;font-size:1.05rem;font-weight:700;text-decoration:none;line-hei
 .avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
 .hero .garantie{display:inline-block;margin:18px 0 0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--dark);border-left:5px solid var(--orange);text-shadow:none;font-size:1rem;line-height:1.4}
+.photos{display:grid;gap:18px;margin-top:22px;max-width:620px}.photos.duo{grid-template-columns:1fr 1fr;max-width:none}
+.photos figure{margin:0}.photos img{display:block;width:100%;height:auto;border-radius:12px}.photos figcaption{font-size:.92rem;color:#333;padding-top:8px}
+@media(max-width:700px){.photos.duo{grid-template-columns:1fr}}
 .cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
 .cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
 .cform .opt{font-weight:400;opacity:.75}
