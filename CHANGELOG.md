@@ -10,6 +10,9 @@
   pastille d'avis compacte qui s'efface au défilement.
 - Compteur anonyme des appuis sur Appeler, WhatsApp, e-mail et des formulaires
   envoyés (`src/clics.mjs`), consultable sur `/suivi/` avec la clé de Gwendal.
+- Pages frelons et guêpes : « Je reviens gratuitement si le nid n'est pas
+  totalement détruit ».
+- llms.txt : délai de 24 à 48 h retiré (plus annoncé).
 - Formulaire : nom, téléphone, commune, nuisible ; e-mail et message
   facultatifs ; photo par WhatsApp.
 

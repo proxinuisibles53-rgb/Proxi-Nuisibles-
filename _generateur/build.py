@@ -1358,6 +1358,13 @@ def article_ld(path, d):
         ld["articleSection"] = d["rubrique"]
     return ld
 
+# Engagement de Gwendal (23/12/2026), affiche sur toutes les pages frelons et guepes.
+GARANTIE_NID = ("<p class='garantie'><strong>Je reviens gratuitement</strong> "
+                "si le nid n’est pas totalement détruit.</p>")
+for _p in ("/frelons-guepes/", "/frelon-asiatique/"):
+    P[_p]["faq"] = list(P[_p]["faq"]) + [("Et si le nid n'est pas totalement détruit ?",
+        "Je reviens gratuitement. Si vous voyez encore de l'activité au nid après mon passage, ne vous en approchez pas et appelez-moi.")]
+
 def render(path, d):
     title, meta = T(d["title"]), T(d["meta"])
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": BASE + "/#entreprise", "name": "Proxinuisibles", "url": BASE + "/",
@@ -1407,6 +1414,8 @@ def render(path, d):
          "<section class='hero%s'>%s<div class='wrap'>%s%s<h1>%s</h1><p>%s</p>" % (hero_media(path) + (crumbs_html(_cs), ico(path), T(d["h1"]), T(d["lead"])))]
     if d["kind"] != "legal":
         h.append("<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='%s'>Demander un devis</a>%s</div>" % (TEL, TEL_D, "#cform" if path == "/contact/" else "/contact/", ("<a class='btn btn-light' href='/deratisation/'>Voir la prestation de dératisation</a>" if path.startswith(("/deratisation-", "/contrat-deratisation-", "/contrats-metiers-de-bouche")) else "")))
+    if path == "/frelon-asiatique/" or path.startswith("/frelons-guepes"):
+        h.append(GARANTIE_NID)
     h.append("</div></section>")
     h.append(d.get("pre", ""))
     h.append(media_html(path))
@@ -1796,6 +1805,7 @@ CSS += """
 .avis-flot .g{height:16px;padding-right:7px}
 .avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
+.hero .garantie{display:inline-block;margin:18px 0 0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--dark);border-left:5px solid var(--orange);text-shadow:none;font-size:1rem;line-height:1.4}
 .cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
 .cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
 .cform .opt{font-weight:400;opacity:.75}
@@ -2026,7 +2036,7 @@ _LLMS_PRESTATIONS = "\n".join(
     "- [%s](%s/%s/): %s" % (s[1], BASE, s[0], T(s[4])) for s in SV)
 _LLMS = """# Proxinuisibles
 
-> Gwendal Renault, dératiseur et spécialiste anti-nuisibles indépendant, intervient en Mayenne et Ille-et-Vilaine (Laval, Vitré, Rennes et alentours) chez les particuliers, agriculteurs, professionnels, agences immobilières, syndics et collectivités. Certifié Certibiocide (n° %s). Devis gratuit, intervention sous 24 à 48h.
+> Gwendal Renault, dératiseur et spécialiste anti-nuisibles indépendant, intervient en Mayenne et Ille-et-Vilaine (Laval, Vitré, Rennes et alentours) chez les particuliers, agriculteurs, professionnels, agences immobilières, syndics et collectivités. Certifié Certibiocide (n° %s). Devis gratuit, rappel dans la journée. Nids de guêpes et de frelons : retour gratuit si le nid n'est pas totalement détruit.
 
 ## Prestations
 %s
