@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 2026-12-23 — Retour au www et mobile
+- Adresse officielle : `https://www.proxinuisibles.fr` partout (canoniques,
+  sitemap, robots.txt, données structurées, llms.txt, partage). Le passage sans
+  www du 20/12 était une erreur : Cloudflare redirige vers le www. Ne pas
+  retirer le www dans `BASE`.
+- Balisage aggregateRating retiré (avis repris de Google : interdit par Google).
+- Mobile : titre d'accueil avant le bandeau de saison, mascotte sans bulle,
+  pastille d'avis compacte qui s'efface au défilement.
+- Formulaire : nom, téléphone, commune, nuisible ; e-mail et message
+  facultatifs ; photo par WhatsApp.
+
 ## 2026-12-09 — Référencement : contenu répété et balisage
 - Pages de commune (dératisation, contrats métiers de bouche, désinsectisation,
   chenilles, taupier, dépigeonnage, piégeur agréé, débarras) : les sections

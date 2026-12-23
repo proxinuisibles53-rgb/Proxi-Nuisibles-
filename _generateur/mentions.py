@@ -178,11 +178,13 @@ FORM_KEY = "822629ff-e51d-4850-ae6d-dd6e55302c89"
 _FORM = """<section class='sec'><div class='wrap'><span class='label'>Formulaire</span><h2>Demandez votre devis gratuit</h2>
 <p>Je vous réponds rapidement par téléphone ou par e-mail.</p>
 <form class='cform' id='cform' method='post' action='%s' data-endpoint='%s' novalidate>
-<label>Prénom<input type='text' name='Prénom' autocomplete='given-name' required></label>
-<label>Nom<input type='text' name='Nom' autocomplete='family-name' required></label>
-<label>E-mail<input type='email' name='E-mail' autocomplete='email' required></label>
+<label>Nom<input type='text' name='Nom' autocomplete='name' required></label>
 <label>Téléphone<input type='tel' name='Téléphone' autocomplete='tel' required></label>
-<label class='full'>Votre message<textarea name='Message' placeholder='Votre commune, le nuisible concerné, depuis quand, particulier ou professionnel…' required></textarea></label>
+<label>Commune<input type='text' name='Commune' autocomplete='address-level2' required></label>
+<label>Votre problème<select name='Nuisible' required><option value=''>Choisissez…</option><option>Rats ou souris</option><option>Nid de frelons ou de guêpes</option><option>Punaises de lit</option><option>Cafards, puces, fourmis ou mouches</option><option>Chenilles processionnaires</option><option>Taupes</option><option>Pigeons</option><option>Fouine, ragondin ou autre animal</option><option>Débarras</option><option>Contrat annuel professionnel</option><option>Je ne sais pas</option></select></label>
+<label class='full'><span>E-mail <span class='opt'>(facultatif)</span></span><input type='email' name='E-mail' autocomplete='email'></label>
+<label class='full'><span>Précisions <span class='opt'>(facultatif)</span></span><textarea name='Message' placeholder='Où, depuis quand, particulier ou professionnel…'></textarea></label>
+<p class='photo full'>Une photo m'aide beaucoup : <a href='LIEN_WA' target='_blank' rel='noopener'><strong>envoyez-la-moi sur WhatsApp</strong></a>.</p>
 <input type='hidden' name='access_key' value='CLE_WEB3FORMS'>
 <input type='hidden' name='subject' value='Demande de devis depuis le site Proxinuisibles'>
 <input type='hidden' name='from_name' value='Site Proxinuisibles'>
@@ -191,6 +193,7 @@ _FORM = """<section class='sec'><div class='wrap'><span class='label'>Formulaire
 <div class='full'><button class='btn' type='submit'>Envoyer ma demande</button></div>
 <div class='cform-msg' id='cform-msg' hidden role='status'></div>
 </form></div></section>""".replace("CLE_WEB3FORMS", FORM_KEY) % (FORM_ENDPOINT, FORM_ENDPOINT)
+_FORM = _FORM.replace("LIEN_WA", "https://wa.me/33664576655?text=Bonjour%2C%20voici%20une%20photo%20pour%20un%20devis.")
 P["/contact/"]["pre"] = P["/contact/"].get("pre", "") + _FORM
 
 # --- Photos de Gwendal sur la page Qui suis-je ---

@@ -2,7 +2,11 @@ import os, json, shutil, zipfile
 import os as _os
 _GEN = _os.path.dirname(_os.path.abspath(__file__))
 
-BASE = "https://proxinuisibles.fr"
+# Adresse officielle : AVEC www. Cloudflare redirige proxinuisibles.fr vers
+# www.proxinuisibles.fr (301) et c'est la version www que Google indexe.
+# Ne pas retirer le www ici : canoniques et sitemap pointeraient vers une
+# adresse redirigee (erreur commise du 20 au 23/12/2026).
+BASE = "https://www.proxinuisibles.fr"
 FICHE = "https://maps.app.goo.gl/BEtwDMWG5gN9sgXv7"
 CERT_URL = "https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat"
 CERT_NUM = "059860"
@@ -23,10 +27,6 @@ SAME_AS = [
 GEO = {"@type": "GeoCoordinates", "latitude": 48.1157303, "longitude": -0.9694453}
 SIRET = "98424277600016"
 
-# Note Google (fiche Proxi Nuisibles) : à mettre à jour de temps en temps à la main
-# en relevant la note et le nombre d'avis affichés sur la fiche. Ne jamais inventer
-# ces chiffres : ils doivent toujours correspondre à ce qui est réellement affiché.
-GOOGLE_RATING, GOOGLE_REVIEW_COUNT = "5.0", 120
 
 import re
 import unicodedata
@@ -523,12 +523,12 @@ add("/mentions-legales/", h1="Mentions légales", title="Mentions légales | Pro
     secs=[("Éditeur et propriétaire du site", "Gwendal Renault, entreprise individuelle, exerçant sous le nom commercial Proxi Nuisibles\n7 rue des Lavandières, 53410 Port-Brillet\nTéléphone : 06 64 57 66 55\nE-mail : " + MEL + "\nSIRET : 984 242 776 00016\nAssurance multirisque professionnelle : MAAF Assurances, contrat n° 153027432 N 001, garantie France métropolitaine\nCertificat Certibiocide n° " + CERT_NUM + " (nom : Renault) - " + clink("vérifier la validité du certificat") + "\nResponsable de publication et webmaster : Gwendal Renault"),
           ("Hébergeur", "Le site est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (<a href='https://www.cloudflare.com' target='_blank' rel='noopener'>cloudflare.com</a>).\nLe nom de domaine est enregistré auprès de OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."),
           ("Médiateur de la consommation", "Depuis le 1er janvier 2016, en tant que professionnel, je dois permettre à tout consommateur l'accès à un dispositif de médiation de la consommation en vue de la résolution amiable de tout éventuel litige (article L.612-1 du code de la consommation).\nJ'ai choisi un médiateur inscrit sur la liste prévue à l'article L.615-1 du code de la consommation : Société de la Médiation Professionnelle - Médiateur de la consommation (<a href='https://mediateurconsommationsmp.fr' target='_blank' rel='noopener'>mediateurconsommationsmp.fr</a>), 24 rue Albert de Mun, 33000 Bordeaux."),
-          ("1. Conditions générales d'utilisation du site", "Le site constitue une œuvre de l'esprit protégée par le code de la propriété intellectuelle et les réglementations internationales applicables. Le client ne peut en aucune manière réutiliser, céder ou exploiter pour son propre compte tout ou partie des éléments ou travaux du site.\nL'utilisation du site proxinuisibles.fr implique l'acceptation pleine et entière des présentes conditions générales d'utilisation. Elles peuvent être modifiées ou complétées à tout moment : les utilisateurs sont invités à les consulter régulièrement.\nLe site est normalement accessible à tout moment. Une interruption pour maintenance technique peut être décidée par Gwendal Renault, qui s'efforcera d'en informer préalablement les utilisateurs. Les mentions légales peuvent également être modifiées à tout moment et s'imposent à l'utilisateur."),
+          ("1. Conditions générales d'utilisation du site", "Le site constitue une œuvre de l'esprit protégée par le code de la propriété intellectuelle et les réglementations internationales applicables. Le client ne peut en aucune manière réutiliser, céder ou exploiter pour son propre compte tout ou partie des éléments ou travaux du site.\nL'utilisation du site www.proxinuisibles.fr implique l'acceptation pleine et entière des présentes conditions générales d'utilisation. Elles peuvent être modifiées ou complétées à tout moment : les utilisateurs sont invités à les consulter régulièrement.\nLe site est normalement accessible à tout moment. Une interruption pour maintenance technique peut être décidée par Gwendal Renault, qui s'efforcera d'en informer préalablement les utilisateurs. Les mentions légales peuvent également être modifiées à tout moment et s'imposent à l'utilisateur."),
           ("2. Description des services fournis", "Le site a pour objet de fournir une information sur l'ensemble des activités de l'entreprise. Gwendal Renault s'efforce de fournir des informations aussi précises que possible, mais ne peut être tenu responsable des oublis, des inexactitudes et des carences de mise à jour, qu'elles soient de son fait ou du fait de tiers partenaires.\nToutes les informations sont données à titre indicatif, ne sont pas exhaustives et sont susceptibles d'évoluer."),
           ("3. Limitations contractuelles sur les données techniques", "Le site utilise la technologie JavaScript. Il ne pourra être tenu responsable de dommages matériels liés à son utilisation. L'utilisateur s'engage à y accéder avec un matériel récent, exempt de virus, et un navigateur à jour."),
           ("4. Propriété intellectuelle et contrefaçons", "Gwendal Renault est propriétaire des droits de propriété intellectuelle et détient les droits d'usage sur tous les éléments du site : textes, images, graphismes, logos, icônes. Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie de ces éléments, quel que soit le moyen ou le procédé, est interdite sans autorisation écrite préalable de Gwendal Renault.\nToute exploitation non autorisée du site ou de l'un de ses éléments sera considérée comme une contrefaçon et poursuivie conformément aux articles L.335-2 et suivants du code de la propriété intellectuelle."),
           ("5. Limitations de responsabilité", "Proxinuisibles agit en tant qu'éditeur du site et est responsable de la qualité et de la véracité du contenu qu'il publie.\nGwendal Renault ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l'utilisateur lors de l'accès au site (matériel non conforme, bug ou incompatibilité), ni des dommages indirects, tels qu'une perte de marché ou une perte d'une chance, consécutifs à l'utilisation du site."),
-          ("6. Gestion des données personnelles", "Le client est informé des réglementations relatives à la communication marketing, de la loi du 21 juin 2004 pour la confiance dans l'économie numérique, de la loi Informatique et Libertés du 6 janvier 1978 modifiée et du règlement général sur la protection des données (RGPD, règlement (UE) 2016/679).\nResponsable du traitement des données personnelles : Gwendal Renault, Proxi Nuisibles, 7 rue des Lavandières, 53410 Port-Brillet, " + MEL + ".\nDonnées collectées par le formulaire de contact : prénom, nom, adresse e-mail, numéro de téléphone et contenu du message. Elles servent uniquement à répondre à votre demande de devis ou de renseignement. La base légale est votre demande (mesures précontractuelles) et, à défaut, mon intérêt légitime à répondre aux sollicitations.\nDurée de conservation : le temps nécessaire au traitement de votre demande, puis au maximum 3 ans à compter du dernier contact si aucune prestation n'est conclue. En cas de prestation, les données de facturation sont conservées selon les durées légales.\nDestinataires : moi-même et le prestataire technique chargé de transmettre le formulaire par e-mail (Web3Forms). La carte de la page « Zones d'intervention » affiche des fonds de carte OpenStreetMap : votre navigateur les télécharge depuis les serveurs d'OpenStreetMap, qui reçoivent à cette occasion votre adresse IP. Aucun cookie n'est déposé par cette carte. Les données ne sont ni vendues ni cédées à des tiers à des fins commerciales.\nComme tout site web, l'hébergeur enregistre dans ses journaux techniques des données de connexion (adresse IP, date et heure, navigateur) à des fins de sécurité et de bon fonctionnement."),
+          ("6. Gestion des données personnelles", "Le client est informé des réglementations relatives à la communication marketing, de la loi du 21 juin 2004 pour la confiance dans l'économie numérique, de la loi Informatique et Libertés du 6 janvier 1978 modifiée et du règlement général sur la protection des données (RGPD, règlement (UE) 2016/679).\nResponsable du traitement des données personnelles : Gwendal Renault, Proxi Nuisibles, 7 rue des Lavandières, 53410 Port-Brillet, " + MEL + ".\nDonnées collectées par le formulaire de contact : nom, numéro de téléphone, commune, nuisible concerné et, si vous les renseignez, adresse e-mail et message. Elles servent uniquement à répondre à votre demande de devis ou de renseignement. La base légale est votre demande (mesures précontractuelles) et, à défaut, mon intérêt légitime à répondre aux sollicitations.\nDurée de conservation : le temps nécessaire au traitement de votre demande, puis au maximum 3 ans à compter du dernier contact si aucune prestation n'est conclue. En cas de prestation, les données de facturation sont conservées selon les durées légales.\nDestinataires : moi-même et le prestataire technique chargé de transmettre le formulaire par e-mail (Web3Forms). La carte de la page « Zones d'intervention » affiche des fonds de carte OpenStreetMap : votre navigateur les télécharge depuis les serveurs d'OpenStreetMap, qui reçoivent à cette occasion votre adresse IP. Aucun cookie n'est déposé par cette carte. Les données ne sont ni vendues ni cédées à des tiers à des fins commerciales.\nComme tout site web, l'hébergeur enregistre dans ses journaux techniques des données de connexion (adresse IP, date et heure, navigateur) à des fins de sécurité et de bon fonctionnement."),
           ("7. Vos droits sur vos données", "Conformément à la réglementation européenne, vous disposez des droits suivants :\n- accès (article 15 du RGPD) et rectification (article 16)\n- effacement (article 17), lorsque les données sont inexactes, incomplètes, équivoques ou périmées, ou que leur collecte, utilisation, communication ou conservation est interdite\n- retrait de votre consentement à tout moment (article 7.3)\n- limitation du traitement (article 18)\n- opposition au traitement (article 21)\n- portabilité des données que vous avez fournies (article 20)\n- définition du sort de vos données après votre décès\nPour exercer ces droits, écrivez à Proxi Nuisibles, 7 rue des Lavandières, 53410 Port-Brillet, ou à " + MEL + ", en indiquant les données concernées et en joignant une copie de pièce d'identité. Les demandes de suppression restent soumises aux obligations légales de conservation et d'archivage.\nVous pouvez également déposer une réclamation auprès de la CNIL (<a href='https://www.cnil.fr/fr/plaintes' target='_blank' rel='noopener'>cnil.fr/fr/plaintes</a>)."),
           ("8. Transferts et sécurité des données", "Certains prestataires techniques (hébergeur, service d'envoi du formulaire) peuvent traiter des données en dehors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne ou le cadre de protection des données UE-États-Unis).\nJe prends les précautions nécessaires pour préserver la sécurité des informations et les protéger contre toute communication à des personnes non autorisées. En cas d'incident touchant leur intégrité ou leur confidentialité, vous serez informé dans les meilleurs délais des mesures prises. Aucune donnée sensible n'est collectée par ce site."),
           ("9. Liens hypertextes et cookies", "Le site contient des liens vers d'autres sites (par exemple ma fiche Google). Je ne peux pas vérifier leur contenu et n'assume aucune responsabilité à ce titre.\nUn cookie est un petit fichier enregistré dans votre terminal (ordinateur, smartphone) lors de la visite d'un site : il contient par exemple le fournisseur d'accès, le système d'exploitation, la date et l'heure d'accès. Ce site n'utilise aucun cookie de suivi, de mesure d'audience ou de publicité, et ne dépose aucun cookie sur votre terminal. Si vous cliquez sur un lien vers un site tiers (fiche Google, site du groupement Experts Guêpes et Frelons), celui-ci peut déposer ses propres cookies, selon sa propre politique.\nVous pouvez configurer votre navigateur pour accepter ou refuser les cookies, ou pour être prévenu avant l'enregistrement d'un cookie ; la procédure est décrite dans le menu d'aide de chaque navigateur. Un refus peut limiter certaines fonctionnalités du site."),
@@ -1070,10 +1070,10 @@ def home_page(path, d, title, meta, scripts):
     chips = "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (c[0], c[1]) for c in CITIES)
     h = ["<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>"
          "<title>%s</title><meta name='description' content=\"%s\"><link rel='canonical' href='%s%s'><link rel='stylesheet' href='/style.css'><link rel='icon' href='/favicon.ico' sizes='any'><link rel='icon' type='image/png' href='/favicon.png' sizes='64x64'><link rel='apple-touch-icon' href='/apple-touch-icon.png'><meta name='theme-color' content='#24261a'><meta property='og:site_name' content='Proxinuisibles'><meta property='og:locale' content='fr_FR'>%s%s</head><body>" %
-         (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, GUIRLANDE, SAISON]
+         (title, meta.replace('"', ''), BASE, path, partage(path, title, meta), "".join(scripts)), HEADER, GUIRLANDE, "<div class='tete'>", SAISON]
     _hc, _hb = hero_media("/")
     h.append("<section class='hero%s'>%s<div class='wrap'><div><span class='label'>%s</span><h1>%s</h1><p>%s</p>"
-             "</div></div></section>" %
+             "</div></div></section></div>" %
              (_hc, _hb, T("Rats, frelons, punaises de lit, chenilles · Particuliers et professionnels"), T(d["h1"]), T(d["lead"])))
     h.append(profils_html())
     h.append("<section class='sec' id='toutes-prestations'><div class='wrap'><span class='label'>Toutes mes prestations</span><h2>Une réponse précise à chaque nuisible</h2><p>Vous savez déjà ce que vous cherchez ? Choisissez directement la prestation.</p><div class='grid'>%s</div></div></section>" % cards.replace("d'i", "d\u2019i"))
@@ -1374,8 +1374,6 @@ def render(path, d):
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "21:00"},
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "18:00"}],
           "paymentAccepted": "Carte bancaire, espèces, chèque, virement", "priceRange": "$$",
-          "aggregateRating": {"@type": "AggregateRating", "ratingValue": GOOGLE_RATING, "reviewCount": GOOGLE_REVIEW_COUNT,
-                               "bestRating": "5", "worstRating": "1"},
           "sameAs": SAME_AS, "geo": GEO,
           "image": BASE + "/logo.webp", "logo": BASE + "/logo.webp",
           "vatID": "FR34984242776",
@@ -1408,7 +1406,7 @@ def render(path, d):
          SAISON if path.startswith("/chenilles-processionnaires") else "",
          "<section class='hero%s'>%s<div class='wrap'>%s%s<h1>%s</h1><p>%s</p>" % (hero_media(path) + (crumbs_html(_cs), ico(path), T(d["h1"]), T(d["lead"])))]
     if d["kind"] != "legal":
-        h.append("<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='/contact/'>Demander un devis</a>%s</div>" % (TEL, TEL_D, ("<a class='btn btn-light' href='/deratisation/'>Voir la prestation de dératisation</a>" if path.startswith(("/deratisation-", "/contrat-deratisation-", "/contrats-metiers-de-bouche")) else "")))
+        h.append("<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='%s'>Demander un devis</a>%s</div>" % (TEL, TEL_D, "#cform" if path == "/contact/" else "/contact/", ("<a class='btn btn-light' href='/deratisation/'>Voir la prestation de dératisation</a>" if path.startswith(("/deratisation-", "/contrat-deratisation-", "/contrats-metiers-de-bouche")) else "")))
     h.append("</div></section>")
     h.append(d.get("pre", ""))
     h.append(media_html(path))
@@ -1787,8 +1785,21 @@ CSS += """
 @media(max-width:700px){
 .avis-flot{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .asst{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.toplink{bottom:calc(208px + env(safe-area-inset-bottom,0px))}
+.toplink{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+/* Le titre d'abord, le bandeau de saison ensuite. */
+.tete{display:flex;flex-direction:column}.tete .saison{order:2}
+/* Numero de l'en-tete : doublon de la barre d'appel fixe. */
+.top .bar>.btn{display:none}
+/* Mascotte sans bulle et pastille d'avis compacte : plus rien ne se chevauche. */
+.asst-btn .asst-bulle{display:none}.asst-btn img{width:54px}
+.avis-flot{padding:8px 12px;font-size:.92rem;gap:7px}
+.avis-flot .g{height:16px;padding-right:7px}
+.avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
+.cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
+.cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
+.cform .opt{font-weight:400;opacity:.75}
+.cform .photo{margin:0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:.95rem}
 """
 
 open(OUT + "/style.css", "w", encoding="utf-8").write(CSS)
@@ -1813,8 +1824,8 @@ FORM_JS = """
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='cform')return;e.preventDefault();
 var m=document.getElementById('cform-msg'),b=f.querySelector('button[type=submit]');
 function show(t,ok){m.hidden=false;m.className='cform-msg '+(ok?'ok':'ko');m.textContent=t;}
-var req=f.querySelectorAll('[required]');for(var i=0;i<req.length;i++){if(!req[i].value.trim()){show('Merci de remplir tous les champs.',false);req[i].focus();return;}}
-var em=f.querySelector('[type=email]');if(em.value.indexOf('@')<1){show('Merci de saisir une adresse e-mail valide.',false);em.focus();return;}
+var req=f.querySelectorAll('[required]');for(var i=0;i<req.length;i++){if(!req[i].value.trim()){show('Merci de remplir les champs : nom, téléphone, commune et nuisible.',false);req[i].focus();return;}}
+var em=f.querySelector('[type=email]');if(em.value.trim()&&em.value.indexOf('@')<1){show('Merci de saisir une adresse e-mail valide.',false);em.focus();return;}
 var hp=f.querySelector('[name=botcheck]');if(hp&&hp.checked){return;}
 b.disabled=true;b.textContent='Envoi en cours...';
 var d=new FormData(f);
@@ -1859,6 +1870,8 @@ AVIS_FLOT_JS = """
     var y=window.pageYOffset||doc.scrollTop;
     var max=(doc.scrollHeight-window.innerHeight)||1;
     var r=Math.min(1,Math.max(0,y/max));
+    /* Telephone : la pastille s'efface des le premier ecran lu, pour ne pas couvrir le texte. */
+    if(window.innerWidth<=700){r=Math.min(1,y/350);}
     var o=survol?1:1-r;
     f.style.opacity=o.toFixed(3);
     f.style.pointerEvents=o<0.06?'none':'auto';
@@ -1934,18 +1947,8 @@ _404 = ("<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
         + CTA + FOOT + "<script src='/site.js'></script></body></html>")
 open(OUT + "/404.html", "w", encoding="utf-8").write(_404)
 
-# Décembre 2026 : Search Console signale proxinuisibles.fr/ comme "page avec
-# redirection" en échec — toutes les pages du site déclaraient leur canonique
-# sur www.proxinuisibles.fr (ancien BASE), alors que la propriété vérifiée et
-# utilisée partout (fiche Google, réseaux sociaux) est le domaine sans www.
-# Les deux domaines répondent indépendamment (contenu dupliqué, vérifié : la
-# version www renvoie un 200, pas un 301). Une redirection www -> apex dans ce
-# fichier _redirects n'a aucun effet ici (testé) : Cloudflare Pages ne fait pas
-# de redirection inter-domaines via ce fichier quand les deux domaines sont
-# rattachés en domaines personnalisés séparés. Il faut une règle côté
-# Cloudflare (Rules > Redirect Rules, au niveau de la zone) ; en attendant,
-# chaque page déclare sa canonique sur l'apex (BASE), seul signal qu'on
-# maîtrise depuis le générateur pour que Google consolide sur la bonne version.
+# La redirection proxinuisibles.fr -> www.proxinuisibles.fr est une regle
+# Cloudflare (hors de ce fichier).
 _REDIR = [
 ]
 # Anciennes URL du site Wix encore cherchées par Google (404 relevés en Search
@@ -2032,7 +2035,7 @@ _LLMS = """# Proxinuisibles
 ## À propos
 - [Qui est Gwendal ?](%s/qui-suis-je/)
 - [Zones d'intervention](%s/zones-intervention/)
-- [Avis clients Google](%s/avis/): note %s/5 sur %s avis
+- [Avis clients Google](%s/avis/)
 - [Questions fréquentes](%s/questions-frequentes/)
 - [Devis et contact](%s/contact/): %s, %s
 
@@ -2043,7 +2046,7 @@ _LLMS = """# Proxinuisibles
 - [Nuisibles à Laval](%s/nuisibles-laval/)
 - Pages dédiées par commune de Mayenne et Ille-et-Vilaine (voir le sitemap : %s/sitemap.xml)
 """ % (CERT_NUM, _LLMS_PRESTATIONS, BASE, BASE, BASE, BASE, BASE, BASE, BASE, BASE,
-       BASE, BASE, BASE, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, BASE, BASE, TEL_D, MAIL,
+       BASE, BASE, BASE, BASE, BASE, TEL_D, MAIL,
        BASE, BASE, BASE)
 open(OUT + "/llms.txt", "w", encoding="utf-8").write(_LLMS)
 
