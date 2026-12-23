@@ -118,7 +118,7 @@ for(var i=0;i<L.length;i++){L[i].addEventListener('click',function(){
   if(doux){window.scrollTo({top:0,behavior:'smooth'});}else{window.scrollTo(0,0);}
 });}
 maj();})();
-(function(){var b=document.querySelector('.saison');if(!b){return;}var d=new Date(),m=d.getMonth()+1,j=d.getDate();var cle=null;if((m===10&&j>=15)||m===11||(m===12&&j<=15)){cle='chenilles1';}else if((m===12&&j>15)||m===1){cle='rongeurs';}else if(m===2||(m===3&&j<=15)){cle='chenilles2';}if(!cle){return;}var msg=b.querySelector("[data-sais='"+cle+"']");if(msg){msg.hidden=false;}b.hidden=false;})();
+(function(){var b=document.querySelector('.saison');if(!b){return;}var d=new Date(),m=d.getMonth()+1,j=d.getDate();var cle=null;if((m===10&&j>=15)||m===11||(m===12&&j<=15)){cle='chenilles1';}else if((m===12&&j>15)||m===1){cle='rongeurs';}else if(m===2||(m===3&&j<=15)){cle='chenilles2';}if(cle==='rongeurs'&&location.pathname.indexOf('/chenilles-')===0){cle='chenilles1';}if(!cle){return;}var msg=b.querySelector("[data-sais='"+cle+"']");if(msg){msg.hidden=false;}b.hidden=false;})();
 /* La pastille d'avis s'efface a mesure qu'on descend : pleine en haut de
    page, transparente en bas. Au survol elle revient entiere. */
 (function(){

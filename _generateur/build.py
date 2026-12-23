@@ -561,6 +561,7 @@ exec(open(_GEN + "/seo_deratiseur.py", encoding="utf-8").read())
 exec(open(_GEN + "/laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/nuisibles_laval.py", encoding="utf-8").read())
 exec(open(_GEN + "/chenilles.py", encoding="utf-8").read())
+exec(open(_GEN + "/chenilles_communes.py", encoding="utf-8").read())
 exec(open(_GEN + "/metiers.py", encoding="utf-8").read())
 exec(open(_GEN + "/departements.py", encoding="utf-8").read())
 exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
@@ -877,6 +878,8 @@ SAISON_JS = ("(function(){var b=document.querySelector('.saison');if(!b){return;
              "if((m===10&&j>=15)||m===11||(m===12&&j<=15)){cle='chenilles1';}"
              "else if((m===12&&j>15)||m===1){cle='rongeurs';}"
              "else if(m===2||(m===3&&j<=15)){cle='chenilles2';}"
+             # pages chenilles : jamais le message rongeurs
+             "if(cle==='rongeurs'&&location.pathname.indexOf('/chenilles-')===0){cle='chenilles1';}"
              "if(!cle){return;}"
              "var msg=b.querySelector(\"[data-sais='\"+cle+\"']\");"
              "if(msg){msg.hidden=false;}"
@@ -1410,13 +1413,13 @@ def render(path, d):
          "<title>%s</title><meta name='description' content=\"%s\"><link rel='canonical' href='%s%s'><link rel='stylesheet' href='/style.css'><link rel='icon' href='/favicon.ico' sizes='any'><link rel='icon' type='image/png' href='/favicon.png' sizes='64x64'><link rel='apple-touch-icon' href='/apple-touch-icon.png'><meta name='theme-color' content='#24261a'><meta property='og:site_name' content='Proxinuisibles'><meta property='og:locale' content='fr_FR'>%s" % (title, meta.replace('"', ''), BASE, path, partage(path, title, meta)) + d.get("head", ""),
          "".join(scripts), "</head><body>",
          HEADER, GUIRLANDE,
-         SAISON if path.startswith("/chenilles-processionnaires") else "",
+         "<div class='tete'>" + SAISON if path.startswith("/chenilles-processionnaires") else "",
          "<section class='hero%s'>%s<div class='wrap'>%s%s<h1>%s</h1><p>%s</p>" % (hero_media(path) + (crumbs_html(_cs), ico(path), T(d["h1"]), T(d["lead"])))]
     if d["kind"] != "legal":
         h.append("<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='%s'>Demander un devis</a>%s</div>" % (TEL, TEL_D, "#cform" if path == "/contact/" else "/contact/", ("<a class='btn btn-light' href='/deratisation/'>Voir la prestation de dératisation</a>" if path.startswith(("/deratisation-", "/contrat-deratisation-", "/contrats-metiers-de-bouche")) else "")))
     if path == "/frelon-asiatique/" or path.startswith("/frelons-guepes"):
         h.append(GARANTIE_NID)
-    h.append("</div></section>")
+    h.append("</div></section>" + ("</div>" if path.startswith("/chenilles-processionnaires") else ""))
     h.append(d.get("pre", ""))
     h.append(media_html(path))
     for i, (t, p) in enumerate(d["secs"]):
@@ -1783,11 +1786,15 @@ if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
 exec(open(_GEN + "/titres.py", encoding="utf-8").read())
+for _p, _m in CHENILLES_META.items():
+    P[_p]["meta"] = _m
 
 for path, d in P.items():
     folder = OUT + path
     os.makedirs(folder, exist_ok=True)
-    open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(render(path, d))
+    open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(
+        # « à Le Pertre » -> « au Pertre »
+        re.sub(r"\b([àÀ]) Le (?=Pertre|Genest|Bourgneuf)", lambda m: "au " if m[1] == "à" else "Au ", render(path, d)))
 CSS += """
 /* Dernier mot : ce qui flotte en bas doit passer au-dessus de la barre
    d'appel. Pose en fin de feuille, apres les blocs qui fixent 'bottom'. */
@@ -1796,6 +1803,7 @@ CSS += """
 .asst{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .toplink{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 /* Le titre d'abord, le bandeau de saison ensuite. */
+.saison .wrap{padding-top:32px;padding-bottom:38px}
 .tete{display:flex;flex-direction:column}.tete .saison{order:2}
 /* Numero de l'en-tete : doublon de la barre d'appel fixe. */
 .top .bar>.btn{display:none}

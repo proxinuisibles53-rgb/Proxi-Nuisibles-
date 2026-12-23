@@ -13,6 +13,10 @@
 - Pages frelons et guêpes : « Je reviens gratuitement si le nid n'est pas
   totalement détruit ».
 - llms.txt : délai de 24 à 48 h retiré (plus annoncé).
+- 35 pages chenilles par commune entièrement réécrites, un texte propre à
+  chacune (`_generateur/chenilles_communes.txt`) ; plus aucun bloc commun.
+- Pages chenilles : le bandeau affiche toujours le message chenilles.
+- « à Le Pertre » devient « au Pertre » sur tout le site.
 - Formulaire : nom, téléphone, commune, nuisible ; e-mail et message
   facultatifs ; photo par WhatsApp.
 

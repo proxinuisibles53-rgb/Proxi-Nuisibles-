@@ -217,6 +217,7 @@ padding:17px 8px;font-size:1.05rem;font-weight:700;text-decoration:none;line-hei
 .asst{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .toplink{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 /* Le titre d'abord, le bandeau de saison ensuite. */
+.saison .wrap{padding-top:32px;padding-bottom:38px}
 .tete{display:flex;flex-direction:column}.tete .saison{order:2}
 /* Numero de l'en-tete : doublon de la barre d'appel fixe. */
 .top .bar>.btn{display:none}
