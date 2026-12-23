@@ -5,6 +5,9 @@
   // Conserve les variables et secrets definis dans le tableau de bord.
   // Sans cette option, « wrangler deploy » les efface a chaque build.
   "keep_vars": true,
+  // Compteur de clics (src/clics.mjs), stocke chez Cloudflare.
+  "durable_objects": { "bindings": [{ "name": "COMPTEUR", "class_name": "Compteur" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compteur"] }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

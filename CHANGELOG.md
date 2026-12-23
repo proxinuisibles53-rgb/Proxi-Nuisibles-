@@ -8,6 +8,8 @@
 - Balisage aggregateRating retiré (avis repris de Google : interdit par Google).
 - Mobile : titre d'accueil avant le bandeau de saison, mascotte sans bulle,
   pastille d'avis compacte qui s'efface au défilement.
+- Compteur anonyme des appuis sur Appeler, WhatsApp, e-mail et des formulaires
+  envoyés (`src/clics.mjs`), consultable sur `/suivi/` avec la clé de Gwendal.
 - Formulaire : nom, téléphone, commune, nuisible ; e-mail et message
   facultatifs ; photo par WhatsApp.
 

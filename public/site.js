@@ -76,6 +76,12 @@ document.addEventListener("click",function(e){var b=e.target.closest(".burger");
   });
 })();
 
+/* Compte les appuis sur Appeler, WhatsApp, e-mail et les formulaires envoyes.
+   Un total par page, sans cookie ni identifiant (voir src/clics.mjs). */
+function compterClic(t){try{navigator.sendBeacon('/api/clic',JSON.stringify({t:t,p:location.pathname}));}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(h.indexOf('tel:')===0)compterClic('appel');else if(h.indexOf('https://wa.me/')===0)compterClic('whatsapp');else if(h.indexOf('mailto:')===0)compterClic('email');});
+
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='cform')return;e.preventDefault();
 var m=document.getElementById('cform-msg'),b=f.querySelector('button[type=submit]');
 function show(t,ok){m.hidden=false;m.className='cform-msg '+(ok?'ok':'ko');m.textContent=t;}
@@ -84,7 +90,7 @@ var em=f.querySelector('[type=email]');if(em.value.trim()&&em.value.indexOf('@')
 var hp=f.querySelector('[name=botcheck]');if(hp&&hp.checked){return;}
 b.disabled=true;b.textContent='Envoi en cours...';
 var d=new FormData(f);
-fetch(f.dataset.endpoint,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j.success===true){f.reset();show('Merci, votre demande est bien envoyée. Je vous réponds rapidement.',true);}else{throw new Error('x');}});}).catch(function(){show('Envoi impossible pour le moment. Appelez-moi au 06 64 57 66 55 ou écrivez à proxinuisibles53@gmail.com.',false);}).then(function(){b.disabled=false;b.textContent='Envoyer ma demande';});
+fetch(f.dataset.endpoint,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j.success===true){compterClic('formulaire');f.reset();show('Merci, votre demande est bien envoyée. Je vous réponds rapidement.',true);}else{throw new Error('x');}});}).catch(function(){show('Envoi impossible pour le moment. Appelez-moi au 06 64 57 66 55 ou écrivez à proxinuisibles53@gmail.com.',false);}).then(function(){b.disabled=false;b.textContent='Envoyer ma demande';});
 });
 
 (function(){var L=document.querySelectorAll('.toplink');if(!L.length)return;
