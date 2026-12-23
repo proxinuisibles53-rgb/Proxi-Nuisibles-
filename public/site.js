@@ -79,8 +79,8 @@ document.addEventListener("click",function(e){var b=e.target.closest(".burger");
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='cform')return;e.preventDefault();
 var m=document.getElementById('cform-msg'),b=f.querySelector('button[type=submit]');
 function show(t,ok){m.hidden=false;m.className='cform-msg '+(ok?'ok':'ko');m.textContent=t;}
-var req=f.querySelectorAll('[required]');for(var i=0;i<req.length;i++){if(!req[i].value.trim()){show('Merci de remplir tous les champs.',false);req[i].focus();return;}}
-var em=f.querySelector('[type=email]');if(em.value.indexOf('@')<1){show('Merci de saisir une adresse e-mail valide.',false);em.focus();return;}
+var req=f.querySelectorAll('[required]');for(var i=0;i<req.length;i++){if(!req[i].value.trim()){show('Merci de remplir les champs : nom, téléphone, commune et nuisible.',false);req[i].focus();return;}}
+var em=f.querySelector('[type=email]');if(em.value.trim()&&em.value.indexOf('@')<1){show('Merci de saisir une adresse e-mail valide.',false);em.focus();return;}
 var hp=f.querySelector('[name=botcheck]');if(hp&&hp.checked){return;}
 b.disabled=true;b.textContent='Envoi en cours...';
 var d=new FormData(f);
@@ -123,6 +123,8 @@ maj();})();
     var y=window.pageYOffset||doc.scrollTop;
     var max=(doc.scrollHeight-window.innerHeight)||1;
     var r=Math.min(1,Math.max(0,y/max));
+    /* Telephone : la pastille s'efface des le premier ecran lu, pour ne pas couvrir le texte. */
+    if(window.innerWidth<=700){r=Math.min(1,y/350);}
     var o=survol?1:1-r;
     f.style.opacity=o.toFixed(3);
     f.style.pointerEvents=o<0.06?'none':'auto';

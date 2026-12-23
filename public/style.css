@@ -215,5 +215,18 @@ padding:17px 8px;font-size:1.05rem;font-weight:700;text-decoration:none;line-hei
 @media(max-width:700px){
 .avis-flot{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .asst{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.toplink{bottom:calc(208px + env(safe-area-inset-bottom,0px))}
+.toplink{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+/* Le titre d'abord, le bandeau de saison ensuite. */
+.tete{display:flex;flex-direction:column}.tete .saison{order:2}
+/* Numero de l'en-tete : doublon de la barre d'appel fixe. */
+.top .bar>.btn{display:none}
+/* Mascotte sans bulle et pastille d'avis compacte : plus rien ne se chevauche. */
+.asst-btn .asst-bulle{display:none}.asst-btn img{width:54px}
+.avis-flot{padding:8px 12px;font-size:.92rem;gap:7px}
+.avis-flot .g{height:16px;padding-right:7px}
+.avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
+.cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
+.cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
+.cform .opt{font-weight:400;opacity:.75}
+.cform .photo{margin:0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:.95rem}
