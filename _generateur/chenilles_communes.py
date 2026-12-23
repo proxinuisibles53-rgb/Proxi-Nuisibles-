@@ -33,8 +33,8 @@ for _sl, _c in _cc.items():
 _manq = [p for p in P if p.startswith("/chenilles-processionnaires-") and p not in CHENILLES_META]
 assert not _manq, _manq
 
-# ---------- photos de Gwendal (23/12/2026) ----------
-# Lieu de prise de vue inconnu : aucune legende ne doit nommer une commune.
+# ---------- photos d'un confrere, utilisees avec son accord (23/12/2026) ----------
+# Ne pas les presenter comme des chantiers de Gwendal, ni nommer une commune.
 _PHO = {
  "A": ("chenilles-cocons-arbre", "Plusieurs cocons blancs de processionnaires dans le feuillage d'un pin",
        ["Dans un grand pin, les cocons se fondent dans le feuillage. Celui du centre se voit bien, les autres beaucoup moins.",
