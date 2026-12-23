@@ -89,6 +89,13 @@ Le compteur ne peut donc jamais casser l'affichage.
 Pour vérifier après un déploiement : ouvrir
 `https://www.proxinuisibles.fr/api/avis`.
 
+## Suivi des contacts
+
+Les appuis sur Appeler, WhatsApp, e-mail et les formulaires envoyés sont comptés
+par `/api/clic` (`src/clics.mjs`), sans cookie ni donnée personnelle. Stockage :
+base D1 `proxinuisibles-clics`, liée au projet Pages sous le nom `CLICS`.
+Lecture : page `/suivi/` avec la clé de Gwendal après le `#`.
+
 ## Déploiement
 
 Cloudflare Pages est relié à ce dépôt et publie la branche `main` à chaque envoi.
