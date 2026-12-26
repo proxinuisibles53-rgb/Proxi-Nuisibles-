@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-26 — Vidéo et photos cafards (Laval)
+- Vidéo d'une intervention de Gwendal à Laval (17 s, sans son, sans données de
+  localisation) sur `/cafards-laval/`, photos tirées de la vidéo sur cette page
+  et sur `/blattes-cafards/`.
+
 ## 2026-12-26 — Titres dans Google
 - Google affichait « Proxi Nuisibles » à la place du titre de l'accueil : titre,
   H1, description et accroche réécrits et alignés entre eux.
