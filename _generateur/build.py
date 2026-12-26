@@ -1205,7 +1205,10 @@ def hero_media(path):
         el = ("<video autoplay muted loop playsinline preload='metadata' poster='/media/%s-poster.webp' aria-hidden='true' tabindex='-1'>"
               "<source src='/media/%s.mp4' type='video/mp4'></video>" % (name, name))
     else:
-        el = "<img src='/media/%s.webp' alt=\"%s\">" % (name, T(MEDIA[path][2]).replace('"', ''))
+        # version 720 px pour les telephones, quand elle existe
+        _pt = (" srcset='/media/%s-720.webp 720w, /media/%s.webp 1100w' sizes='(max-width:700px) 50vw, 100vw'" % (name, name)
+               if os.path.exists(_GEN + "/assets/media/%s-720.webp" % name) else "")
+        el = "<img src='/media/%s.webp'%s alt=\"%s\" fetchpriority='high'>" % (name, _pt, T(MEDIA[path][2]).replace('"', ''))
         return " hero-media", "<div class='hero-bg'>%s</div>" % el
     return " hero-media", "<div class='hero-bg' aria-hidden='true'>%s</div>" % el
 

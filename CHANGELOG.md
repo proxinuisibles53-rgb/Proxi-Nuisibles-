@@ -1,6 +1,9 @@
 # Journal des modifications
 
 ## 2026-12-26 — Dératisation : cinq pages réécrites
+- Maillage : huit pages dératisation (Port-Brillet, Craon, Châteaugiron…) ne
+  recevaient presque aucun lien interne ; corrigé.
+- Photo d'accueil : version allégée pour les téléphones.
 - Laval, Vitré, Fougères, Châteaubourg et Ernée ont un texte propre à chacune
   (`_generateur/deratisation_communes.txt`). Laval garde ses six sections locales.
   Pour les suivantes : ajouter un bloc par commune dans ce fichier.
