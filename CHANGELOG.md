@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-26 — Dératisation : cinq pages réécrites
+- Laval, Vitré, Fougères, Châteaubourg et Ernée ont un texte propre à chacune
+  (`_generateur/deratisation_communes.txt`). Laval garde ses six sections locales.
+  Pour les suivantes : ajouter un bloc par commune dans ce fichier.
+- Doublon « Tous les nuisibles à Laval » supprimé.
+
 ## 2026-12-23 — Retour au www et mobile
 - Adresse officielle : `https://www.proxinuisibles.fr` partout (canoniques,
   sitemap, robots.txt, données structurées, llms.txt, partage). Le passage sans

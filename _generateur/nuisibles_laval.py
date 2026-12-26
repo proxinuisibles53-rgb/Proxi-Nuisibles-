@@ -110,7 +110,7 @@ FOOT_ZONES_AJOUT = ("Nuisibles à Laval", "/nuisibles-laval/")
 _TOUTES_PAGES_LAVAL = ["/deratisation-laval/"] + [u for _, u, _ in _LAVAL_SVC] + [u for _, u in _LAVAL_PRO]
 if "/debarras-laval/" in P:
     _TOUTES_PAGES_LAVAL.append("/debarras-laval/")
-for _p in _TOUTES_PAGES_LAVAL:
+for _p in dict.fromkeys(_TOUTES_PAGES_LAVAL):  # sans doublon
     if _p in P:
         P[_p]["links"] = [
             ("Tous les nuisibles à Laval", [("Vue d'ensemble", "/nuisibles-laval/")])

@@ -567,6 +567,7 @@ exec(open(_GEN + "/departements.py", encoding="utf-8").read())
 exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
 exec(open(_GEN + "/ragondin.py", encoding="utf-8").read())
 exec(open(_GEN + "/conseils.py", encoding="utf-8").read())
+exec(open(_GEN + "/deratisation_communes.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
@@ -1786,7 +1787,7 @@ if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
 exec(open(_GEN + "/titres.py", encoding="utf-8").read())
-for _p, _m in CHENILLES_META.items():
+for _p, _m in list(CHENILLES_META.items()) + list(DERAT_META.items()):
     P[_p]["meta"] = _m
 
 for path, d in P.items():
