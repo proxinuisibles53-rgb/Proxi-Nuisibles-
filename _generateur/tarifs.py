@@ -5,6 +5,7 @@
 import re as _ret
 
 PRIX = {"rats": 150, "nid": 90, "chenilles": 99}
+PRIX_RATS_2 = 240  # deux passages, seulement quand un second est nécessaire
 _NB = "\u00a0"
 
 def _eur(cle):
@@ -18,7 +19,7 @@ def prix_cle(path):
         return "nid"
     if path.startswith("/chenilles-processionnaires"):
         return "chenilles"
-    if path == "/blattes-cafards/":
+    if path == "/blattes-cafards/" or path.startswith("/cafards-"):
         return "cafards"
     if path.startswith("/deratisation") and not path.startswith(tuple("/deratisation-" + m for m in _PRO)):
         return "rats"
@@ -32,6 +33,8 @@ def prix_html(path):
         return ""
     if c == "cafards":
         return "<p class='garantie prix'><strong>Prix sur devis gratuit</strong>, après diagnostic. <a href='/tarifs/'>Mes tarifs</a></p>"
+    if c == "rats":
+        return "<p class='garantie prix'>Dératisation <strong>à partir de %s</strong>, ou %d%s€ s’il faut deux passages. <a href='/tarifs/'>Mes tarifs</a></p>" % (_eur(c), PRIX_RATS_2, _NB)
     return "<p class='garantie prix'>%s <strong>à partir de %s</strong>, devis gratuit. <a href='/tarifs/'>Mes tarifs</a></p>" % (_PRIX_NOM[c], _eur(c))
 
 def prix_offre(path):
@@ -42,7 +45,8 @@ def prix_offre(path):
             "priceSpecification": {"@type": "PriceSpecification", "minPrice": PRIX[c],
                                    "priceCurrency": "EUR", "valueAddedTaxIncluded": True}}
 
-_LIGNES = [("Rats et souris", "/deratisation/", "à partir de " + _eur("rats")),
+_LIGNES = [("Rats et souris, un passage", "/deratisation/", "à partir de " + _eur("rats")),
+           ("Rats et souris, deux passages si besoin", "/deratisation/", "à partir de %d%s€ TTC" % (PRIX_RATS_2, _NB)),
            ("Nid de guêpes ou de frelons", "/frelons-guepes/", "à partir de " + _eur("nid")),
            ("Échenillage (chenilles processionnaires)", "/chenilles-processionnaires/", "à partir de " + _eur("chenilles")),
            ("Cafards et blattes", "/blattes-cafards/", "sur devis gratuit")]
@@ -61,7 +65,8 @@ add("/tarifs/", h1="Tarifs : dératisation, nids de frelons, échenillage",
       "Le prix de départ correspond à la situation la plus simple. Il augmente surtout avec quatre choses :\n"
       "- <strong>L'étendue</strong> : une cuisine, ou une maison avec cave, combles et dépendances.\n"
       "- <strong>L'ampleur</strong> : quelques souris, ou des rats installés depuis des mois.\n"
-      "- <strong>Le nombre de passages</strong> : le devis précise combien sont prévus.\n"
+      "- <strong>Le nombre de passages</strong> : un seul suffit parfois. S'il en faut deux, comptez à partir de %d € TTC pour les deux. Le devis le précise.\n" % PRIX_RATS_2 +
+     
       "- <strong>Les accès à fermer</strong> : quand il faut boucher des passages, je le chiffre à part si besoin.\n"
       "Voir la page <a href='/deratisation/'>dératisation</a>."),
      ("Ce qui fait varier le prix d'un nid de guêpes ou de frelons",
@@ -104,7 +109,7 @@ for _p in list(P):
         if _p in ("/", "/questions-frequentes/"):
             _k = "nid" if "nid" in q else "rats" if "dératis" in q else None
         if _k in PRIX and _Q_PRIX.match(q) and "€" not in a:
-            a = "À partir de %s. %s" % (_eur(_k), a.replace("Sur le nombre de zones", "Le montant dépend du nombre de zones").replace("et la fréquence choisie", "et de la fréquence choisie") if a.startswith("Sur ") else a); _n_faq += 1
+            a = "À partir de %s. %s" % (_eur(_k) + (" pour un passage, %d%s€ s'il en faut deux" % (PRIX_RATS_2, _NB) if _k == "rats" else ""), a.replace("Sur le nombre de zones", "Le montant dépend du nombre de zones").replace("et la fréquence choisie", "et de la fréquence choisie") if a.startswith("Sur ") else a); _n_faq += 1
         elif _p == "/nuisibles-laval/" and _Q_PRIX.match(q):
             a = "Dératisation à partir de %s, nid de guêpes ou de frelons à partir de %s, échenillage à partir de %s. %s" % (_eur("rats"), _eur("nid"), _eur("chenilles"), a); _n_faq += 1
         _new.append((q, a))

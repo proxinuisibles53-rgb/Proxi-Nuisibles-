@@ -25,7 +25,7 @@ import unicodedata as _ud
 _MAXT = 60
 
 # Pages dont le titre a été écrit à la main : on n'y touche pas.
-_GARDE = {"/deratisation-laval/"}
+_GARDE = {"/deratisation-laval/", "/cafards-laval/", "/cafards-rennes/", "/cafards-vitre/"}
 
 
 def _slug(s):

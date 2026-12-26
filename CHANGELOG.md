@@ -6,6 +6,11 @@
 - Nouvelle page `/tarifs/`, tableau sur l'accueil, prix en tête des pages
   concernées, dans les questions fréquentes, les descriptions et llms.txt.
 - Contrats et métiers de bouche : toujours sur devis.
+- Dératisation : 150 € pour un passage, 240 € s'il en faut deux (`PRIX_RATS_2`).
+
+## 2026-12-26 — Pages cafards par ville
+- `/cafards-laval/`, `/cafards-rennes/`, `/cafards-vitre/`, textes propres à
+  chaque ville dans `_generateur/cafards_villes.txt`.
 
 ## 2026-12-26 — Dératisation : cinq pages réécrites
 - Maillage : huit pages dératisation (Port-Brillet, Craon, Châteaugiron…) ne

@@ -568,6 +568,7 @@ exec(open(_GEN + "/communes_manquantes.py", encoding="utf-8").read())
 exec(open(_GEN + "/ragondin.py", encoding="utf-8").read())
 exec(open(_GEN + "/conseils.py", encoding="utf-8").read())
 exec(open(_GEN + "/deratisation_communes.py", encoding="utf-8").read())
+exec(open(_GEN + "/cafards_villes.py", encoding="utf-8").read())
 
 # ---------------------------------------------------------------------
 # Décembre 2026 : retrait des 115 pages « contrat-deratisation-<metier>-<commune> ».
@@ -811,6 +812,7 @@ _OG_FAM = (
     ("/punaises-de-lit", "punaises"),
     ("/chenilles-processionnaires", "chenilles"),
     ("/blattes-cafards", "desinsectisation"),
+    ("/cafards-", "desinsectisation"),
     ("/fourmis", "desinsectisation"),
     ("/puces", "desinsectisation"),
     ("/desinsectisation", "desinsectisation"),
@@ -1243,6 +1245,7 @@ _METIERS = ("boulangerie-pâtisserie", "boucherie-charcuterie", "restauration co
             "cuisine centrale", "boulangerie", "boucherie", "restaurant", "traiteur")
 
 _CRUMB_FAM = (
+ ("/cafards-", "Blattes et cafards", "/blattes-cafards/"),
  ("/punaises-de-lit-", "Punaises de lit", "/punaises-de-lit/"),
  ("/frelons-guepes-", "Frelons et guêpes", "/frelons-guepes/"),
  ("/debarras-", "Débarras", "/debarras/"),
