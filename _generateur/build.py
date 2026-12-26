@@ -404,7 +404,7 @@ home_pre = ("<section class='sec'><div class='wrap'><h2>Ce que je traite</h2><di
             "</div></div></section>" +
             "<section class='sec alt'><div class='wrap'><h2>Où j'interviens</h2><p>De Laval à Rennes, en passant par Vitré et Fougères. Choisissez votre commune.</p><ul class='chips'>" +
             "".join("<li><a href='/deratisation-%s/'>%s</a></li>" % (c[0], c[1]) for c in CITIES) + "</ul></div></section>")
-add("/", h1="Dératiseur, désinsectisation et nids de frelons à Laval, Vitré, en Mayenne et Ille-et-Vilaine",
+add("/", h1="Rats, souris, frelons, cafards : votre dératiseur à Laval, Vitré, en Mayenne et Ille-et-Vilaine",
     title="Dératiseur, Désinsectisation, Frelons | Proxinuisibles",
     meta="Dératiseur en Mayenne et Ille-et-Vilaine : rats, insectes, frelons, guêpes, punaises de lit. Intervention rapide, devis gratuit. Appelez-nous.",
     lead="Rats, souris, insectes, frelons, guêpes, punaises de lit : j'interviens chez les particuliers, les agriculteurs et les professionnels en Mayenne et en Ille-et-Vilaine. Devis gratuit.",

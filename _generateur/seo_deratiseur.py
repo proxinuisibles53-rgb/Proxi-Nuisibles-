@@ -116,5 +116,5 @@ _faq_debut(_d, "Que fait un dératiseur ?",
 # ---------- 5. Accueil ----------
 _d = P["/"]
 _d["title"] = _fit(["Dératiseur, Dératisation, Désinsectisation | Proxinuisibles", "Dératiseur, Désinsectisation, Frelons | Proxinuisibles"], 60)
-_d["meta"] = _fit(["Dératiseur et anti-nuisibles en Mayenne et Ille-et-Vilaine : rats, insectes, frelons, guêpes, punaises de lit. Intervention rapide, devis gratuit."], 158)
-_d["lead"] = "Dératiseur professionnel : rats, souris, insectes, frelons, guêpes, punaises de lit. J'interviens chez les particuliers, les agriculteurs et les professionnels en Mayenne et en Ille-et-Vilaine. Devis gratuit."
+_d["meta"] = "Des rats, des souris, un nid de frelons, des cafards ? Dératiseur indépendant à Laval, Vitré, en Mayenne et Ille-et-Vilaine. Prix affichés, devis gratuit."
+_d["lead"] = "Des souris dans la cuisine, des rats dans la cave, un nid sous le toit ? Je suis dératiseur indépendant et j'interviens chez les particuliers, les agriculteurs et les professionnels en Mayenne et en Ille-et-Vilaine. Devis gratuit, prix affichés."

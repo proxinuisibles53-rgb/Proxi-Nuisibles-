@@ -61,7 +61,7 @@ def _pose(path, gabarits):
 
 # ---------- pages principales (écrites une par une) ----------
 _HUB = {
-    "/": "Dératiseur et anti-nuisibles en Mayenne et Ille-et-Vilaine",
+    "/": "Rats, souris, frelons, cafards : dératiseur à Laval et Vitré",
     "/deratisation/": "Dératiseur en Mayenne et Ille-et-Vilaine : rats et souris",
     "/frelons-guepes/": "Destruction de nid de frelons et de guêpes (53 et 35)",
     "/frelon-asiatique/": "Frelon asiatique : destruction du nid (53 et 35)",

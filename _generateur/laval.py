@@ -10,7 +10,7 @@ _lv = P["/deratisation-laval/"]
 # ---------- Titre et description : ce que l'internaute lit dans Google ----------
 # Le nom du site est désormais déclaré séparément (schéma WebSite), la marque
 # n'a donc plus à occuper la fin du titre.
-_lv["title"] = "Dératiseur à Laval : intervention rapide, devis gratuit"
+_lv["title"] = "Dératiseur à Laval : rats et souris, dès 150 € TTC"
 _lv["meta"] = ("Dératiseur indépendant près de Laval : rats et souris en maison, commerce ou "
                "immeuble. Rappel dans la journée, urgences en priorité. Devis gratuit.")
 

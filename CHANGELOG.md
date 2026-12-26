@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-26 — Titres dans Google
+- Google affichait « Proxi Nuisibles » à la place du titre de l'accueil : titre,
+  H1, description et accroche réécrits et alignés entre eux.
+- Dératisation Laval : titre « rats et souris, dès 150 € TTC », section souris.
+
 ## 2026-12-26 — Tarifs de départ affichés
 - Prix TTC donnés par Gwendal : dératisation 150 €, nid 90 €, échenillage 99 €,
   cafards sur devis. Un seul endroit à modifier : `PRIX` dans `_generateur/tarifs.py`.
