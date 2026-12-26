@@ -1,7 +1,7 @@
 @laval|à Laval
 META: Dératiseur à Laval (53) : rats et souris en maison, commerce ou copropriété. Diagnostic et devis gratuits, déplacement compris, rappel dans la journée.
 LEAD: Rats ou souris à Laval ? Je suis dératiseur indépendant, installé à Port-Brillet, à vingt minutes du centre. Je vous rappelle dans la journée et je vous donne un créneau. Diagnostic et devis gratuits.
-KEEP: 6
+KEEP: 0,1,2,3,4,5
 ## Ce que je cherche en premier chez vous
 À Laval, je ne commence pas par poser des boîtes. Je fais le tour avec une lampe et je regarde quatre choses.
 - <strong>Les crottes</strong> : 3 à 6 mm pour une souris, 1,5 à 2 cm pour un rat. Fraîches, elles sont sombres et molles ; anciennes, elles s'effritent.
@@ -144,3 +144,151 @@ Comptez en semaines plutôt qu'en jours sur une ferme infestée. Le rat se méfi
 Une maison et une exploitation n'ont rien de comparable. Je me déplace, je compte les zones à traiter et je vous remets un devis gratuit, déplacement compris.
 ? Couvrez-vous les communes voisines ?
 Oui, notamment Juvigné, Montenay, Larchamp, Andouillé et Le Bourgneuf-la-Forêt.
+
+@rennes|à Rennes
+META: Dératiseur à Rennes (35) : appartement, copropriété, restaurant, local commercial. Rats et souris, compte rendu écrit, devis gratuit.
+LEAD: Un rat dans la cour, une souris dans la cuisine du troisième : à Rennes, le problème s'arrête rarement à votre porte. Je suis dératiseur indépendant, et je regarde l'immeuble avant de regarder l'appartement.
+## Dans un immeuble rennais, suivez les tuyaux
+L'eau, le chauffage, la ventilation, la fibre : chaque réseau traverse les étages, et chaque traversée laisse un vide. Une souris descend par là comme par un escalier. Voilà pourquoi elle apparaît sous l'évier, derrière le lave-linge ou au pied des toilettes, presque jamais au milieu du salon.
+Je démonte une plinthe de cuisine, je passe la lampe derrière les meubles et je note la direction des traces. Si elles montent ou descendent, votre voisin est concerné aussi, qu'il le sache ou non.
+## Locataire, propriétaire, syndic : qui doit agir ?
+Un logement loué doit être exempt de nuisibles : c'est l'un des critères du logement décent. Si vous êtes locataire, écrivez à votre bailleur dès les premiers signes, avec des photos datées, sans attendre que cela empire.
+Dans les parties communes, c'est au syndic de commander. Je lui remets un compte rendu écrit avec les points d'entrée constatés, ce que j'ai posé et ce qu'il reste à réparer. Les copropriétaires savent ainsi ce qu'ils paient.
+## Le local poubelles, là où tout se joue
+Un bac qui ferme mal, un sol qui colle, une porte sans seuil : le rat n'en demande pas davantage. Vous pouvez traiter dix fois une cave, si le local reste un buffet ouvert, il reviendra.
+Je commence donc souvent par là. Une bavette, un nettoyage plus régulier et des bacs intacts font parfois autant que mes postes.
+## Restaurants et commerces de bouche
+Entre les livraisons du matin et le service du soir, il reste peu de temps pour un dératiseur. Dites-moi vos heures creuses, je m'y adapte.
+Je numérote les postes, je tiens le registre, et vous avez un document daté à présenter en cas de contrôle. Près des denrées, j'utilise des pièges plutôt que des produits.
+## Un indépendant de Mayenne à Rennes, pour quoi faire ?
+Rennes est à l'extrémité ouest de mon secteur. J'y viens pour des chantiers où il faut chercher, revenir et expliquer, pas pour poser trois boîtes en dix minutes. Le prix est fixé avant ma venue et comprend le trajet.
+? J'ai vu un rat dans la rue ou dans un parc, qui dois-je prévenir ?
+La mairie, puisqu'il s'agit de l'espace public. Je n'interviens que sur des lieux privés ou à la demande de leur gestionnaire.
+? Ma colocation a des souris, faut-il tout jeter dans la cuisine ?
+Jetez ce qui est entamé ou souillé. Le reste va dans des bocaux ou des boîtes rigides. Lavez les placards à l'eau chaude et au désinfectant, puis laissez-les vides près des trous que vous avez repérés.
+? Le syndic tarde à répondre, pouvez-vous venir quand même ?
+Oui, pour votre logement. Je vous établis un rapport de ce que je constate, que vous pourrez lui transmettre pour appuyer votre demande.
+? Quel prix pour une dératisation à Rennes ?
+Un studio et une cage d'escalier de huit étages ne se chiffrent pas de la même façon. Envoyez-moi des photos et la surface : je vous dis ce qui est faisable, puis j'établis un devis gratuit.
+? Traitez-vous aussi les punaises de lit et les cafards à Rennes ?
+Oui. Les <a href='/punaises-de-lit/'>punaises de lit</a> se traitent par la chaleur, les <a href='/desinsectisation/'>cafards</a> avec une autre méthode. Signalez-le au premier appel, on peut parfois tout voir le même jour.
+
+@cesson-sevigne|à Cesson-Sévigné
+META: Dératiseur à Cesson-Sévigné (35) : bureaux, restaurants d'entreprise, résidences et maisons. Plan de postes, rapports, devis gratuit.
+LEAD: Des bureaux récents, des câbles partout et un restaurant d'entreprise au rez-de-chaussée : à Cesson-Sévigné, une souris peut coûter bien plus cher que le dératiseur. J'interviens dans les entreprises, les résidences et les maisons.
+## Sous le plancher technique, personne ne regarde
+Les immeubles de bureaux cachent beaucoup de vide : faux plafonds, planchers surélevés, gaines, locaux serveurs. Il y fait chaud, il y fait calme et on n'y passe jamais. La souris l'a compris avant tout le monde.
+Le premier signe est souvent une panne inexpliquée ou une odeur près d'une grille de ventilation. Je fais ouvrir quelques dalles, je cherche les câbles entamés et je remonte jusqu'à l'arrivée du bâtiment.
+## Un collaborateur a laissé un biscuit dans son tiroir
+C'est la cause la plus courante, et la plus simple à régler. Une salle de pause, une corbeille vidée le lendemain, un paquet ouvert dans un caisson : la nourriture est dispersée sur tout un étage.
+Je vous laisse une consigne courte à afficher, sans dramatiser. Elle demande de fermer, de ranger et de signaler. Si tout le monde s'y tient deux semaines, les pièges travaillent beaucoup mieux.
+## Contrat et traçabilité pour les entreprises
+Un responsable qualité ou un propriétaire vous demandera des preuves. Vous disposez d'un plan des postes, d'un historique des passages et d'un rapport après chaque visite. La fréquence va d'un passage par an à un par mois, selon l'activité et les locaux.
+Les postes de surveillance ne contiennent aucun poison tant qu'il n'y a pas de rongeur. La réglementation française n'autorise pas à en laisser en permanence.
+## Résidences et maisons près de la Vilaine
+Autour des berges, des jardins et des plans d'eau, c'est plutôt le rat qui s'invite. Il visite les abris, creuse le long des dalles et profite des graines tombées des mangeoires.
+Dans une résidence, je préfère rencontrer le gardien ou un membre du conseil syndical. Ils savent quelle porte ne ferme plus et quel soir les bacs débordent. C'est du temps gagné pour tout le monde.
+## Des interventions discrètes
+Vos visiteurs n'ont pas besoin de savoir. Je peux passer avant l'ouverture ou en fin de journée, et je pose un matériel sobre, hors de la vue du public. Vous gardez un seul contact, joignable directement sur son portable.
+? Faut-il fermer nos bureaux pendant le traitement ?
+Non, dans la grande majorité des cas. Le matériel est fermé et placé à l'écart des postes de travail. Je vous préviens si une pièce doit rester libre quelques heures.
+? Une souris a rongé un câble réseau, faut-il tout vérifier ?
+Oui, au moins le long du même passage. Demandez à votre électricien de contrôler les gaines voisines : un câble dénudé présente un risque d'incendie.
+? Pouvez-vous intervenir dans une crèche ou une école ?
+Oui, hors de la présence des enfants, avec des pièges enfermés et des emplacements validés avec la direction.
+? Sur quoi se base votre tarif à Cesson-Sévigné ?
+Sur le nombre de zones à surveiller et la fréquence choisie. Après une première visite gratuite, vous avez un devis clair, sans frais de mise en place pour un contrat.
+? Êtes-vous assuré et certifié ?
+Oui : responsabilité civile professionnelle et Certibiocide n° 059860. Je joins les justificatifs au devis si vous le souhaitez.
+
+@mayenne|à Mayenne
+META: Dératiseur à Mayenne (53) : rats près de la rivière, souris dans les maisons en pente du centre. Diagnostic et devis gratuits.
+LEAD: À Mayenne, la rivière en bas, le château au-dessus et des maisons accrochées entre les deux. Pour un dératiseur, cette pente explique presque tout : ce qui est une cave d'un côté est un rez-de-chaussée de l'autre.
+## La pente brouille les pistes
+Dans une maison bâtie contre le coteau, un mur est enterré et l'autre donne sur la rue. Les rongeurs entrent à l'arrière, au niveau du jardin, et vous les entendez deux étages plus bas. On cherche alors au mauvais endroit pendant des semaines.
+Je fais le tour complet, dehors puis dedans, en gardant en tête la hauteur du terrain. Un drain bouché, une pierre descellée ou un ancien soupirail donnent souvent la clé.
+## Quand la Mayenne monte
+Après de fortes pluies, l'eau gagne les terriers des berges. Les rats déménagent vers le premier endroit sec, et ce peut être votre garage ou la réserve d'un commerce.
+Si vous voyez soudain plusieurs animaux dehors en pleine journée, après une crue, ce n'est pas forcément une invasion durable. Fermez les accès du bas, surveillez quelques jours et envoyez-moi ce que vous observez. Je vous dis s'il faut agir ou laisser l'eau redescendre.
+## Immeubles et commerces du centre
+Escaliers partagés, courettes, boutiques avec réserve à l'arrière : dans le centre, tout communique par le fond de cour. Un commerçant soigneux peut subir le désordre du local mitoyen.
+J'établis alors un schéma simple avec les cours, les portes et les évacuations. Il sert à répartir ce que chacun doit faire, et il évite les discussions sans fin sur « d'où ça vient ».
+## Maisons fermées une partie de l'année
+Une maison de famille inoccupée est un hôtel silencieux. On la retrouve au printemps avec un matelas éventré et des provisions sous les lattes du parquet.
+Avant de la fermer, videz les placards, laissez les portes intérieures ouvertes et couvrez les conduits. Je peux passer faire un contrôle avant l'hiver ou à votre retour.
+## Comment je travaille avec vous
+Je décris ce que je trouve avec des mots simples, photos à l'appui si vous n'êtes pas là. Je propose une solution, parfois deux, avec leurs limites. Et je vous dis aussi quand le problème relève d'un maçon ou d'un plombier plutôt que du mien.
+? Le rat vient-il de la rivière ou des égouts ?
+Les deux sont possibles, et il passe de l'un à l'autre. L'emplacement du trou et l'état de vos évacuations donnent la réponse. Pour les réseaux, j'interviens uniquement depuis la surface.
+? J'ai retrouvé une réserve de noisettes dans le grenier, est-ce un rat ?
+Plutôt un mulot, un lérot ou un écureuil. La forme des coquilles rongées aide à trancher : gardez-en quelques-unes et prenez une photo.
+? Une odeur forte vient du mur, que faire ?
+Il s'agit peut-être d'un animal mort dans une cloison. Aérez, notez où l'odeur est la plus nette, et appelez-moi avant de percer.
+? Quel tarif pour un dératiseur à Mayenne ?
+Le montant dépend du bâtiment et du nombre de retours à prévoir. Je le fixe par écrit avant de commencer, trajet inclus, et le diagnostic ne vous engage pas.
+? Intervenez-vous pour la mairie, une école ou une association ?
+Oui. Je fournis un devis, puis un rapport utilisable pour vos dossiers. Voir la page <a href='/collectivites-mairies/'>collectivités et mairies</a>.
+
+@saint-berthevin|à Saint-Berthevin
+META: Dératiseur à Saint-Berthevin (53) : poulailler, compost, garage, commerces. Rats et souris éliminés, conseils au jardin, devis gratuit.
+LEAD: À Saint-Berthevin, le rat n'arrive pas par la porte : il arrive par le jardin. Un poulailler, un composteur, une haie bien épaisse, et le voilà installé à dix mètres de la cuisine. Votre dératiseur est à Port-Brillet, tout près.
+## Le poulailler sans les rats, c'est possible
+Le problème n'est pas la poule, c'est la gamelle. Un rat vient pour le grain, reste pour l'eau, puis creuse sous le plancher de l'abri.
+- Distribuez la ration le matin et rentrez la mangeoire le soir, ou choisissez un modèle à pédale.
+- Surélevez l'abri d'une trentaine de centimètres pour supprimer la cachette.
+- Remplacez le grillage à poules, que le rat traverse ou découpe, par un treillis soudé à petites mailles.
+- Ramassez les œufs chaque jour.
+Je pose ensuite des postes à l'extérieur de l'enclos, hors de portée des volailles.
+## Composteur : ce qu'il faut y mettre, ou pas
+Les épluchures de légumes ne posent guère de souci. Le pain, les restes de repas, la viande et le fromage, si. Un bac sans fond posé sur la terre est une porte ouverte : glissez un grillage fin dessous et remuez le tas chaque semaine, car le rat déteste être dérangé.
+S'il est déjà installé dedans, ne videz pas le bac à la main. Une morsure ou un contact avec l'urine peut transmettre des maladies.
+## Le garage et la voiture
+Une voiture qui dort au chaud attire la souris. Elle tapisse le filtre à air, grignote une durite ou un faisceau, et le voyant s'allume un lundi matin.
+Regardez sous le capot de temps en temps si votre garage est touché. Rangez aussi les croquettes et les semences ailleurs que sur l'étagère du bas.
+## Zones commerciales et artisans
+À l'entrée de Laval, les commerces reçoivent des marchandises tous les jours. Je contrôle les quais, les réserves et l'arrière des bâtiments, souvent plus parlant que la surface de vente.
+Un magasin, un garage automobile et un restaurant n'ont pas les mêmes contraintes. Le plan et la fréquence sont écrits pour chacun, et chaque visite se termine par un rapport.
+## Parlez-en à vos voisins
+Dans un lotissement, un rat a plusieurs adresses. Si trois maisons agissent la même semaine, le résultat n'a rien à voir avec une seule qui lutte dans son coin. Je peux regarder plusieurs jardins pendant le même déplacement.
+? Dois-je me séparer de mes poules ?
+Non. Avec une mangeoire rentrée la nuit et un enclos bien fermé, la cohabitation s'arrête d'elle-même dans beaucoup de cas.
+? Un hérisson peut-il se faire prendre dans vos pièges ?
+J'enferme les pièges dans des boîtes et je les place le long des murs, à l'écart de ses passages. Si vous en voyez un régulièrement, dites-le-moi avant la pose.
+? Mon voisin nourrit des pigeons et des chats dehors, que faire ?
+Commencez par lui expliquer les conséquences. Si la situation dure et crée un problème d'hygiène, la mairie peut être saisie.
+? Quel est le coût d'une dératisation à Saint-Berthevin ?
+Un jardin avec un seul terrier demande peu de visites, une maison déjà occupée en demande plus. Le devis est gratuit, et je peux y séparer au besoin le traitement et les travaux de fermeture.
+? À quelle vitesse les rats se reproduisent-ils ?
+Très vite : une femelle peut avoir plusieurs portées par an, de plusieurs petits chacune. C'est la raison pour laquelle un terrier repéré ne doit pas attendre le printemps.
+
+@loiron-ruille|à Loiron-Ruillé
+META: Dératiseur près de Loiron-Ruillé (53) : souris, mulot, lérot ou rat ? Identification, traitement et accès fermés. Devis gratuit.
+LEAD: Un bruit au-dessus du plafond à Loiron-Ruillé, et chacun a son avis : une souris, un mulot, un loir ? Je suis dératiseur à Port-Brillet, à quelques kilomètres. Avant de traiter, je commence par savoir de qui l'on parle.
+KEEP: 0,2
+## Souris, mulot, lérot ou rat ?
+- <strong>La souris grise</strong> vit chez vous toute l'année. Elle est petite, curieuse, et visite chaque nuit les mêmes endroits.
+- <strong>Le mulot</strong> a de grands yeux, de grandes oreilles et le ventre clair. Il vient du jardin à la mauvaise saison et saute très bien.
+- <strong>Le lérot</strong> porte un masque noir autour des yeux. Bruyant l'été, il dort l'hiver.
+- <strong>Le rat brun</strong> est massif, avec une queue épaisse. Il reste au sol et creuse.
+Une photo, même floue, ou la description du bruit et de l'heure me permettent souvent de trancher au téléphone.
+## Pourquoi cela change tout
+Un mulot ne s'attrape pas comme un rat, et un lérot endormi n'a pas besoin de traitement : il faut attendre qu'il sorte, puis condamner l'accès. Poser du poison sans savoir revient à payer pour rien, avec un risque inutile pour les autres animaux.
+Je préfère vous dire « ce n'est pas un problème » que vous vendre une intervention.
+## Dans une longère ou une maison de campagne
+Murs en pierre, combles aménagés, vieille porte de grange : ces maisons ont du charme et des dizaines d'ouvertures. Il est illusoire de tout boucher.
+Je classe les trous selon leur importance. Les quelques passages réellement empruntés sont traités d'abord ; les autres attendront vos prochains travaux. Vous gardez la liste.
+## Bâtiments agricoles et hangars
+Entre deux bandes, avant de rentrer la paille ou au moment de nettoyer : ce sont les bons créneaux pour intervenir, parce que le bâtiment est accessible. Prévenez-moi de vos dates à l'avance.
+Pensez aussi à la cabine du tracteur et à la moissonneuse remisée. Les faisceaux électriques y sont des cibles faciles.
+## La proximité, concrètement
+Sept kilomètres séparent Loiron de Port-Brillet. Pour un simple contrôle, je n'ai pas besoin d'organiser une expédition. Et si vous avez un doute après mon passage, vous m'écrivez sur WhatsApp avec une photo.
+? Comment différencier un lérot d'un loir ?
+Le loir est gris, plus gros, avec une queue touffue comme un petit écureuil. Le lérot est plus coloré, avec son masque sombre. Les deux se réveillent au printemps.
+? Le bruit s'est arrêté en novembre, est-ce réglé ?
+Pas forcément. Un lérot ou un loir a pu entrer en sommeil dans l'isolant. Faites contrôler les combles avant le printemps pour éviter un réveil bruyant.
+? Un bol de graines rouges trouvé chez l'ancien propriétaire, que dois-je en faire ?
+N'y touchez pas à mains nues et tenez les animaux à l'écart. Je vous explique comment le faire éliminer : cela ne va ni à la poubelle ni dans l'évier.
+? Combien prenez-vous pour venir à Loiron-Ruillé ?
+La visite de diagnostic est gratuite. Si un traitement est utile, vous avez un prix écrit avant que je commence, sans supplément pour la route.
+? Travaillez-vous aussi à Saint-Cyr-le-Gravelais et à La Gravelle ?
+Oui, ainsi qu'au Genest-Saint-Isle, à Ahuillé et à Saint-Pierre-la-Cour.
