@@ -60,3 +60,28 @@ P["/blattes-cafards/"]["photos"] = {
     0: "<div class='photos duo'>%s%s</div>" % (
         _figc(*_F1, "Des cafards et leurs déjections sur un mur, derrière un meuble, à Laval."),
         _figc(*_F2, "Au sol, les traînées sombres sont des déjections accumulées. Les restes de nourriture entretiennent la colonie."))}
+
+# ---------- vidéo et photo de punaises de lit, intervention à Rennes (26/12/2026) ----------
+def _video(n, w, h, nom, desc, alt, cap, sec, large=False):
+    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": nom, "description": desc,
+        "thumbnailUrl": BASE + "/media/%s-poster.webp" % n, "contentUrl": BASE + "/media/%s.mp4" % n,
+        "uploadDate": "2026-12-26T12:00:00+01:00", "duration": "PT%dS" % sec}, ensure_ascii=False)
+    return ("<div class='photos%s'><figure><video controls muted playsinline preload='none' width='%d' height='%d' poster='/media/%s-poster.webp' aria-label=\"%s\">"
+            "<source src='/media/%s.mp4' type='video/mp4'></video><figcaption>%s</figcaption></figure></div><script type='application/ld+json'>%s</script>"
+            % (" large" if large else " video", w, h, n, T(alt), n, T(cap), ld))
+_F3 = ("punaises-colonie", "Colonie de punaises de lit adultes, mues orangées et taches noires de déjections sur un tissu clair")
+_pr = P["/punaises-de-lit-rennes/"]
+_pr["secs"] = [("À quoi ressemble une colonie de punaises",
+    "Une punaise adulte a la taille et la couleur d'un pépin de pomme. Seule, elle passe inaperçue. En groupe, elle laisse trois indices :\n"
+    "- <strong>Des taches noires</strong>, comme des points de feutre : ce sont ses déjections.\n"
+    "- <strong>Des peaux vides</strong>, orangées et transparentes, laissées à chaque mue.\n"
+    "- <strong>De minuscules œufs blancs</strong>, collés dans les coutures et les plis.\n"
+    "Inutile d'attendre d'en voir autant que sur la photo. Quelques points noirs dans un angle du matelas suffisent pour m'appeler.")] + list(_pr["secs"])
+_pr["photos"] = {
+    0: "<div class='photos'>%s</div>" % _figc(*_F3, "Intervention à Rennes : les insectes bruns, leurs peaux vides et les taches noires, au même endroit."),
+    [t for t, _ in _pr["secs"]].index("Mon intervention à Rennes"): _video("punaises-rennes-intervention", 1080, 608,
+        "Colonie de punaises de lit, intervention à Rennes", "Une colonie de punaises de lit filmée lors d'une intervention de Proxi Nuisibles à Rennes (35).",
+        "Vidéo : colonie de punaises de lit à Rennes", "La même colonie, filmée lors de cette intervention à Rennes. Vidéo de 6 secondes, sans son.", 6, True)}
+_ph = P["/punaises-de-lit/"]
+_ph["photos"] = {[t for t, _ in _ph["secs"]].index("Reconnaître une infestation"):
+    "<div class='photos'>%s</div>" % _figc(*_F3, "Punaises adultes, mues et déjections regroupées, lors d'une de mes interventions à Rennes.")}

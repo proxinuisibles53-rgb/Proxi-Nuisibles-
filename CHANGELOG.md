@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2026-12-26 — Vidéo et photo punaises de lit (Rennes)
+- Vidéo d'une intervention de Gwendal à Rennes (6 s, sans son) et partie
+  « À quoi ressemble une colonie » sur `/punaises-de-lit-rennes/` ; photo aussi
+  sur `/punaises-de-lit/`. Code : fin de `_generateur/cafards_villes.py`.
+
 ## 2026-12-26 — Vidéo et photos cafards (Laval)
 - Vidéo d'une intervention de Gwendal à Laval (17 s, sans son, sans données de
   localisation) sur `/cafards-laval/`, photos tirées de la vidéo sur cette page

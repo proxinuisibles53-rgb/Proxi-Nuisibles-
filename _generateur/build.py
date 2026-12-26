@@ -1830,7 +1830,7 @@ CSS += """
 .tarifs{width:100%;max-width:720px;border-collapse:collapse;margin:18px 0 22px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.tarifs th,.tarifs td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(0,0,0,.12);line-height:1.35}.tarifs thead th{background:var(--dark);color:#fff}.tarifs tbody th{font-weight:600}.tarifs td{font-weight:700}.tarifs tbody tr:last-child>*{border-bottom:0}
 .hero .garantie{display:inline-block;margin:18px 0 0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--dark);border-left:5px solid var(--orange);text-shadow:none;font-size:1rem;line-height:1.4}
 .photos{display:grid;gap:18px;margin-top:22px;max-width:620px}.photos.duo{grid-template-columns:1fr 1fr;max-width:none}
-.photos.video{max-width:420px}.photos video{display:block;width:100%;height:auto;border-radius:12px;background:#222}.photos figure{margin:0}.photos img{display:block;width:100%;height:auto;border-radius:12px}.photos figcaption{font-size:.92rem;color:#333;padding-top:8px}
+.photos.video{max-width:420px}.photos.large{max-width:760px}.photos video{display:block;width:100%;height:auto;border-radius:12px;background:#222}.photos figure{margin:0}.photos img{display:block;width:100%;height:auto;border-radius:12px}.photos figcaption{font-size:.92rem;color:#333;padding-top:8px}
 @media(max-width:700px){.photos.duo{grid-template-columns:1fr}}
 .cform select{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--olive);border-radius:10px;background:#fff;color:inherit;width:100%}
 .cform select:focus{outline:3px solid var(--orange);outline-offset:1px}
