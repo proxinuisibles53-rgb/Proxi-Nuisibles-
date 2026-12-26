@@ -55,12 +55,13 @@ TARIFS_ACCUEIL = ("<section class='sec alt' id='tarifs'><div class='wrap'><span 
 add("/tarifs/", h1="Tarifs : dératisation, nids de frelons, échenillage",
     title="Tarifs dératiseur, nid de frelons, échenillage (53 et 35)",
     meta="Dératisation dès %d € TTC, nid de guêpes ou de frelons dès %d €, échenillage dès %d €, cafards sur devis. Mayenne et Ille-et-Vilaine." % (PRIX["rats"], PRIX["nid"], PRIX["chenilles"]),
-    lead="Voici mes prix de départ, toutes taxes comprises. Le montant exact dépend de ce que je trouve chez vous : vous le connaissez avant que je commence.",
+    lead="Voici mes prix de départ, toutes taxes comprises. J'ajuste ensuite le montant à chaque chantier, et vous le connaissez avant que je commence.",
     secs=[
      ("Ce qui fait varier le prix d'une dératisation",
-      "Le prix de départ correspond à la situation la plus simple. Il augmente surtout avec trois choses :\n"
+      "Le prix de départ correspond à la situation la plus simple. Il augmente surtout avec quatre choses :\n"
       "- <strong>L'étendue</strong> : une cuisine, ou une maison avec cave, combles et dépendances.\n"
       "- <strong>L'ampleur</strong> : quelques souris, ou des rats installés depuis des mois.\n"
+      "- <strong>Le nombre de passages</strong> : le devis précise combien sont prévus.\n"
       "- <strong>Les accès à fermer</strong> : quand il faut boucher des passages, je le chiffre à part si besoin.\n"
       "Voir la page <a href='/deratisation/'>dératisation</a>."),
      ("Ce qui fait varier le prix d'un nid de guêpes ou de frelons",
@@ -80,7 +81,8 @@ add("/tarifs/", h1="Tarifs : dératisation, nids de frelons, échenillage",
       "Pour un commerce, un restaurant, une copropriété ou une exploitation agricole, le prix se calcule sur devis, selon la surface et le nombre de passages dans l'année. "
       "Voir le <a href='/contrat-annuel-deratisation/'>contrat annuel</a> et les <a href='/contrats-metiers-de-bouche/'>contrats pour les métiers de bouche</a>."),
     ],
-    faq=[("Les prix affichés sont-ils TTC ?", "Oui, les prix de départ sont toutes taxes comprises."),
+    faq=[("Est-ce que ce sont des forfaits ?", "Non, ce sont des prix de départ. J'ajuste le montant selon le chantier, et le devis gratuit précise ce qui est compris."),
+         ("Les prix affichés sont-ils TTC ?", "Oui, les prix de départ sont toutes taxes comprises."),
          ("Le devis est-il payant ?", "Non, le devis est gratuit et ne vous engage pas."),
          ("Le prix peut-il changer après l'intervention ?", "Vous connaissez le prix avant que je commence. Rien n'est ajouté sans votre accord."),
          ("Comment puis-je payer ?", "Par carte bancaire, en espèces, par chèque ou par virement."),
