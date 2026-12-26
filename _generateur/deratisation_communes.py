@@ -11,6 +11,8 @@ for _l in open(_GEN + "/deratisation_communes.txt", encoding="utf-8").read().spl
         _cur = _cc[_sl] = dict(ou=_ou, secs=[], faq=[], keep=[])
     elif _l.startswith("META: "):
         _cur["meta"] = _l[6:]
+    elif _l.startswith("H1: "):
+        _cur["h1"] = _l[4:]
     elif _l.startswith("LEAD: "):
         _cur["lead"] = _l[6:]
     elif _l.startswith("KEEP: "):
@@ -24,9 +26,9 @@ for _l in open(_GEN + "/deratisation_communes.txt", encoding="utf-8").read().spl
 for _sl, _c in _cc.items():
     _p = "/deratisation-%s/" % _sl
     _d = P[_p]
-    _dep = _d["h1"].split("(")[1][:2]
     assert len(_c["meta"]) <= 160 and _c["secs"] and _c["faq"], (_sl, len(_c["meta"]))
-    _d["h1"] = "Dératisation %s (%s) : votre dératiseur contre les rats et les souris" % (_c["ou"], _dep)
+    _d["h1"] = _c.get("h1") or "Dératisation %s (%s) : votre dératiseur contre les rats et les souris" % (
+        _c["ou"], _d["h1"].split("(")[1][:2])
     _d["lead"] = _c["lead"]
     _d["secs"] = [_d["secs"][i] for i in _c["keep"]] + [(t, "\n".join(x)) for t, x in _c["secs"]]
     _d["faq"] = [(q, " ".join(x)) for q, x in _c["faq"]]

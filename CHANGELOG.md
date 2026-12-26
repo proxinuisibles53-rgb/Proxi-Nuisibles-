@@ -9,6 +9,9 @@
   Loiron-Ruillé. Château-Gontier, déjà propre à la commune, garde son texte.
 - Troisième lot : Changé, L'Huisserie, Louverné, Argentré-du-Plessis, Étrelles.
   Bonchamp-lès-Laval, déjà propre à la commune, garde son texte.
+- Quatrième lot : les cinq pages métiers de bouche à Laval (restaurant,
+  boulangerie, boucherie, traiteur, cuisine collective), avec l'interdiction de
+  l'appâtage permanent.
 
 ## 2026-12-23 — Retour au www et mobile
 - Adresse officielle : `https://www.proxinuisibles.fr` partout (canoniques,
