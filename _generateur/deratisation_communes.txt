@@ -292,3 +292,138 @@ N'y touchez pas à mains nues et tenez les animaux à l'écart. Je vous explique
 La visite de diagnostic est gratuite. Si un traitement est utile, vous avez un prix écrit avant que je commence, sans supplément pour la route.
 ? Travaillez-vous aussi à Saint-Cyr-le-Gravelais et à La Gravelle ?
 Oui, ainsi qu'au Genest-Saint-Isle, à Ahuillé et à Saint-Pierre-la-Cour.
+
+@change|à Changé
+META: Dératiseur à Changé (53) : rats des berges, souris en pavillon, locaux professionnels. Diagnostic sur place et devis gratuits.
+LEAD: Changé vit des deux côtés de la Mayenne, au nord de Laval et à douze kilomètres de Port-Brillet. Votre dératiseur y rencontre deux publics bien différents : le rat des berges et la souris des lotissements.
+KEEP: 0,2,3
+## Près de l'eau, on vise la durée
+Face à une rivière, il n'existe pas de traitement définitif. On peut supprimer les rats installés chez vous, pas ceux qui vivent le long du halage.
+L'objectif est donc de rendre votre terrain peu intéressant et votre maison infranchissable. Je commence par les terriers actifs, je les compte, je les suis d'une visite à l'autre. Quand ils sont abandonnés, on aplanit le sol et on contrôle la bande de terrain située entre l'eau et la façade.
+## Terrasse en bois : regardez dessous
+Une terrasse sur plots crée un vide sec, abrité, avec des miettes qui tombent entre les lames. Le rat s'y plaît, et on ne le voit qu'au moment de l'apéritif.
+Avant d'en construire une, prévoyez un grillage fin sur tout le pourtour, enterré de quelques centimètres. Si elle existe déjà, une ou deux lames démontées suffisent en général pour regarder et poser le matériel.
+Même vigilance avec le local de piscine et le caisson de la pompe à chaleur.
+## Une clinique, un golf ou une cuisine ne se traitent pas pareil
+Dans un lieu de soins, on bannit les produits près des patients et on multiplie les contrôles visuels. Sur un grand terrain, on surveille plutôt les bâtiments techniques, les réserves et les conteneurs.
+Je construis le plan après avoir fait le tour avec la personne qui a les clés. C'est elle qui connaît la porte que l'on coince avec une cale.
+? J'ai trouvé trois trous au bord de ma pelouse, sont-ils occupés ?
+Bouchez-les légèrement avec du papier froissé ou un peu de terre et regardez le lendemain. Un trou rouvert est actif. Ne mettez ni eau ni gravats dedans.
+? Changé est-elle dans votre secteur ?
+Oui, sur les deux rives. Je passe par la rocade de Laval, le trajet est simple.
+? Un rat peut-il entrer par la piscine ?
+Il peut y tomber en venant boire, et parfois ne plus en sortir. Couvrez le bassin et vérifiez les skimmers. S'il y en a plusieurs, le terrier n'est pas loin.
+? Proposez-vous un contrat aux restaurants de Changé ?
+Oui, de un à douze passages par an, avec registre et compte rendu. La fréquence se décide après la visite.
+? Combien coûte l'intervention d'un dératiseur à Changé ?
+Je regarde d'abord s'il s'agit du jardin, de la maison ou des deux. Le devis est gratuit et précise ce que comprend chaque visite.
+
+@l-huisserie|à L'Huisserie
+META: Dératiseur à L'Huisserie (53) : souris au grenier, rats au jardin, abris et dépendances. Diagnostic, traitement et suivi, devis gratuit.
+LEAD: Bois au sud, pavillons au centre, champs tout autour : à L'Huisserie, les rongeurs n'ont qu'une haie à traverser. Je suis dératiseur, et je viens de Port-Brillet pour voir d'où ils sortent avant de les traiter.
+KEEP: 2
+## Dans les combles, l'isolant raconte tout
+Je soulève la trappe et je lis l'isolant comme de la neige fraîche. Des galeries rondes et nettes, des zones tassées, des graines cachées, des papiers en lambeaux : on sait vite qui est là et où il dort.
+Si le grenier est aménagé, le problème se déplace dans les rampants et derrière les petites portes des soupentes. C'est là que je place les pièges, sur les passages, et jamais au hasard au milieu de la pièce.
+Quand la laine est trop abîmée, il faut la remplacer. Je vous le dis après le traitement, pas avant : poser du neuf sur une colonie active ne sert à rien.
+## Le tas de bois, l'abri et la remorque oubliée
+Autour d'une maison, il y a toujours un endroit que l'on n'a pas bougé depuis deux ans. Une remorque bâchée, des tuiles de réserve, un vieux clapier. Pour un rongeur, c'est une résidence secondaire.
+Rangez en commençant par le point le plus éloigné de la maison, et non l'inverse. Sinon, vous poussez tout ce petit monde vers vos murs.
+Je préfère d'ailleurs que vous ne touchiez à rien avant ma première visite : ce désordre m'apprend beaucoup.
+## La lisière du bois en hiver
+Au bois de L'Huisserie, les glands et les faînes nourrissent une foule de petits animaux. Les bonnes années, ils se multiplient ; quand la réserve s'épuise, les plus hardis explorent les jardins.
+Vous n'y pouvez rien, sinon tenir la maison fermée. Entre décembre et mars, un contrôle des bas de porte et des grilles vaut mieux qu'un seau d'appâts.
+## Ce que vous recevez après ma visite
+Vous savez quel animal est présent, par où il passe et ce que je propose. Si vous louez le logement ou si l'assurance vous demande une trace, je rédige un rapport. Et si je n'ai rien trouvé d'inquiétant, je vous le dis aussi.
+? Puis-je poser la laine de verre neuve tout de suite ?
+Attendez la fin du contrôle. Sans crotte fraîche ni bruit pendant plusieurs semaines, vous pouvez lancer les travaux.
+? Les chats du quartier suffisent-ils ?
+Ils découragent les souris de passage au jardin. Dans une cloison ou sous un toit, ils ne peuvent rien faire.
+? Intervenez-vous à L'Huisserie en soirée ?
+Je suis joignable jusqu'à 21 h en semaine. Pour la visite, on choisit une heure où l'on voit clair dehors, c'est plus efficace.
+? J'ai un chien qui creuse au même endroit, est-ce un signe ?
+Souvent, oui. Il sent un terrier, de rat ou de taupe. Empêchez-le d'y accéder et montrez-moi l'emplacement.
+? Quel est le prix d'une dératisation à L'Huisserie ?
+Il dépend surtout de l'accès : un comble où l'on tient debout n'a rien à voir avec un rampant de quarante centimètres. Visite et devis gratuits.
+
+@louverne|à Louverné
+META: Dératiseur à Louverné (53) : maisons, friches, ateliers, ruisseaux. Rats et souris traités, chauves-souris épargnées. Devis gratuit.
+LEAD: Des ruisseaux, d'anciennes carrières, un four à chaux et des lotissements : Louverné offre aux rongeurs plus de cachettes qu'il n'y paraît. Votre dératiseur sait aussi reconnaître les animaux qu'il faut laisser tranquilles.
+KEEP: 0,2,3
+## Souris ou chauve-souris ?
+Les deux font du bruit sous un toit, mais elles n'ont rien en commun. La chauve-souris ne ronge pas, ne creuse pas l'isolant et sort au crépuscule par une fente. Ses crottes ressemblent à celles d'une souris ; écrasées entre deux feuilles de papier, elles tombent en poussière brillante, car elle ne mange que des insectes.
+C'est une espèce protégée : on ne la chasse pas, on ne bouche pas son accès. Si j'en trouve chez vous, je m'arrête et je vous indique vers qui vous tourner.
+## Un terrain vague à côté de chez vous
+Une friche n'est pas seulement un paysage triste. C'est un abri sans dérangement, d'où les rats partent le soir et reviennent au matin. Votre haie devient leur frontière.
+Vous pouvez protéger votre côté : bande dégagée le long de la clôture, rien d'entreposé contre le grillage, poubelles rentrées. Pour la parcelle elle-même, c'est à son propriétaire d'agir. Un signalement en mairie, avec des photos, fait souvent avancer les choses.
+## Ateliers et petites entreprises
+Huiles, cartons, vestiaires, distributeur de friandises : un atelier attire la souris autant qu'une épicerie. J'installe le matériel sous les établis et le long des murs, jamais dans le passage des chariots.
+Un repère mural indique chaque poste. Vos salariés n'ont ni à l'ouvrir ni à le déplacer, seulement à me prévenir s'il a été heurté.
+? Comment sait-on qu'une carrière ou une cavité abrite des rats ?
+Des coulées dans l'herbe, toujours au même endroit, mènent de l'ouverture vers une source de nourriture. N'entrez jamais dans une cavité pour vérifier : le risque d'effondrement est réel.
+? Louverné fait-elle partie de vos déplacements habituels ?
+Oui, c'est à dix-neuf kilomètres de Port-Brillet, dans l'agglomération de Laval.
+? Une maison en location doit-elle être traitée avant l'arrivée du locataire ?
+Oui, c'est au bailleur de remettre un logement sans nuisibles. Faites passer un contrôle entre deux locations, quand les pièces sont vides : c'est plus rapide pour tout le monde.
+? Peut-on tarifer une dératisation à Louverné par téléphone ?
+Je donne une première idée avec vos photos. Le montant définitif suit la visite, et rien n'est lancé sans votre accord.
+? Vos produits présentent-ils un danger pour les chouettes et les renards ?
+Un rongeur empoisonné peut intoxiquer celui qui le mange. C'est une raison de plus pour piéger quand c'est possible, retirer les cadavres et ne jamais laisser d'appât inutile.
+
+@argentre-du-plessis|à Argentré-du-Plessis
+META: Dératiseur à Argentré-du-Plessis (35) : hameaux, fermes, maisons en pierre et commerces. Rats et souris, devis gratuit.
+LEAD: Entre un étang, un ancien moulin et une ferme isolée, les rongeurs d'Argentré-du-Plessis ont de la place. Je suis dératiseur à Port-Brillet, à quinze kilomètres, et je me déplace jusque dans les hameaux.
+KEEP: 0,2
+## Une maison isolée ne se défend pas comme une maison de bourg
+Au bout d'un chemin, il n'y a pas de voisin à prévenir, mais il n'y a pas non plus d'autre cible. Tout ce qui cherche un toit dans un rayon de quelques centaines de mètres vient chez vous.
+Je raisonne en deux cercles. Le premier colle à la maison : portes, soupiraux, conduits. Le second passe par les dépendances : bûcher, four à pain, ancienne porcherie. C'est dans ce deuxième cercle que se trouve presque toujours le foyer.
+## Moulins et bâtiments au bord de l'eau
+Un ancien moulin a des canaux, des vannes et des murs creux au ras de l'eau. Il est impossible d'en faire le tour à pied sec, et c'est là que le rat entre.
+Je prends le temps de repérer les niveaux avec vous. Si vous restaurez le bâtiment, montrez-moi vos plans : une grille prévue pendant le chantier coûte peu, la même ajoutée après coup est une corvée.
+Attention aussi à ne pas confondre : le <a href='/ragondin/'>ragondin</a> creuse la berge et abîme la digue, alors que le rat vise vos réserves.
+## Commerces de bouche et artisans
+Dans un bourg, tout le monde se connaît, et une rumeur va plus vite qu'une souris. Je me gare où vous me le demandez, et je travaille en dehors de vos heures d'affluence.
+Vous conservez un classeur avec les fiches des produits, le plan et mes rapports. En cas de contrôle, tout est au même endroit.
+## Avant les vacances ou une longue absence
+Coupez l'accès à la nourriture, videz la corbeille, fermez les couvercles des toilettes et bouchez l'évacuation du lave-linge s'il est débranché. Demandez à quelqu'un de passer relever ce qui a bougé.
+Au retour, une odeur ou une coupure de courant inexpliquée méritent un appel, même sans crotte visible.
+? Intervenez-vous dans tous les hameaux ?
+Oui. Donnez-moi un repère ou envoyez votre position par WhatsApp, les adresses de campagne trompent souvent le GPS.
+? Un four à pain ou une vieille porcherie peuvent-ils abriter des rats ?
+Très souvent. Ce sont des endroits secs, calmes et rarement visités. Ne les videz pas d'un coup : laissez-moi voir avant.
+? Travaillez-vous en Ille-et-Vilaine comme en Mayenne ?
+Oui, dans les deux départements et aux mêmes conditions.
+? Le puits de la cour peut-il être souillé par un rat ?
+C'est possible s'il n'est pas couvert. Fermez-le avec une grille solide et faites analyser l'eau avant de la consommer.
+? À combien revient une dératisation à Argentré-du-Plessis ?
+Une cuisine, une ferme et un moulin donnent trois devis bien différents. Je passe voir gratuitement, puis vous décidez.
+
+@etrelles|à Étrelles
+META: Dératiseur à Étrelles (35) : entrepôts, bureaux, maisons et fermes près de Vitré. Contrats avec rapport, diagnostic et devis gratuits.
+LEAD: À Étrelles, les camions vont et viennent, les fermes ne sont jamais loin et les maisons sont au milieu. Un dératiseur y passe facilement d'un quai de chargement à une cuisine dans la même matinée.
+KEEP: 2
+## Logistique : le rongeur arrive avec la palette
+On surveille la porte, alors que l'intrus est parfois dans le film plastique. Une livraison restée plusieurs jours dans un hangar peut contenir un nid entier.
+- Contrôlez les palettes avant de les entrer, surtout les graines, les cartons et la literie.
+- Gardez une bande libre de trente à cinquante centimètres le long des murs, pour voir et nettoyer.
+- Notez la provenance quand vous trouvez une trace, afin de prévenir le fournisseur.
+Pendant ma visite, je montre à la personne qui reçoit la marchandise ce qu'il faut regarder.
+## Portes sectionnelles et niveleurs de quai
+Ce sont les deux faiblesses d'un entrepôt. La brosse de la porte s'use dans les coins, et la fosse du niveleur accumule des débris que personne ne balaie.
+Je les regarde pendant ma visite et je signale dans le rapport ce qui est à réparer. Votre service maintenance sait alors quoi changer.
+## Un contrat qui suit votre activité
+Les besoins changent : un stock de semences en mars, des vestiaires neufs en juin, une extension à l'automne. Le plan des postes doit suivre. Je le revois avec vous quand l'usage d'un bâtiment évolue, au lieu de laisser dix boîtes là où il n'y a plus rien.
+Certains sites ont besoin d'un passage par mois, d'autres de trois ou quatre dans l'année. La mise en place ne vous est pas facturée.
+## Maisons et fermes d'Étrelles
+Chez un particulier, une zone d'activité ou une exploitation voisine explique parfois une arrivée soudaine. Un chantier, une benne déplacée ou un silo vidé suffisent.
+Demandez-vous ce qui a changé dans les quinze derniers jours autour de chez vous. C'est la première question que je vous poserai.
+? Pouvez-vous intervenir pendant que l'entrepôt fonctionne ?
+Oui, avec un gilet et en suivant vos règles de circulation. Prévoyez seulement un accès aux angles et aux locaux techniques.
+? Une marchandise souillée est-elle récupérable ?
+Un aliment, non. Un carton extérieur, cela dépend du contenu et de votre client. Mettez le lot de côté et prenez des photos avant de décider.
+? Reprenez-vous un contrat en cours avec une autre société ?
+Oui, à la fin de votre engagement. Relisez la durée et le préavis, puis montrez-moi les derniers comptes rendus : je pars de l'existant.
+? Quel budget pour un dératiseur à Étrelles ?
+Pour une maison, un devis après visite. Pour une entreprise, un montant annuel fixé selon le nombre de passages, sans frais d'installation.
+? Vous déplacez-vous chez les particuliers d'Étrelles ?
+Bien sûr. Vitré, Argentré-du-Plessis et Torcé sont juste à côté, je peux grouper les visites.

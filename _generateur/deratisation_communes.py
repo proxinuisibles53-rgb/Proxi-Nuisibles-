@@ -32,5 +32,6 @@ for _sl, _c in _cc.items():
     _d["faq"] = [(q, " ".join(x)) for q, x in _c["faq"]]
     DERAT_META[_p] = _c["meta"]
 
-# Chateau-Gontier a deja un texte local complet : seul le titre est aligne.
+# Ces pages ont deja un texte local complet : seul le titre est aligne.
 P["/deratisation-chateau-gontier/"]["h1"] = "Dératisation à Château-Gontier-sur-Mayenne (53) : votre dératiseur contre les rats et les souris"
+P["/deratisation-bonchamp-les-laval/"]["h1"] = "Dératisation à Bonchamp-lès-Laval (53) : votre dératiseur contre les rats et les souris"

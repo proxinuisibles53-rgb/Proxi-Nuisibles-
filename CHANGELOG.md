@@ -7,6 +7,8 @@
 - Doublon « Tous les nuisibles à Laval » supprimé.
 - Deuxième lot : Rennes, Cesson-Sévigné, Mayenne, Saint-Berthevin et
   Loiron-Ruillé. Château-Gontier, déjà propre à la commune, garde son texte.
+- Troisième lot : Changé, L'Huisserie, Louverné, Argentré-du-Plessis, Étrelles.
+  Bonchamp-lès-Laval, déjà propre à la commune, garde son texte.
 
 ## 2026-12-23 — Retour au www et mobile
 - Adresse officielle : `https://www.proxinuisibles.fr` partout (canoniques,
