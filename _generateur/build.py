@@ -670,7 +670,7 @@ FOOT = ("<footer class='foot'><div class='wrap'><div class='fgrid'>" +
         foot_col("Services", [(s[1], "/%s/" % s[0]) for s in SV] + [("Débarras", "/debarras/")]) +
         foot_col("Zones", [("Nuisibles à Laval", "/nuisibles-laval/")] + [("Dératisation " + c[1], "/deratisation-%s/" % c[0]) for c in CITIES] + [("Dératisation " + f[1], "/deratisation-%s/" % f[0]) for f in FICHES if f[0] in ("saint-pierre-la-cour", "loiron-ruille", "le-genest-saint-isle", "cosse-le-vivien", "etrelles", "olivet")] + [("Toutes les communes", "/zones-intervention/")]) +
         foot_col("Professionnels", [("Restaurant", "/deratisation-restaurant-laval/"), ("Boulangerie", "/deratisation-boulangerie-laval/"), ("Boucherie", "/deratisation-boucherie-laval/"), ("Traiteur", "/deratisation-traiteur-laval/"), ("Cuisine collective", "/deratisation-cuisine-collective-laval/"), ("Contrat annuel", "/contrat-annuel-deratisation/"), ("Contrats métiers de bouche", "/contrats-metiers-de-bouche/"), ("Agences et syndics", "/agences-syndics/")]) +
-        foot_col("Proxinuisibles", [("Le blog de Gwendal", "/conseils/"), ("Zones d'intervention", "/zones-intervention/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
+        foot_col("Proxinuisibles", [("Le blog de Gwendal", "/conseils/"), ("Zones d'intervention", "/zones-intervention/"), ("Tarifs", "/tarifs/"), ("Avis clients", "/avis/"), ("Questions fréquentes", "/questions-frequentes/"), ("Particuliers", "/particuliers/"), ("Agriculteurs", "/agriculteurs/"), ("Collectivités et mairies", "/collectivites-mairies/"), ("Devis gratuit", "/contact/"), ("Qui suis-je ?", "/qui-suis-je/"), ("Mentions légales", "/mentions-legales/")]) +
         "</div><p class='small'>© 2026 Proxinuisibles - SIRET 98424277600016 - Port-Brillet, Mayenne - <a href='tel:%s'>%s</a> - Certibiocide n° 059860 (<a href='https://certibiocide.din.developpement-durable.gouv.fr/verifCertificat' target='_blank' rel='noopener'>vérifier</a>)</p></div></footer>" % (TEL, TEL_D))
 
 ASST_HTML = ("<div class='asst'><button type='button' class='asst-btn' aria-expanded='false' aria-label='Poser une question ou me contacter'>"
@@ -959,7 +959,7 @@ HEADER = ("<header class='top'>" + UTIL + "<div class='wrap bar'><a class='logo'
   "<nav id='nav'><ul><li><a href='/'>Accueil</a></li>"
   "<li class='dd'><details><summary>Mes services</summary><ul>" + "".join("<li><a%s href='/%s/'>%s</a></li>" % (" class='nav-deb'" if s in MENU_PRINCIPAUX else "", s, _NOMS_MENU[s]) for s in MENU_SERVICES) +
   "<li><a class='nav-deb' href='/debarras/'>Débarras</a></li></ul></details></li>"
-  "<li><a href='/contact/'>Devis et contact</a></li><li><a href='/avis/'>Avis</a></li><li><a href='/questions-frequentes/'>Questions fréquentes</a></li><li><a href='/qui-suis-je/'>Qui suis-je ?</a></li></ul></nav>"
+  "<li><a href='/contact/'>Devis et contact</a></li><li><a href='/tarifs/'>Tarifs</a></li><li><a href='/avis/'>Avis</a></li><li><a href='/questions-frequentes/'>Questions fréquentes</a></li><li><a href='/qui-suis-je/'>Qui suis-je ?</a></li></ul></nav>"
   "<a class='btn' href='tel:%s'>\u260e %s</a></div></header>" % (TEL, TEL_D))
 CTA = ("<section class='cta'><div class='wrap'><h2>Décrivez-moi ce que vous voyez. Je vous dirai comment avancer.</h2>"
        "<p>Un nid, des traces, des bruits dans les combles ? Appelez-moi directement.</p>"
@@ -1092,7 +1092,8 @@ def home_page(path, d, title, meta, scripts):
               "<li><a href='/zones-intervention/'>Mes zones d\u2019intervention</a></li>"
               "<li><a href='/questions-frequentes/'>Questions fr\u00e9quentes</a></li>"
               "<li><a href='/contact/'>Devis gratuit</a></li>")
-    h.append("<section class='sec alt' id='gwendal'><div class='wrap'><span class='label'>Qui suis-je ?</span>"
+    h.append(TARIFS_ACCUEIL)
+    h.append("<section class='sec' id='gwendal'><div class='wrap'><span class='label'>Qui suis-je ?</span>"
              "<h2>%s</h2><p>%s</p><ul class='faits'>%s</ul><ul class='chips'>%s</ul></div></section>" % (
                  T("Moi, c'est Gwendal, d\u00e9ratiseur \u00e0 Port-Brillet"),
                  T("Je suis \u00e0 la t\u00eate de Proxinuisibles et j'interviens moi-m\u00eame, du premier appel "
@@ -1267,7 +1268,7 @@ _CRUMB_FAM = (
 _CRUMB_NOM = {
  "/contact/": "Devis et contact", "/zones-intervention/": "Zones d'intervention",
  "/questions-frequentes/": "Questions fréquentes", "/qui-suis-je/": "Qui suis-je ?",
- "/avis/": "Avis clients",
+ "/avis/": "Avis clients", "/tarifs/": "Tarifs",
  "/mentions-legales/": "Mentions légales", "/debarras/": "Débarras",
  "/particuliers/": "Particuliers", "/professionnels/": "Professionnels",
  "/agriculteurs/": "Agriculteurs et éleveurs", "/agences-syndics/": "Agences et syndics",
@@ -1345,6 +1346,9 @@ def service_ld(path, d):
           "provider": {"@id": BASE + "/#entreprise"}}
     if area:
         ld["areaServed"] = {"@type": "City", "name": area}
+    _of = prix_offre(path)
+    if _of:
+        ld["offers"] = _of
     return ld
 
 
@@ -1387,7 +1391,7 @@ def render(path, d):
           "openingHoursSpecification": [
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "21:00"},
               {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "18:00"}],
-          "paymentAccepted": "Carte bancaire, espèces, chèque, virement", "priceRange": "$$",
+          "paymentAccepted": "Carte bancaire, espèces, chèque, virement", "priceRange": "À partir de %d €" % min(PRIX.values()),
           "sameAs": SAME_AS, "geo": GEO,
           "image": BASE + "/logo.webp", "logo": BASE + "/logo.webp",
           "vatID": "FR34984242776",
@@ -1423,6 +1427,7 @@ def render(path, d):
         h.append("<div class='actions'><a class='btn' href='tel:%s'>Appeler le %s</a><a class='btn btn-light' href='%s'>Demander un devis</a>%s</div>" % (TEL, TEL_D, "#cform" if path == "/contact/" else "/contact/", ("<a class='btn btn-light' href='/deratisation/'>Voir la prestation de dératisation</a>" if path.startswith(("/deratisation-", "/contrat-deratisation-", "/contrats-metiers-de-bouche")) else "")))
     if path == "/frelon-asiatique/" or path.startswith("/frelons-guepes"):
         h.append(GARANTIE_NID)
+    h.append(prix_html(path))
     h.append("</div></section>" + ("</div>" if path.startswith("/chenilles-processionnaires") else ""))
     h.append(d.get("pre", ""))
     h.append(media_html(path))
@@ -1792,6 +1797,7 @@ os.makedirs(OUT)
 exec(open(_GEN + "/titres.py", encoding="utf-8").read())
 for _p, _m in list(CHENILLES_META.items()) + list(DERAT_META.items()):
     P[_p]["meta"] = _m
+exec(open(_GEN + "/tarifs.py", encoding="utf-8").read())
 
 for path, d in P.items():
     folder = OUT + path
@@ -1817,6 +1823,8 @@ CSS += """
 .avis-flot .g{height:16px;padding-right:7px}
 .avis-flot .et{font-size:.9rem}.avis-flot .nb{font-size:.82rem}
 }
+.hero .prix{display:table;margin-top:12px}.hero .prix a{color:var(--dark);font-weight:700;white-space:nowrap}
+.tarifs{width:100%;max-width:720px;border-collapse:collapse;margin:18px 0 22px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.tarifs th,.tarifs td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(0,0,0,.12);line-height:1.35}.tarifs thead th{background:var(--dark);color:#fff}.tarifs tbody th{font-weight:600}.tarifs td{font-weight:700}.tarifs tbody tr:last-child>*{border-bottom:0}
 .hero .garantie{display:inline-block;margin:18px 0 0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--dark);border-left:5px solid var(--orange);text-shadow:none;font-size:1rem;line-height:1.4}
 .photos{display:grid;gap:18px;margin-top:22px;max-width:620px}.photos.duo{grid-template-columns:1fr 1fr;max-width:none}
 .photos figure{margin:0}.photos img{display:block;width:100%;height:auto;border-radius:12px}.photos figcaption{font-size:.92rem;color:#333;padding-top:8px}
@@ -2058,6 +2066,10 @@ _LLMS = """# Proxinuisibles
 - [Piégeage du ragondin](%s/ragondin/): piégeur agréé pour le ragondin.
 - [Débarras](%s/debarras/): débarras de maison, cave ou grenier, couplé au traitement des nuisibles.
 
+## Tarifs (TTC, devis gratuit)
+%s
+- Détail : %s/tarifs/
+
 ## Profils de clients
 - [Particuliers](%s/particuliers/)
 - [Agriculteurs et éleveurs](%s/agriculteurs/)
@@ -2079,7 +2091,8 @@ _LLMS = """# Proxinuisibles
 ## Zones d'intervention
 - [Nuisibles à Laval](%s/nuisibles-laval/)
 - Pages dédiées par commune de Mayenne et Ille-et-Vilaine (voir le sitemap : %s/sitemap.xml)
-""" % (CERT_NUM, _LLMS_PRESTATIONS, BASE, BASE, BASE, BASE, BASE, BASE, BASE, BASE,
+""" % (CERT_NUM, _LLMS_PRESTATIONS, BASE, BASE,
+       "\n".join("- %s : %s" % (n, p.replace(_NB, " ")) for n, u, p in _LIGNES), BASE, BASE, BASE, BASE, BASE, BASE, BASE,
        BASE, BASE, BASE, BASE, BASE, TEL_D, MAIL,
        BASE, BASE, BASE)
 open(OUT + "/llms.txt", "w", encoding="utf-8").write(_LLMS)

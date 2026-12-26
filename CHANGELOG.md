@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 2026-12-26 — Tarifs de départ affichés
+- Prix TTC donnés par Gwendal : dératisation 150 €, nid 90 €, échenillage 99 €,
+  cafards sur devis. Un seul endroit à modifier : `PRIX` dans `_generateur/tarifs.py`.
+- Nouvelle page `/tarifs/`, tableau sur l'accueil, prix en tête des pages
+  concernées, dans les questions fréquentes, les descriptions et llms.txt.
+- Contrats et métiers de bouche : toujours sur devis.
+
 ## 2026-12-26 — Dératisation : cinq pages réécrites
 - Maillage : huit pages dératisation (Port-Brillet, Craon, Châteaugiron…) ne
   recevaient presque aucun lien interne ; corrigé.

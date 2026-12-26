@@ -24,7 +24,8 @@ document.addEventListener("click",function(e){var b=e.target.closest(".burger");
     [/mairie|[eé]cole|collectivit|entreprise|professionnel|entrep[oô]t|commerce|magasin|bureau/, "Professionnels et collectivités", "/professionnels/"],
     [/contrat|annuel|suivi/, "Contrat annuel avec compte rendu", "/contrat-annuel-deratisation/"],
     [/particulier|maison|jardin|logement|appartement/, "Particuliers", "/particuliers/"],
-    [/devis|prix|tarif|co[uû]t|combien|rendez|contact|urgence|appel/, "Demander un devis gratuit", "/contact/"],
+    [/prix|tarif|co[uû]t|combien/, "Mes tarifs", "/tarifs/"],
+    [/devis|rendez|contact|urgence|appel/, "Demander un devis gratuit", "/contact/"],
     [/zone|secteur|intervenez|r[eé]gion|commune|ville/, "Mes zones d'intervention", "/zones-intervention/"]
   ];
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’\-]/g, " ").replace(/\s+/g, " ").trim(); }
